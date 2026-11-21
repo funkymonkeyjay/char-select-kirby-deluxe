@@ -274,6 +274,7 @@ local TURN_ANGLE_SPEED = 10
 local PLAYER_LAUNCH_RADIUS = 100
 local ACCEPTABLE_DIST = 700
 local EAT_DIST = 215
+local PLAYER_INHALE_MULT = 0.75
 
 local prevStickInput = false -- I worry that this might not work exactly in actual multiplayer, should I put this in a gPlayerSyncTable entry?
 function act_being_inhaled(m)
@@ -385,9 +386,9 @@ hook_event(HOOK_MARIO_UPDATE, function (m)
 					local angle = mario_obj_angle_to_object(mOther, m.marioObj)
 					local angleDiff = (sm64_to_degrees(mOther.faceAngle.y) - sm64_to_degrees(angle) + 180 + 360) % 360 - 180
 					local distToKirby = calc_abs_dist({x = m.pos.x, y = m.pos.y, z = m.pos.z}, {x = mOther.pos.x, y = mOther.pos.y, z = mOther.pos.z})
-					local distCheck = distToKirby < ACCEPTABLE_DIST and (angleDiff <= PLAYER_ANGLE_LIMIT and angleDiff >= -PLAYER_ANGLE_LIMIT) and mOther.action == ACT_KIRBY_INHALE
+					local distCheck = distToKirby < ACCEPTABLE_DIST * PLAYER_INHALE_MULT and (angleDiff <= PLAYER_ANGLE_LIMIT and angleDiff >= -PLAYER_ANGLE_LIMIT) and mOther.action == ACT_KIRBY_INHALE
 					
-					if distCheck then
+					if distCheck and ((m.action & ACT_FLAG_INVULNERABLE) == 0 and (m.action & ACT_FLAG_INTANGIBLE) == 0) then
 						m.marioObj.oKirbySuckPlayer = network_global_index_from_local(mOther.playerIndex)
 						set_mario_action(m, ACT_BEING_INHALED, 0)
 					end
@@ -399,7 +400,7 @@ hook_event(HOOK_MARIO_UPDATE, function (m)
 	-- Stuff for Dedede's super jump.
 	if gServerSettings.playerInteractions == PLAYER_INTERACTIONS_PVP or gServerSettings.playerInteractions == PLAYER_INTERACTIONS_SOLID then
 		for i = 0, (MAX_PLAYERS - 1) do
-			if i ~= m.playerIndex and (m.action & ACT_FLAG_INVULNERABLE) == 0 then
+			if i ~= m.playerIndex and ((m.action & ACT_FLAG_INVULNERABLE) == 0 and (m.action & ACT_FLAG_INTANGIBLE) == 0) then
 				local mOther = gMarioStates[i]
 				if is_player_active(mOther) ~= 0 and dist_between_objects(m.marioObj, mOther.marioObj) < 375 then
 					if mOther.action == ACT_DEDEDE_JUMP_LAND and mOther.actionTimer <= 1 then
