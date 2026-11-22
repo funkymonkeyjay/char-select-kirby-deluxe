@@ -208,10 +208,20 @@ function act_kirby_swim(m)
 	
 	local isOnSurface = m.pos.y >= m.waterLevel - 100
 	local isMoving = downA or downZ or m.intendedMag ~= 0
+	local animID = m.marioObj.header.gfx.animInfo.animID
 	if isOnSurface then
-		set_character_animation(m, isMoving and CHAR_ANIM_PUSHING or CHAR_ANIM_STAND_AGAINST_WALL) -- TODO: add moving anims
-	elseif m.forwardVel <= 50 then
-		set_character_animation(m, isMoving and CHAR_ANIM_FLUTTERKICK or CHAR_ANIM_WATER_IDLE)
+		if animID == CHAR_ANIM_KIRBY_IN_WATER_MOVE then
+			play_sound(SOUND_OBJ_DIVING_IN_WATER, m.marioObj.header.gfx.cameraToObject)
+			set_mario_particle_flags(m, PARTICLE_WATER_SPLASH, 0)
+		end
+		set_character_animation(m, isMoving and CHAR_ANIM_KIRBY_ABOVE_WATER_MOVE or CHAR_ANIM_KIRBY_ABOVE_WATER_IDLE) -- TODO: add moving anims
+	elseif animID ~= CHAR_ANIM_KIRBY_IN_WATER_FLUTTER or is_anim_at_end(m) ~= 0 then
+		if animID == CHAR_ANIM_KIRBY_ABOVE_WATER_MOVE or animID == CHAR_ANIM_KIRBY_ABOVE_WATER_IDLE then
+			play_sound(SOUND_OBJ_DIVING_INTO_WATER, m.marioObj.header.gfx.cameraToObject)
+			set_mario_particle_flags(m, PARTICLE_SHALLOW_WATER_SPLASH, 0)
+		end
+		set_character_animation(m, CHAR_ANIM_KIRBY_IN_WATER_MOVE)
+		m.marioObj.header.gfx.animInfo.animAccel = ((math.abs(m.intendedMag) / 32) * 49152) + 16384
 	end
 
 	if downA and not downZ then
@@ -237,7 +247,7 @@ function act_kirby_swim(m)
 	if (m.controller.buttonPressed & B_BUTTON) ~= 0 and (m.intendedMag == 0 or m.forwardVel < 100) and not isOnSurface then
 		play_sound(SOUND_ACTION_SWIM_FAST, m.marioObj.header.gfx.cameraToObject)
 		m.marioObj.header.gfx.animInfo.animID = -1
-		set_character_animation(m, CHAR_ANIM_SWIM_PART1)
+		set_character_animation(m, CHAR_ANIM_KIRBY_IN_WATER_FLUTTER)
 		m.marioObj.header.gfx.animInfo.animFrame = 0
 		if m.forwardVel == 0 then
 			-- TODO: spawn bubble

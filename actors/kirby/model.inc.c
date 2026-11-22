@@ -70,9 +70,37 @@ Lights1 kirby_Kirby__Mouth_Inside__lights = gdSPDefLights1(
 	0x7F, 0x7F, 0x7F,
 	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
 
+Lights1 kirby_Goggles_Strap_lights = gdSPDefLights1(
+	0xD, 0xE, 0x13,
+	0x25, 0x27, 0x30, 0x28, 0x28, 0x28);
+
+Lights1 kirby_Goggles_Strap_Gold_lights = gdSPDefLights1(
+	0xD, 0xE, 0x13,
+	0x25, 0x27, 0x30, 0x28, 0x28, 0x28);
+
+Lights1 kirby_Tube_Base_lights = gdSPDefLights1(
+	0x7F, 0x7F, 0x0,
+	0xFF, 0xFF, 0x0, 0x28, 0x28, 0x28);
+
+Lights1 kirby_Tube_End_lights = gdSPDefLights1(
+	0x0, 0x1F, 0x62,
+	0x0, 0x48, 0xC6, 0x28, 0x28, 0x28);
+
+Lights1 kirby_Goggles_lights = gdSPDefLights1(
+	0xFF, 0xFF, 0xFF,
+	0x0, 0x0, 0x0, 0x28, 0x28, 0x28);
+
 Lights1 kirby_Kirby__Skin__001_lights = gdSPDefLights1(
 	0x7F, 0x41, 0x53,
 	0xFF, 0x89, 0xAA, 0x28, 0x28, 0x28);
+
+Lights1 kirby_Floatie_Colors_lights = gdSPDefLights1(
+	0x7F, 0x7F, 0x7F,
+	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
+
+Lights1 kirby_Floatie_Base_lights = gdSPDefLights1(
+	0x7F, 0x7F, 0x7F,
+	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
 
 Lights1 kirby_Kirby__Shoes__lights = gdSPDefLights1(
 	0x5C, 0x0, 0x13,
@@ -272,6 +300,38 @@ Texture kirby_wing_2_ia8[] = {
 
 Texture kirby_wing1_ia8[] = {
 	#include "actors/kirby/wing1.ia8.inc.c"
+};
+
+Texture kirby_Googles_Decal_ci4[] = {
+	#include "actors/kirby/Googles_Decal.ci4.inc.c"
+};
+
+Texture kirby_Googles_Decal_pal_rgba16[] = {
+	#include "actors/kirby/Googles_Decal.rgba16.pal"
+};
+
+Texture kirby_Goggles_ci8[] = {
+	#include "actors/kirby/Goggles.ci8.inc.c"
+};
+
+Texture kirby_Goggles_pal_rgba16[] = {
+	#include "actors/kirby/Goggles.rgba16.pal"
+};
+
+Texture kirby_FloatieColors_ci8[] = {
+	#include "actors/kirby/FloatieColors.ci8.inc.c"
+};
+
+Texture kirby_FloatieColors_pal_rgba16[] = {
+	#include "actors/kirby/FloatieColors.rgba16.pal"
+};
+
+Texture kirby_FloatieBase_ci4[] = {
+	#include "actors/kirby/FloatieBase.ci4.inc.c"
+};
+
+Texture kirby_FloatieBase_pal_rgba16[] = {
+	#include "actors/kirby/FloatieBase.rgba16.pal"
 };
 
 Texture kirby_Metal_Shade_rgba16_rgba16[] = {
@@ -767,6 +827,112 @@ Gfx kirby_Left_Wing_DL_mesh_layer_4_tri_1[] = {
 	gsSPEndDisplayList(),
 };
 
+Vtx kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_vtx_0[17] = {
+	{{{144, 119, 173}, 0, {1008, 1008}, {0x7A, 0xDE, 0x00, 0xFF}}},
+	{{{141, 111, 126}, 0, {1008, -16}, {0x7A, 0xDE, 0x00, 0xFF}}},
+	{{{153, 151, 138}, 0, {-16, -16}, {0x7A, 0xDE, 0x00, 0xFF}}},
+	{{{41, -138, -138}, 0, {-16, -16}, {0x19, 0xA8, 0xA8, 0xFF}}},
+	{{{41, 0, -196}, 0, {-16, 1008}, {0x1B, 0x01, 0x84, 0xFF}}},
+	{{{81, 0, -188}, 0, {-16, 1008}, {0x1B, 0x01, 0x84, 0xFF}}},
+	{{{81, -133, -133}, 0, {-16, 1008}, {0x19, 0xA8, 0xA8, 0xFF}}},
+	{{{41, -195, 0}, 0, {1008, -16}, {0x19, 0x83, 0x00, 0xFF}}},
+	{{{81, -188, 0}, 0, {1008, 1008}, {0x19, 0x83, 0x00, 0xFF}}},
+	{{{81, -133, 133}, 0, {-16, 1008}, {0x19, 0xA8, 0x58, 0xFF}}},
+	{{{81, 0, 187}, 0, {1008, 1008}, {0x1B, 0x01, 0x7C, 0xFF}}},
+	{{{41, 0, 195}, 0, {1008, -16}, {0x1B, 0x01, 0x7C, 0xFF}}},
+	{{{41, -138, 138}, 0, {-16, -16}, {0x19, 0xA8, 0x58, 0xFF}}},
+	{{{81, -188, 0}, 0, {-16, 1008}, {0x19, 0x83, 0x00, 0xFF}}},
+	{{{81, -133, 133}, 0, {1008, 1008}, {0x19, 0xA8, 0x58, 0xFF}}},
+	{{{41, -138, 138}, 0, {1008, -16}, {0x19, 0xA8, 0x58, 0xFF}}},
+	{{{41, -195, 0}, 0, {-16, -16}, {0x19, 0x83, 0x00, 0xFF}}},
+};
+
+Gfx kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_vtx_0 + 0, 17, 0),
+	gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
+	gsSP2Triangles(3, 5, 6, 0, 6, 7, 3, 0),
+	gsSP2Triangles(6, 8, 7, 0, 9, 10, 11, 0),
+	gsSP2Triangles(9, 11, 12, 0, 13, 14, 15, 0),
+	gsSP1Triangle(13, 15, 16, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_vtx_1[8] = {
+	{{{41, 0, -196}, 0, {599, 240}, {0x1B, 0x01, 0x84, 0xFF}}},
+	{{{41, 155, -129}, 0, {57, 240}, {0x1B, 0x32, 0x8E, 0xFF}}},
+	{{{81, 145, -123}, 0, {87, -16}, {0x1B, 0x32, 0x8E, 0xFF}}},
+	{{{81, 0, -188}, 0, {599, -16}, {0x1B, 0x01, 0x84, 0xFF}}},
+	{{{81, 0, 187}, 0, {599, -16}, {0x1B, 0x01, 0x7C, 0xFF}}},
+	{{{81, 145, 123}, 0, {87, -16}, {0x1B, 0x32, 0x72, 0xFF}}},
+	{{{41, 155, 129}, 0, {57, 240}, {0x1B, 0x32, 0x72, 0xFF}}},
+	{{{41, 0, 195}, 0, {599, 240}, {0x1B, 0x01, 0x7C, 0xFF}}},
+};
+
+Gfx kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_tri_1[] = {
+	gsSPVertex(kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_vtx_1 + 0, 8, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(4, 5, 6, 0, 4, 6, 7, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_vtx_2[10] = {
+	{{{-42, 216, 29}, 0, {1008, 1008}, {0x91, 0x30, 0xDA, 0xFF}}},
+	{{{5, 224, 36}, 0, {-16, -16}, {0x56, 0x5D, 0xF8, 0xFF}}},
+	{{{-3, 196, -18}, 0, {-16, -16}, {0x1A, 0xE9, 0x86, 0xFF}}},
+	{{{-51, 174, 172}, 0, {1008, 1008}, {0xA3, 0xFF, 0x57, 0xFF}}},
+	{{{-14, 155, 126}, 0, {1008, -16}, {0xF0, 0x8D, 0xCD, 0xFF}}},
+	{{{-3, 196, -18}, 0, {1008, -16}, {0x1A, 0xE9, 0x86, 0xFF}}},
+	{{{-3, 195, 138}, 0, {-16, -16}, {0x31, 0x74, 0x14, 0xFF}}},
+	{{{98, 132, 173}, 0, {1008, 1008}, {0xF6, 0xDD, 0x7A, 0xFF}}},
+	{{{96, 124, 126}, 0, {1008, -16}, {0xE9, 0xAE, 0xA1, 0xFF}}},
+	{{{107, 164, 138}, 0, {-16, -16}, {0x21, 0x76, 0xDF, 0xFF}}},
+};
+
+Gfx kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_tri_2[] = {
+	gsSPVertex(kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_vtx_2 + 0, 10, 0),
+	gsSP2Triangles(0, 1, 2, 0, 1, 0, 3, 0),
+	gsSP2Triangles(0, 4, 3, 0, 0, 5, 4, 0),
+	gsSP2Triangles(5, 6, 4, 0, 5, 1, 6, 0),
+	gsSP2Triangles(1, 3, 6, 0, 6, 3, 7, 0),
+	gsSP2Triangles(3, 8, 7, 0, 3, 4, 8, 0),
+	gsSP2Triangles(4, 9, 8, 0, 4, 6, 9, 0),
+	gsSP1Triangle(6, 7, 9, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_vtx_3[6] = {
+	{{{98, 132, 173}, 0, {1008, 1008}, {0xF6, 0xDD, 0x7A, 0xFF}}},
+	{{{96, 124, 126}, 0, {1008, -16}, {0xE9, 0xAE, 0xA1, 0xFF}}},
+	{{{141, 111, 126}, 0, {1008, -16}, {0x31, 0xA9, 0xB1, 0xFF}}},
+	{{{153, 151, 138}, 0, {-16, -16}, {0x60, 0x4F, 0xE4, 0xFF}}},
+	{{{107, 164, 138}, 0, {-16, -16}, {0x21, 0x76, 0xDF, 0xFF}}},
+	{{{144, 119, 173}, 0, {1008, 1008}, {0x3B, 0xD0, 0x66, 0xFF}}},
+};
+
+Gfx kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_tri_3[] = {
+	gsSPVertex(kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_vtx_3 + 0, 6, 0),
+	gsSP2Triangles(0, 1, 2, 0, 1, 3, 2, 0),
+	gsSP2Triangles(1, 4, 3, 0, 4, 5, 3, 0),
+	gsSP2Triangles(4, 0, 5, 0, 0, 2, 5, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_6_vtx_0[6] = {
+	{{{141, 167, 0}, 0, {1008, -16}, {0x25, 0x7A, 0x00, 0xFF}}},
+	{{{141, 125, -137}, 0, {13, -16}, {0x23, 0x75, 0xDC, 0xFF}}},
+	{{{-17, 171, -143}, 0, {13, 1008}, {0x23, 0x75, 0xDC, 0xFF}}},
+	{{{-17, 215, 0}, 0, {1008, 1008}, {0x25, 0x7A, 0x00, 0xFF}}},
+	{{{141, 125, 137}, 0, {2003, -16}, {0x23, 0x75, 0x24, 0xFF}}},
+	{{{-17, 171, 142}, 0, {2003, 1008}, {0x23, 0x75, 0x24, 0xFF}}},
+};
+
+Gfx kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_6_tri_0[] = {
+	gsSPVertex(kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_6_vtx_0 + 0, 6, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(4, 0, 3, 0, 4, 3, 5, 0),
+	gsSPEndDisplayList(),
+};
+
 Vtx kirby_Left_Arm_Color_mesh_layer_1_vtx_0[43] = {
 	{{{-10, 0, -44}, 0, {752, 155}, {0xB5, 0x01, 0x99, 0xFF}}},
 	{{{-33, 0, 0}, 0, {688, -16}, {0x81, 0x01, 0x00, 0xFF}}},
@@ -1064,6 +1230,91 @@ Gfx kirby_Classic_Arm_Switch_Option_Classic_Arm__RightColor_mesh_layer_1_tri_0[]
 	gsSP2Triangles(38, 32, 37, 0, 38, 31, 32, 0),
 	gsSP2Triangles(38, 39, 31, 0, 37, 35, 40, 0),
 	gsSP2Triangles(41, 40, 35, 0, 31, 42, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_vtx_0[24] = {
+	{{{-127, 0, -304}, 0, {-348, -16}, {0x00, 0x00, 0x81, 0xFF}}},
+	{{{-127, 273, -140}, 0, {-690, -16}, {0x00, 0x70, 0xC4, 0xFF}}},
+	{{{-53, 200, -109}, 0, {-690, 112}, {0x7C, 0x15, 0xEF, 0xFF}}},
+	{{{-53, 0, -238}, 0, {-348, 112}, {0x7B, 0x00, 0xE1, 0xFF}}},
+	{{{-127, 0, -173}, 0, {-348, 240}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{-127, 130, -80}, 0, {-690, 240}, {0x00, 0x92, 0x3F, 0xFF}}},
+	{{{-127, -130, -80}, 0, {-7, 240}, {0x00, 0x6E, 0x3F, 0xFF}}},
+	{{{-53, -200, -109}, 0, {-7, 112}, {0x7C, 0xEB, 0xEF, 0xFF}}},
+	{{{-127, -273, -140}, 0, {-7, -16}, {0x00, 0x90, 0xC4, 0xFF}}},
+	{{{-127, -273, 138}, 0, {-1713, -16}, {0x00, 0x90, 0x3C, 0xFF}}},
+	{{{-127, -273, -140}, 0, {-2054, -16}, {0x00, 0x90, 0xC4, 0xFF}}},
+	{{{-53, -200, -109}, 0, {-2054, 112}, {0x7C, 0xEB, 0xEF, 0xFF}}},
+	{{{-53, -200, 107}, 0, {-1713, 112}, {0x7C, 0xEB, 0x11, 0xFF}}},
+	{{{-127, -130, 78}, 0, {-1713, 240}, {0x00, 0x6E, 0xC1, 0xFF}}},
+	{{{-127, -130, -80}, 0, {-2054, 240}, {0x00, 0x6E, 0x3F, 0xFF}}},
+	{{{-127, 0, 171}, 0, {-1372, 240}, {0x00, 0x00, 0x81, 0xFF}}},
+	{{{-53, 0, 237}, 0, {-1372, 112}, {0x7B, 0x00, 0x1F, 0xFF}}},
+	{{{-127, 130, 78}, 0, {-1030, 240}, {0x00, 0x92, 0xC1, 0xFF}}},
+	{{{-53, 200, 107}, 0, {-1030, 112}, {0x7C, 0x15, 0x11, 0xFF}}},
+	{{{-127, 130, -80}, 0, {-689, 240}, {0x00, 0x92, 0x3F, 0xFF}}},
+	{{{-53, 200, -109}, 0, {-689, 112}, {0x7C, 0x15, 0xEF, 0xFF}}},
+	{{{-127, 273, -140}, 0, {-689, -16}, {0x00, 0x70, 0xC4, 0xFF}}},
+	{{{-127, 273, 138}, 0, {-1030, -16}, {0x00, 0x70, 0x3C, 0xFF}}},
+	{{{-127, 0, 302}, 0, {-1372, -16}, {0x00, 0x00, 0x7F, 0xFF}}},
+};
+
+Gfx kirby_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_vtx_0 + 0, 24, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(4, 3, 2, 0, 4, 2, 5, 0),
+	gsSP2Triangles(6, 3, 4, 0, 6, 7, 3, 0),
+	gsSP2Triangles(8, 3, 7, 0, 8, 0, 3, 0),
+	gsSP2Triangles(9, 10, 11, 0, 9, 11, 12, 0),
+	gsSP2Triangles(13, 12, 11, 0, 13, 11, 14, 0),
+	gsSP2Triangles(15, 12, 13, 0, 15, 16, 12, 0),
+	gsSP2Triangles(17, 16, 15, 0, 17, 18, 16, 0),
+	gsSP2Triangles(19, 18, 17, 0, 19, 20, 18, 0),
+	gsSP2Triangles(21, 18, 20, 0, 21, 22, 18, 0),
+	gsSP2Triangles(22, 16, 18, 0, 22, 23, 16, 0),
+	gsSP2Triangles(23, 12, 16, 0, 23, 9, 12, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_vtx_1[21] = {
+	{{{-127, 0, -173}, 0, {-16, 547}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{-201, -200, -109}, 0, {496, 291}, {0x84, 0xEB, 0xEF, 0xFF}}},
+	{{{-127, -130, -80}, 0, {496, 547}, {0x00, 0x6E, 0x3F, 0xFF}}},
+	{{{-201, 0, -238}, 0, {-16, 291}, {0x85, 0x00, 0xE1, 0xFF}}},
+	{{{-127, 130, -80}, 0, {-528, 547}, {0x00, 0x92, 0x3F, 0xFF}}},
+	{{{-201, 200, -109}, 0, {-528, 291}, {0x84, 0x15, 0xEF, 0xFF}}},
+	{{{-127, 130, 78}, 0, {-1050, 547}, {0x00, 0x92, 0xC1, 0xFF}}},
+	{{{-201, 200, 107}, 0, {-1050, 291}, {0x84, 0x15, 0x11, 0xFF}}},
+	{{{-127, 0, 171}, 0, {-1562, 547}, {0x00, 0x00, 0x81, 0xFF}}},
+	{{{-201, 0, 237}, 0, {-1562, 291}, {0x85, 0x00, 0x1F, 0xFF}}},
+	{{{-127, -130, 78}, 0, {-2074, 547}, {0x00, 0x6E, 0xC1, 0xFF}}},
+	{{{-201, -200, 107}, 0, {-2074, 291}, {0x84, 0xEB, 0x11, 0xFF}}},
+	{{{-201, -200, -109}, 0, {-2597, 291}, {0x84, 0xEB, 0xEF, 0xFF}}},
+	{{{-127, -130, -80}, 0, {-2597, 547}, {0x00, 0x6E, 0x3F, 0xFF}}},
+	{{{-127, -273, -140}, 0, {-2597, 25}, {0x00, 0x90, 0xC4, 0xFF}}},
+	{{{-127, -273, 138}, 0, {-2074, 25}, {0x00, 0x90, 0x3C, 0xFF}}},
+	{{{-127, 0, 302}, 0, {-1562, 25}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{-127, 273, 138}, 0, {-1050, 25}, {0x00, 0x70, 0x3C, 0xFF}}},
+	{{{-127, 273, -140}, 0, {-528, 25}, {0x00, 0x70, 0xC4, 0xFF}}},
+	{{{-127, 0, -304}, 0, {-16, 25}, {0x00, 0x00, 0x81, 0xFF}}},
+	{{{-127, -273, -140}, 0, {496, 25}, {0x00, 0x90, 0xC4, 0xFF}}},
+};
+
+Gfx kirby_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_tri_1[] = {
+	gsSPVertex(kirby_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_vtx_1 + 0, 21, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSP2Triangles(4, 3, 0, 0, 4, 5, 3, 0),
+	gsSP2Triangles(6, 5, 4, 0, 6, 7, 5, 0),
+	gsSP2Triangles(8, 7, 6, 0, 8, 9, 7, 0),
+	gsSP2Triangles(10, 9, 8, 0, 10, 11, 9, 0),
+	gsSP2Triangles(12, 11, 10, 0, 12, 10, 13, 0),
+	gsSP2Triangles(11, 12, 14, 0, 11, 14, 15, 0),
+	gsSP2Triangles(16, 11, 15, 0, 16, 9, 11, 0),
+	gsSP2Triangles(17, 9, 16, 0, 17, 7, 9, 0),
+	gsSP2Triangles(18, 7, 17, 0, 18, 5, 7, 0),
+	gsSP2Triangles(19, 5, 18, 0, 19, 3, 5, 0),
+	gsSP2Triangles(20, 3, 19, 0, 20, 1, 3, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -2672,6 +2923,108 @@ Gfx mat_revert_kirby_Wing_Base[] = {
 	gsSPEndDisplayList(),
 };
 
+Gfx mat_kirby_Goggles_Strap[] = {
+	gsSPClearGeometryMode(G_CULL_BACK),
+	gsSPSetLights1(kirby_Goggles_Strap_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT, 0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_kirby_Goggles_Strap[] = {
+	gsSPSetGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_kirby_Goggles_Strap_Gold[] = {
+	gsSPClearGeometryMode(G_CULL_BACK),
+	gsSPSetLights1(kirby_Goggles_Strap_Gold_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, SHADE, TEXEL0_ALPHA, SHADE, 0, 0, 0, ENVIRONMENT, TEXEL0, SHADE, TEXEL0_ALPHA, SHADE, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, kirby_Googles_Decal_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 1),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_16b, 1, kirby_Googles_Decal_ci4),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_16b, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 31, 2048),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_4b, 1, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 3, 0, G_TX_CLAMP | G_TX_NOMIRROR, 4, 0),
+	gsDPSetTileSize(0, 0, 0, 60, 28),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_kirby_Goggles_Strap_Gold[] = {
+	gsSPSetGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_kirby_Tube_Base[] = {
+	gsSPSetLights1(kirby_Tube_Base_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT, 0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_kirby_Tube_Base[] = {
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_kirby_Tube_End[] = {
+	gsSPSetLights1(kirby_Tube_End_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT, 0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_kirby_Tube_End[] = {
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_kirby_Goggles[] = {
+	gsSPClearGeometryMode(G_CULL_BACK),
+	gsSPSetLights1(kirby_Goggles_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, kirby_Goggles_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 91),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, kirby_Goggles_ci8),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 6, 0),
+	gsDPSetTileSize(0, 0, 0, 252, 124),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_kirby_Goggles[] = {
+	gsSPSetGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPEndDisplayList(),
+};
+
 Gfx mat_kirby_Kirby__Skin__001[] = {
 	gsSPCopyLightsPlayerPart(SKIN),
 	gsDPPipeSync(),
@@ -2684,6 +3037,56 @@ Gfx mat_kirby_Kirby__Skin__001[] = {
 Gfx mat_revert_kirby_Kirby__Skin__001[] = {
 	gsDPPipeSync(),
 	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_kirby_Floatie_Colors[] = {
+	gsSPSetLights1(kirby_Floatie_Colors_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, kirby_FloatieColors_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 2),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, kirby_FloatieColors_ci8),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 63, 1024),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 2, 0, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 3, 0, G_TX_WRAP | G_TX_NOMIRROR, 4, 0),
+	gsDPSetTileSize(0, 0, 0, 60, 28),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_kirby_Floatie_Colors[] = {
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_kirby_Floatie_Base[] = {
+	gsSPSetLights1(kirby_Floatie_Base_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, kirby_FloatieBase_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 4),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_16b, 1, kirby_FloatieBase_ci4),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_16b, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 63, 2048),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_4b, 1, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 4, 0, G_TX_WRAP | G_TX_NOMIRROR, 4, 0),
+	gsDPSetTileSize(0, 0, 0, 60, 60),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_kirby_Floatie_Base[] = {
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
 	gsSPEndDisplayList(),
 };
 
@@ -3398,6 +3801,29 @@ Gfx kirby_Left_Wing_DL_mesh_layer_4[] = {
 	gsSPEndDisplayList(),
 };
 
+Gfx kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_Goggles_Strap),
+	gsSPDisplayList(kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_Goggles_Strap),
+	gsSPDisplayList(mat_kirby_Goggles_Strap_Gold),
+	gsSPDisplayList(kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_kirby_Goggles_Strap_Gold),
+	gsSPDisplayList(mat_kirby_Tube_Base),
+	gsSPDisplayList(kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_kirby_Tube_Base),
+	gsSPDisplayList(mat_kirby_Tube_End),
+	gsSPDisplayList(kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_tri_3),
+	gsSPDisplayList(mat_revert_kirby_Tube_End),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_6[] = {
+	gsSPDisplayList(mat_kirby_Goggles),
+	gsSPDisplayList(kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_6_tri_0),
+	gsSPDisplayList(mat_revert_kirby_Goggles),
+	gsSPEndDisplayList(),
+};
+
 Gfx kirby_Left_Arm_Color_mesh_layer_1[] = {
 	gsSPDisplayList(mat_kirby_Kirby__Skin_),
 	gsSPDisplayList(kirby_Left_Arm_Color_mesh_layer_1_tri_0),
@@ -3423,6 +3849,16 @@ Gfx kirby_Classic_Arm_Switch_Option_Classic_Arm__RightColor_mesh_layer_1[] = {
 	gsSPDisplayList(mat_kirby_Kirby__Skin__001),
 	gsSPDisplayList(kirby_Classic_Arm_Switch_Option_Classic_Arm__RightColor_mesh_layer_1_tri_0),
 	gsSPDisplayList(mat_revert_kirby_Kirby__Skin__001),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_Floatie_Switch_Option_Floatie_DL_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_Floatie_Colors),
+	gsSPDisplayList(kirby_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_Floatie_Colors),
+	gsSPDisplayList(mat_kirby_Floatie_Base),
+	gsSPDisplayList(kirby_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_kirby_Floatie_Base),
 	gsSPEndDisplayList(),
 };
 

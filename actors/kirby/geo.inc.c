@@ -416,6 +416,14 @@ const GeoLayout kirby_Head_Full[] = {
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
+const GeoLayout kirby_Goggles[] = {
+	GEO_NODE_START(),
+	GEO_OPEN_NODE(),
+		GEO_DISPLAY_LIST(LAYER_OPAQUE, kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1),
+		GEO_DISPLAY_LIST(LAYER_TRANSPARENT_DECAL, kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_6),
+	GEO_CLOSE_NODE(),
+	GEO_RETURN(),
+};
 const GeoLayout kirby_Classic_Kirby_Arm_Left[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
@@ -440,6 +448,13 @@ const GeoLayout kirby_Classic_Kirby_Arm_Right[] = {
 			GEO_CLOSE_NODE(),
 			GEO_HELD_OBJECT(0, 136, 0, 0, geo_switch_mario_hand_grab_pos),
 		GEO_CLOSE_NODE(),
+	GEO_CLOSE_NODE(),
+	GEO_RETURN(),
+};
+const GeoLayout kirby_Floatie[] = {
+	GEO_NODE_START(),
+	GEO_OPEN_NODE(),
+		GEO_DISPLAY_LIST(LAYER_OPAQUE, kirby_Floatie_Switch_Option_Floatie_DL_mesh_layer_1),
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
@@ -513,7 +528,7 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
-const GeoLayout kirby_Metal_Kirby_Switch_Option_Head_Inhaling_001[] = {
+const GeoLayout kirby_Metal_Kirby_Switch_Option_Metal_Head_Inhaling[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
 		GEO_SWITCH_CASE(0, geo_switch_mario_eyes),
@@ -606,7 +621,7 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
-const GeoLayout kirby_Metal_Kirby_Switch_Option_Head_Full_001[] = {
+const GeoLayout kirby_Metal_Kirby_Switch_Option_Metal_Head_Full[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
 		GEO_SWITCH_CASE(0, geo_switch_mario_eyes),
@@ -629,7 +644,7 @@ const GeoLayout kirby_Metal_Kirby_Switch_Option_Head_Full_001[] = {
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
-const GeoLayout kirby_Metal_Kirby_Switch_Option_Classic_Kirby_Arm_Left_001[] = {
+const GeoLayout kirby_Metal_Kirby_Switch_Option_Metal_Classic_Kirby_Arm_Left[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
 		GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, kirby_Metal_Kirby_Switch_Option_Classic_Arm_Switch_Option_Classic_Arm_Left_Color_mesh_layer_1),
@@ -642,7 +657,7 @@ const GeoLayout kirby_Metal_Kirby_Switch_Option_Classic_Kirby_Arm_Left_001[] = {
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
-const GeoLayout kirby_Metal_Kirby_Switch_Option_Classic_Kirby_Arm_Right_001[] = {
+const GeoLayout kirby_Metal_Kirby_Switch_Option_Metal_Classic_Kirby_Arm_Right[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
 		GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, kirby_Metal_Kirby_Switch_Option_Classic_Arm_Switch_Option_Classic_Arm_Right_Color_mesh_layer_1),
@@ -726,7 +741,7 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
-const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Head_Inhaling_001[] = {
+const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Metal_Head_Inhaling[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
 		GEO_SWITCH_CASE(0, geo_switch_mario_eyes),
@@ -819,7 +834,7 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
-const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Head_Full_001[] = {
+const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Metal_Head_Full[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
 		GEO_SWITCH_CASE(0, geo_switch_mario_eyes),
@@ -842,7 +857,7 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
-const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Classic_Kirby_Arm_Left_001[] = {
+const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Metal_Classic_Kirby_Arm_Left[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
 		GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, kirby_Metal_Kirby_Switch_Option_Classic_Arm_Switch_Option_Classic_Arm_Left_Color_mesh_layer_1),
@@ -855,7 +870,7 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
-const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Classic_Kirby_Arm_Right_001[] = {
+const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Metal_Classic_Kirby_Arm_Right[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
 		GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, kirby_Metal_Kirby_Switch_Option_Classic_Arm_Switch_Option_Classic_Arm_Right_Color_mesh_layer_1),
@@ -899,8 +914,8 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State
 												GEO_OPEN_NODE(),
 													GEO_DISPLAY_LIST(LAYER_TRANSPARENT, kirby_Metal_Kirby_Switch_Option_Head_DL_mesh_layer_1),
 												GEO_CLOSE_NODE(),
-												GEO_BRANCH(1, kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Head_Inhaling_001),
-												GEO_BRANCH(1, kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Head_Full_001),
+												GEO_BRANCH(1, kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Metal_Head_Inhaling),
+												GEO_BRANCH(1, kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Metal_Head_Full),
 											GEO_CLOSE_NODE(),
 										GEO_CLOSE_NODE(),
 									GEO_CLOSE_NODE(),
@@ -937,7 +952,7 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State
 											GEO_CLOSE_NODE(),
 										GEO_CLOSE_NODE(),
 									GEO_CLOSE_NODE(),
-									GEO_BRANCH(1, kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Classic_Kirby_Arm_Left_001),
+									GEO_BRANCH(1, kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Metal_Classic_Kirby_Arm_Left),
 								GEO_CLOSE_NODE(),
 							GEO_CLOSE_NODE(),
 							GEO_ANIMATED_PART(LAYER_OPAQUE, -1, 0, -144, NULL),
@@ -955,7 +970,7 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State
 											GEO_HELD_OBJECT(0, 126, 0, 0, geo_switch_mario_hand_grab_pos),
 										GEO_CLOSE_NODE(),
 									GEO_CLOSE_NODE(),
-									GEO_BRANCH(1, kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Classic_Kirby_Arm_Right_001),
+									GEO_BRANCH(1, kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State_Switch_opt1_jump_kirby_Metal_Kirby_Switch_Option_Metal_Classic_Kirby_Arm_Right),
 								GEO_CLOSE_NODE(),
 							GEO_CLOSE_NODE(),
 						GEO_CLOSE_NODE(),
@@ -999,7 +1014,7 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt2_Cap_State
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
-const GeoLayout kirby_Metal_Kirby_002[] = {
+const GeoLayout kirby_Metal_Kirby[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
 		GEO_SWITCH_CASE(0, geo_switch_mario_cap_effect),
@@ -1033,8 +1048,8 @@ const GeoLayout kirby_Metal_Kirby_002[] = {
 														GEO_OPEN_NODE(),
 															GEO_DISPLAY_LIST(LAYER_OPAQUE, kirby_Metal_Kirby_Switch_Option_Head_DL_mesh_layer_1),
 														GEO_CLOSE_NODE(),
-														GEO_BRANCH(1, kirby_Metal_Kirby_Switch_Option_Head_Inhaling_001),
-														GEO_BRANCH(1, kirby_Metal_Kirby_Switch_Option_Head_Full_001),
+														GEO_BRANCH(1, kirby_Metal_Kirby_Switch_Option_Metal_Head_Inhaling),
+														GEO_BRANCH(1, kirby_Metal_Kirby_Switch_Option_Metal_Head_Full),
 													GEO_CLOSE_NODE(),
 												GEO_CLOSE_NODE(),
 											GEO_CLOSE_NODE(),
@@ -1071,7 +1086,7 @@ const GeoLayout kirby_Metal_Kirby_002[] = {
 													GEO_CLOSE_NODE(),
 												GEO_CLOSE_NODE(),
 											GEO_CLOSE_NODE(),
-											GEO_BRANCH(1, kirby_Metal_Kirby_Switch_Option_Classic_Kirby_Arm_Left_001),
+											GEO_BRANCH(1, kirby_Metal_Kirby_Switch_Option_Metal_Classic_Kirby_Arm_Left),
 										GEO_CLOSE_NODE(),
 									GEO_CLOSE_NODE(),
 									GEO_ANIMATED_PART(LAYER_OPAQUE, -1, 0, -144, NULL),
@@ -1089,7 +1104,7 @@ const GeoLayout kirby_Metal_Kirby_002[] = {
 													GEO_HELD_OBJECT(0, 126, 0, 0, geo_switch_mario_hand_grab_pos),
 												GEO_CLOSE_NODE(),
 											GEO_CLOSE_NODE(),
-											GEO_BRANCH(1, kirby_Metal_Kirby_Switch_Option_Classic_Kirby_Arm_Right_001),
+											GEO_BRANCH(1, kirby_Metal_Kirby_Switch_Option_Metal_Classic_Kirby_Arm_Right),
 										GEO_CLOSE_NODE(),
 									GEO_CLOSE_NODE(),
 								GEO_CLOSE_NODE(),
@@ -1554,6 +1569,14 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_kirb
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
+const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_kirby_Goggles[] = {
+	GEO_NODE_START(),
+	GEO_OPEN_NODE(),
+		GEO_DISPLAY_LIST(LAYER_TRANSPARENT, kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1),
+		GEO_DISPLAY_LIST(LAYER_TRANSPARENT, kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_6),
+	GEO_CLOSE_NODE(),
+	GEO_RETURN(),
+};
 const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_kirby_Classic_Kirby_Arm_Left[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
@@ -1578,6 +1601,13 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_kirb
 			GEO_CLOSE_NODE(),
 			GEO_HELD_OBJECT(0, 136, 0, 0, geo_switch_mario_hand_grab_pos),
 		GEO_CLOSE_NODE(),
+	GEO_CLOSE_NODE(),
+	GEO_RETURN(),
+};
+const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_kirby_Floatie[] = {
+	GEO_NODE_START(),
+	GEO_OPEN_NODE(),
+		GEO_DISPLAY_LIST(LAYER_TRANSPARENT, kirby_Floatie_Switch_Option_Floatie_DL_mesh_layer_1),
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
@@ -1886,6 +1916,13 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1[] = {
 										GEO_CLOSE_NODE(),
 									GEO_CLOSE_NODE(),
 									GEO_TRANSLATE_NODE(LAYER_FORCE, 0, 0, 0),
+									GEO_SWITCH_CASE(1, kirbyWater_JJJ),
+									GEO_OPEN_NODE(),
+										GEO_NODE_START(),
+										GEO_OPEN_NODE(),
+										GEO_CLOSE_NODE(),
+										GEO_BRANCH(1, kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_kirby_Goggles),
+									GEO_CLOSE_NODE(),
 								GEO_CLOSE_NODE(),
 							GEO_CLOSE_NODE(),
 							GEO_ANIMATED_PART(LAYER_OPAQUE, -2, 0, 144, NULL),
@@ -1922,6 +1959,13 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1[] = {
 									GEO_CLOSE_NODE(),
 									GEO_BRANCH(1, kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_kirby_Classic_Kirby_Arm_Right),
 								GEO_CLOSE_NODE(),
+							GEO_CLOSE_NODE(),
+							GEO_SWITCH_CASE(0, kirbyWater_JJJ),
+							GEO_OPEN_NODE(),
+								GEO_NODE_START(),
+								GEO_OPEN_NODE(),
+								GEO_CLOSE_NODE(),
+								GEO_BRANCH(1, kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_kirby_Floatie),
 							GEO_CLOSE_NODE(),
 						GEO_CLOSE_NODE(),
 					GEO_CLOSE_NODE(),
@@ -2288,6 +2332,13 @@ const GeoLayout kirby_geo[] = {
 																GEO_CLOSE_NODE(),
 															GEO_CLOSE_NODE(),
 															GEO_TRANSLATE_NODE(LAYER_FORCE, 0, 0, 0),
+															GEO_SWITCH_CASE(1, kirbyWater_JJJ),
+															GEO_OPEN_NODE(),
+																GEO_NODE_START(),
+																GEO_OPEN_NODE(),
+																GEO_CLOSE_NODE(),
+																GEO_BRANCH(1, kirby_Goggles),
+															GEO_CLOSE_NODE(),
 														GEO_CLOSE_NODE(),
 													GEO_CLOSE_NODE(),
 													GEO_ANIMATED_PART(LAYER_OPAQUE, -2, 0, 144, NULL),
@@ -2324,6 +2375,13 @@ const GeoLayout kirby_geo[] = {
 															GEO_CLOSE_NODE(),
 															GEO_BRANCH(1, kirby_Classic_Kirby_Arm_Right),
 														GEO_CLOSE_NODE(),
+													GEO_CLOSE_NODE(),
+													GEO_SWITCH_CASE(0, kirbyWater_JJJ),
+													GEO_OPEN_NODE(),
+														GEO_NODE_START(),
+														GEO_OPEN_NODE(),
+														GEO_CLOSE_NODE(),
+														GEO_BRANCH(1, kirby_Floatie),
 													GEO_CLOSE_NODE(),
 												GEO_CLOSE_NODE(),
 											GEO_CLOSE_NODE(),
@@ -2365,8 +2423,8 @@ const GeoLayout kirby_geo[] = {
 								GEO_CLOSE_NODE(),
 							GEO_CLOSE_NODE(),
 							GEO_BRANCH(1, kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1),
-							GEO_BRANCH(1, kirby_Metal_Kirby_002),
-							GEO_BRANCH(1, kirby_Metal_Kirby_002),
+							GEO_BRANCH(1, kirby_Metal_Kirby),
+							GEO_BRANCH(1, kirby_Metal_Kirby),
 						GEO_CLOSE_NODE(),
 					GEO_CLOSE_NODE(),
 				GEO_CLOSE_NODE(),
@@ -2378,6 +2436,7 @@ const GeoLayout kirby_geo[] = {
 		GEO_DISPLAY_LIST(LAYER_OPAQUE, kirby_material_revert_render_settings),
 		GEO_DISPLAY_LIST(LAYER_ALPHA, kirby_material_revert_render_settings),
 		GEO_DISPLAY_LIST(LAYER_TRANSPARENT, kirby_material_revert_render_settings),
+		GEO_DISPLAY_LIST(LAYER_TRANSPARENT_DECAL, kirby_material_revert_render_settings),
 	GEO_CLOSE_NODE(),
 	GEO_END(),
 };
