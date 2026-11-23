@@ -278,7 +278,8 @@ if charSelect then
 			end
 		end
 
-		if gPlayerSyncTable[idx].kirbyFallTimer_JJJ > 40 and m.action == ACT_VERTICAL_WIND and incomingAction == ACT_DIVE_SLIDE then
+		--if gPlayerSyncTable[idx].kirbyFallTimer_JJJ > 40 and m.action == ACT_VERTICAL_WIND and incomingAction == ACT_DIVE_SLIDE then
+		if m.action == ACT_VERTICAL_WIND and incomingAction == ACT_DIVE_SLIDE then
 			for i = 1, 3 do
 				spawn_non_sync_object(id_bhvPoundTinyStarParticle, E_MODEL_CARTOON_STAR, m.pos.x, m.pos.y, m.pos.z, function (o) 
 					o.oMoveAngleYaw = (i * 65536) / 3;

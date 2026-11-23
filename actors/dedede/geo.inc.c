@@ -12,6 +12,15 @@ const GeoLayout dedede_Beak_Full[] = {
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
+const GeoLayout dedede_Goggles[] = {
+	GEO_NODE_START(),
+	GEO_OPEN_NODE(),
+		GEO_DISPLAY_LIST(LAYER_OPAQUE, dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_1),
+		GEO_DISPLAY_LIST(LAYER_TRANSPARENT_DECAL, dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_6),
+		GEO_DISPLAY_LIST(LAYER_ALPHA, dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_4),
+	GEO_CLOSE_NODE(),
+	GEO_RETURN(),
+};
 const GeoLayout dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt0_Capless_Switch_opt1_Capless_Head_Eye_State_Switch_opt1[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
@@ -171,6 +180,13 @@ const GeoLayout dedede_Kabu_Partner[] = {
 const GeoLayout dedede_Nothing[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
+	GEO_CLOSE_NODE(),
+	GEO_RETURN(),
+};
+const GeoLayout dedede_Floatie[] = {
+	GEO_NODE_START(),
+	GEO_OPEN_NODE(),
+		GEO_DISPLAY_LIST(LAYER_OPAQUE, dedede_Floatie_Switch_Option_Floatie_DL_mesh_layer_1),
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
@@ -1099,6 +1115,15 @@ const GeoLayout dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_ded
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
+const GeoLayout dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_dedede_Goggles[] = {
+	GEO_NODE_START(),
+	GEO_OPEN_NODE(),
+		GEO_DISPLAY_LIST(LAYER_TRANSPARENT, dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_1),
+		GEO_DISPLAY_LIST(LAYER_TRANSPARENT, dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_6),
+		GEO_DISPLAY_LIST(LAYER_TRANSPARENT, dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_4),
+	GEO_CLOSE_NODE(),
+	GEO_RETURN(),
+};
 const GeoLayout dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_Capless_Switch_opt1_Capless_Head_Eye_State_Switch_opt1[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
@@ -1275,6 +1300,13 @@ const GeoLayout dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_ded
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
+const GeoLayout dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_dedede_Floatie[] = {
+	GEO_NODE_START(),
+	GEO_OPEN_NODE(),
+		GEO_DISPLAY_LIST(LAYER_TRANSPARENT, dedede_Floatie_Switch_Option_Floatie_DL_mesh_layer_1),
+	GEO_CLOSE_NODE(),
+	GEO_RETURN(),
+};
 const GeoLayout dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_0_Beak_Switch_opt1[] = {
 	GEO_NODE_START(),
 	GEO_OPEN_NODE(),
@@ -1412,6 +1444,13 @@ const GeoLayout dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1[] = {
 										GEO_BRANCH(1, dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_dedede_Beak_Open),
 										GEO_BRANCH(1, dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_dedede_Beak_Full),
 									GEO_CLOSE_NODE(),
+									GEO_SWITCH_CASE(1, kirbyWater_JJJ),
+									GEO_OPEN_NODE(),
+										GEO_NODE_START(),
+										GEO_OPEN_NODE(),
+										GEO_CLOSE_NODE(),
+										GEO_BRANCH(1, dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_dedede_Goggles),
+									GEO_CLOSE_NODE(),
 									GEO_SWITCH_CASE(0, geo_switch_mario_cap_on_off),
 									GEO_OPEN_NODE(),
 										GEO_NODE_START(),
@@ -1533,6 +1572,13 @@ const GeoLayout dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1[] = {
 									GEO_BRANCH(1, dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_dedede_Kabu_Partner),
 									GEO_BRANCH(1, dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_dedede_Nothing),
 								GEO_CLOSE_NODE(),
+							GEO_CLOSE_NODE(),
+							GEO_SWITCH_CASE(0, kirbyWater_JJJ),
+							GEO_OPEN_NODE(),
+								GEO_NODE_START(),
+								GEO_OPEN_NODE(),
+								GEO_CLOSE_NODE(),
+								GEO_BRANCH(1, dedede_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_dedede_Floatie),
 							GEO_CLOSE_NODE(),
 						GEO_CLOSE_NODE(),
 					GEO_CLOSE_NODE(),
@@ -1724,6 +1770,13 @@ const GeoLayout dedede_geo[] = {
 																GEO_BRANCH(1, dedede_Beak_Open),
 																GEO_BRANCH(1, dedede_Beak_Full),
 															GEO_CLOSE_NODE(),
+															GEO_SWITCH_CASE(1, kirbyWater_JJJ),
+															GEO_OPEN_NODE(),
+																GEO_NODE_START(),
+																GEO_OPEN_NODE(),
+																GEO_CLOSE_NODE(),
+																GEO_BRANCH(1, dedede_Goggles),
+															GEO_CLOSE_NODE(),
 															GEO_SWITCH_CASE(0, geo_switch_mario_cap_on_off),
 															GEO_OPEN_NODE(),
 																GEO_NODE_START(),
@@ -1846,6 +1899,13 @@ const GeoLayout dedede_geo[] = {
 															GEO_BRANCH(1, dedede_Nothing),
 														GEO_CLOSE_NODE(),
 													GEO_CLOSE_NODE(),
+													GEO_SWITCH_CASE(0, kirbyWater_JJJ),
+													GEO_OPEN_NODE(),
+														GEO_NODE_START(),
+														GEO_OPEN_NODE(),
+														GEO_CLOSE_NODE(),
+														GEO_BRANCH(1, dedede_Floatie),
+													GEO_CLOSE_NODE(),
 												GEO_CLOSE_NODE(),
 											GEO_CLOSE_NODE(),
 											GEO_ANIMATED_PART(LAYER_OPAQUE, -55, -25, 185, NULL),
@@ -1892,6 +1952,7 @@ const GeoLayout dedede_geo[] = {
 		GEO_DISPLAY_LIST(LAYER_OPAQUE, dedede_material_revert_render_settings),
 		GEO_DISPLAY_LIST(LAYER_ALPHA, dedede_material_revert_render_settings),
 		GEO_DISPLAY_LIST(LAYER_TRANSPARENT, dedede_material_revert_render_settings),
+		GEO_DISPLAY_LIST(LAYER_TRANSPARENT_DECAL, dedede_material_revert_render_settings),
 	GEO_CLOSE_NODE(),
 	GEO_END(),
 };

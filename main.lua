@@ -44,8 +44,6 @@ local function checkBowserThrow(m, origReturn)
 	return origReturn
 end
 
-
-
 local KIRBY_VOICETABLE = {
 	[CHAR_SOUND_PUNCH_YAH] =          'SOUND_LAUNCH_STAR.ogg', 
 	[CHAR_SOUND_PUNCH_WAH] =          'SOUND_SWALLOW.ogg', 

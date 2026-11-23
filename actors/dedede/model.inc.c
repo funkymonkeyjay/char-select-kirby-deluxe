@@ -62,6 +62,22 @@ Lights1 dedede_Beak_Full_lights = gdSPDefLights1(
 	0x7F, 0x66, 0x0,
 	0xFF, 0xCF, 0x0, 0x28, 0x28, 0x28);
 
+Lights1 dedede_Goggles_Strap_lights = gdSPDefLights1(
+	0xD, 0xE, 0x13,
+	0x25, 0x27, 0x30, 0x28, 0x28, 0x28);
+
+Lights1 dedede_Goggles_Strap_Gold_lights = gdSPDefLights1(
+	0xD, 0xE, 0x13,
+	0x25, 0x27, 0x30, 0x28, 0x28, 0x28);
+
+Lights1 dedede_Goggles_lights = gdSPDefLights1(
+	0xFF, 0xFF, 0xFF,
+	0x0, 0x0, 0x0, 0x28, 0x28, 0x28);
+
+Lights1 dedede_Tube_lights = gdSPDefLights1(
+	0xFF, 0xFF, 0xFF,
+	0x0, 0x0, 0x0, 0x28, 0x28, 0x28);
+
 Lights1 dedede_Skin_lights = gdSPDefLights1(
 	0x0, 0x41, 0x7F,
 	0x0, 0x89, 0xFF, 0x28, 0x28, 0x28);
@@ -153,6 +169,14 @@ Lights1 dedede_Bronto_Burt_Shoe_lights = gdSPDefLights1(
 Lights1 dedede_Kabu_Body_lights = gdSPDefLights1(
 	0x44, 0x38, 0x1C,
 	0x8F, 0x78, 0x42, 0x28, 0x28, 0x28);
+
+Lights1 dedede_Floatie_Colors_lights = gdSPDefLights1(
+	0x7F, 0x7F, 0x7F,
+	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
+
+Lights1 dedede_Floatie_Base_lights = gdSPDefLights1(
+	0x7F, 0x7F, 0x7F,
+	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
 
 Lights1 dedede_Feet_lights = gdSPDefLights1(
 	0x7F, 0x66, 0x0,
@@ -252,6 +276,30 @@ Texture dedede_Dedede_Lips_V2__Full__ci4[] = {
 
 Texture dedede_Dedede_Lips_V2__Full__pal_rgba16[] = {
 	#include "actors/dedede/Dedede_Lips_V2__Full_.rgba16.pal"
+};
+
+Texture dedede_Googles_Decal_ci4[] = {
+	#include "actors/dedede/Googles_Decal.ci4.inc.c"
+};
+
+Texture dedede_Googles_Decal_pal_rgba16[] = {
+	#include "actors/dedede/Googles_Decal.rgba16.pal"
+};
+
+Texture dedede_Goggles_ci8[] = {
+	#include "actors/dedede/Goggles.ci8.inc.c"
+};
+
+Texture dedede_Goggles_pal_rgba16[] = {
+	#include "actors/dedede/Goggles.rgba16.pal"
+};
+
+Texture dedede_Goggles_Tube_ci8[] = {
+	#include "actors/dedede/Goggles_Tube.ci8.inc.c"
+};
+
+Texture dedede_Goggles_Tube_pal_rgba16[] = {
+	#include "actors/dedede/Goggles_Tube.rgba16.pal"
 };
 
 Texture dedede_metal_normal_rgba16[] = {
@@ -392,6 +440,22 @@ Texture dedede_Bronto_Burt_Wing_ci8[] = {
 
 Texture dedede_Bronto_Burt_Wing_pal_rgba16[] = {
 	#include "actors/dedede/Bronto_Burt_Wing.rgba16.pal"
+};
+
+Texture dedede_FloatieColors_ci8[] = {
+	#include "actors/dedede/FloatieColors.ci8.inc.c"
+};
+
+Texture dedede_FloatieColors_pal_rgba16[] = {
+	#include "actors/dedede/FloatieColors.rgba16.pal"
+};
+
+Texture dedede_FloatieBase_ci4[] = {
+	#include "actors/dedede/FloatieBase.ci4.inc.c"
+};
+
+Texture dedede_FloatieBase_pal_rgba16[] = {
+	#include "actors/dedede/FloatieBase.rgba16.pal"
 };
 
 Texture dedede_Dedede_Mask_Metal_2_rgba16[] = {
@@ -888,6 +952,79 @@ Gfx dedede_Beak_Full_Switch_Option_Beak_Full_mesh_layer_1_tri_1[] = {
 	gsSP2Triangles(5, 6, 4, 0, 7, 4, 6, 0),
 	gsSP2Triangles(7, 3, 4, 0, 7, 2, 3, 0),
 	gsSP2Triangles(7, 8, 2, 0, 0, 2, 8, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_vtx_0[14] = {
+	{{{-22, -162, -188}, 0, {-16, -16}, {0x1D, 0xAB, 0xA6, 0xFF}}},
+	{{{-22, -41, -233}, 0, {-16, 1008}, {0x1D, 0xFC, 0x84, 0xFF}}},
+	{{{22, -41, -224}, 0, {-16, 1008}, {0x1D, 0xFB, 0x84, 0xFF}}},
+	{{{22, -154, -180}, 0, {-16, 1008}, {0x1D, 0xAB, 0xA6, 0xFF}}},
+	{{{-22, -246, 0}, 0, {1008, -16}, {0x1F, 0x85, 0x00, 0xFF}}},
+	{{{22, -235, 0}, 0, {1008, 1008}, {0x1F, 0x85, 0x00, 0xFF}}},
+	{{{22, -154, 180}, 0, {-16, 1008}, {0x1D, 0xAB, 0x5A, 0xFF}}},
+	{{{22, -41, 224}, 0, {1008, 1008}, {0x1D, 0xFB, 0x7C, 0xFF}}},
+	{{{-22, -41, 233}, 0, {1008, -16}, {0x1D, 0xFC, 0x7C, 0xFF}}},
+	{{{-22, -162, 188}, 0, {-16, -16}, {0x1D, 0xAB, 0x5A, 0xFF}}},
+	{{{22, -235, 0}, 0, {-16, 1008}, {0x1F, 0x85, 0x00, 0xFF}}},
+	{{{22, -154, 180}, 0, {1008, 1008}, {0x1D, 0xAB, 0x5A, 0xFF}}},
+	{{{-22, -162, 188}, 0, {1008, -16}, {0x1D, 0xAB, 0x5A, 0xFF}}},
+	{{{-22, -246, 0}, 0, {-16, -16}, {0x1F, 0x85, 0x00, 0xFF}}},
+};
+
+Gfx dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_tri_0[] = {
+	gsSPVertex(dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_vtx_0 + 0, 14, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(3, 4, 0, 0, 3, 5, 4, 0),
+	gsSP2Triangles(6, 7, 8, 0, 6, 8, 9, 0),
+	gsSP2Triangles(10, 11, 12, 0, 10, 12, 13, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_vtx_1[8] = {
+	{{{-22, -41, -233}, 0, {599, 240}, {0x1D, 0xFC, 0x84, 0xFF}}},
+	{{{-22, 137, -182}, 0, {57, 240}, {0x1E, 0x23, 0x8A, 0xFF}}},
+	{{{22, 123, -173}, 0, {87, -16}, {0x1E, 0x23, 0x8A, 0xFF}}},
+	{{{22, -41, -224}, 0, {599, -16}, {0x1D, 0xFB, 0x84, 0xFF}}},
+	{{{22, -41, 224}, 0, {599, -16}, {0x1D, 0xFB, 0x7C, 0xFF}}},
+	{{{22, 123, 173}, 0, {87, -16}, {0x1E, 0x23, 0x76, 0xFF}}},
+	{{{-22, 137, 182}, 0, {57, 240}, {0x1E, 0x23, 0x76, 0xFF}}},
+	{{{-22, -41, 233}, 0, {599, 240}, {0x1D, 0xFC, 0x7C, 0xFF}}},
+};
+
+Gfx dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_tri_1[] = {
+	gsSPVertex(dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_vtx_1 + 0, 8, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(4, 5, 6, 0, 4, 6, 7, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_6_vtx_0[6] = {
+	{{{87, 154, 0}, 0, {1008, -16}, {0x2D, 0x77, 0x00, 0xFF}}},
+	{{{87, 97, -186}, 0, {13, -16}, {0x2B, 0x72, 0xDD, 0xFF}}},
+	{{{-85, 159, -194}, 0, {13, 1008}, {0x2B, 0x72, 0xDD, 0xFF}}},
+	{{{-85, 220, 0}, 0, {1008, 1008}, {0x2D, 0x77, 0x00, 0xFF}}},
+	{{{87, 97, 186}, 0, {2003, -16}, {0x2B, 0x72, 0x23, 0xFF}}},
+	{{{-85, 159, 194}, 0, {2003, 1008}, {0x2B, 0x72, 0x23, 0xFF}}},
+};
+
+Gfx dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_6_tri_0[] = {
+	gsSPVertex(dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_6_vtx_0 + 0, 6, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(4, 0, 3, 0, 4, 3, 5, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_4_vtx_0[4] = {
+	{{{-231, 249, 15}, 0, {-16, 2032}, {0x29, 0x77, 0x11, 0xFF}}},
+	{{{-231, 220, 214}, 0, {1008, 2032}, {0x29, 0x77, 0x11, 0xFF}}},
+	{{{51, 123, 220}, 0, {1008, -16}, {0x29, 0x77, 0x11, 0xFF}}},
+	{{{51, 152, 21}, 0, {-16, -16}, {0x29, 0x77, 0x11, 0xFF}}},
+};
+
+Gfx dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_4_tri_0[] = {
+	gsSPVertex(dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_4_vtx_0 + 0, 4, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -2410,6 +2547,91 @@ Gfx dedede_Kabu_Partner_Switch_Option_Kabu_Partner_DL_mesh_layer_1_tri_1[] = {
 	gsSP2Triangles(5, 6, 7, 0, 5, 8, 6, 0),
 	gsSP2Triangles(9, 10, 11, 0, 9, 12, 10, 0),
 	gsSP2Triangles(13, 12, 9, 0, 13, 14, 12, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx dedede_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_vtx_0[24] = {
+	{{{15, -46, -506}, 0, {-348, -16}, {0x00, 0x00, 0x81, 0xFF}}},
+	{{{15, 338, -233}, 0, {-690, -16}, {0x00, 0x71, 0xC6, 0xFF}}},
+	{{{138, 235, -181}, 0, {-690, 112}, {0x7C, 0x16, 0xF3, 0xFF}}},
+	{{{138, -46, -396}, 0, {-348, 112}, {0x7A, 0x00, 0xDD, 0xFF}}},
+	{{{15, -46, -287}, 0, {-348, 240}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{15, 137, -132}, 0, {-690, 240}, {0x00, 0x8E, 0x37, 0xFF}}},
+	{{{15, -228, -132}, 0, {-7, 240}, {0x00, 0x72, 0x37, 0xFF}}},
+	{{{138, -326, -181}, 0, {-7, 112}, {0x7C, 0xEA, 0xF3, 0xFF}}},
+	{{{15, -429, -233}, 0, {-7, -16}, {0x00, 0x8F, 0xC6, 0xFF}}},
+	{{{15, -429, 230}, 0, {-1713, -16}, {0x00, 0x8F, 0x3A, 0xFF}}},
+	{{{15, -429, -233}, 0, {-2054, -16}, {0x00, 0x8F, 0xC6, 0xFF}}},
+	{{{138, -326, -181}, 0, {-2054, 112}, {0x7C, 0xEA, 0xF3, 0xFF}}},
+	{{{138, -326, 178}, 0, {-1713, 112}, {0x7C, 0xEA, 0x0D, 0xFF}}},
+	{{{15, -228, 130}, 0, {-1713, 240}, {0x00, 0x72, 0xC9, 0xFF}}},
+	{{{15, -228, -132}, 0, {-2054, 240}, {0x00, 0x72, 0x37, 0xFF}}},
+	{{{15, -46, 284}, 0, {-1372, 240}, {0x00, 0x00, 0x81, 0xFF}}},
+	{{{138, -46, 394}, 0, {-1372, 112}, {0x7A, 0x00, 0x23, 0xFF}}},
+	{{{15, 137, 130}, 0, {-1030, 240}, {0x00, 0x8E, 0xC9, 0xFF}}},
+	{{{138, 235, 178}, 0, {-1030, 112}, {0x7C, 0x16, 0x0D, 0xFF}}},
+	{{{15, 137, -132}, 0, {-689, 240}, {0x00, 0x8E, 0x37, 0xFF}}},
+	{{{138, 235, -181}, 0, {-689, 112}, {0x7C, 0x16, 0xF3, 0xFF}}},
+	{{{15, 338, -233}, 0, {-689, -16}, {0x00, 0x71, 0xC6, 0xFF}}},
+	{{{15, 338, 230}, 0, {-1030, -16}, {0x00, 0x71, 0x3A, 0xFF}}},
+	{{{15, -46, 503}, 0, {-1372, -16}, {0x00, 0x00, 0x7F, 0xFF}}},
+};
+
+Gfx dedede_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_tri_0[] = {
+	gsSPVertex(dedede_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_vtx_0 + 0, 24, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(4, 3, 2, 0, 4, 2, 5, 0),
+	gsSP2Triangles(6, 3, 4, 0, 6, 7, 3, 0),
+	gsSP2Triangles(8, 3, 7, 0, 8, 0, 3, 0),
+	gsSP2Triangles(9, 10, 11, 0, 9, 11, 12, 0),
+	gsSP2Triangles(13, 12, 11, 0, 13, 11, 14, 0),
+	gsSP2Triangles(15, 12, 13, 0, 15, 16, 12, 0),
+	gsSP2Triangles(17, 16, 15, 0, 17, 18, 16, 0),
+	gsSP2Triangles(19, 18, 17, 0, 19, 20, 18, 0),
+	gsSP2Triangles(21, 18, 20, 0, 21, 22, 18, 0),
+	gsSP2Triangles(22, 16, 18, 0, 22, 23, 16, 0),
+	gsSP2Triangles(23, 12, 16, 0, 23, 9, 12, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx dedede_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_vtx_1[21] = {
+	{{{15, -46, -287}, 0, {-16, 547}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{-109, -326, -181}, 0, {496, 291}, {0x84, 0xEA, 0xF3, 0xFF}}},
+	{{{15, -228, -132}, 0, {496, 547}, {0x00, 0x72, 0x37, 0xFF}}},
+	{{{-109, -46, -396}, 0, {-16, 291}, {0x86, 0x00, 0xDD, 0xFF}}},
+	{{{15, 137, -132}, 0, {-528, 547}, {0x00, 0x8E, 0x37, 0xFF}}},
+	{{{-109, 235, -181}, 0, {-528, 291}, {0x84, 0x16, 0xF3, 0xFF}}},
+	{{{15, 137, 130}, 0, {-1050, 547}, {0x00, 0x8E, 0xC9, 0xFF}}},
+	{{{-109, 235, 178}, 0, {-1050, 291}, {0x84, 0x16, 0x0D, 0xFF}}},
+	{{{15, -46, 284}, 0, {-1562, 547}, {0x00, 0x00, 0x81, 0xFF}}},
+	{{{-109, -46, 394}, 0, {-1562, 291}, {0x86, 0x00, 0x23, 0xFF}}},
+	{{{15, -228, 130}, 0, {-2074, 547}, {0x00, 0x72, 0xC9, 0xFF}}},
+	{{{-109, -326, 178}, 0, {-2074, 291}, {0x84, 0xEA, 0x0D, 0xFF}}},
+	{{{-109, -326, -181}, 0, {-2597, 291}, {0x84, 0xEA, 0xF3, 0xFF}}},
+	{{{15, -228, -132}, 0, {-2597, 547}, {0x00, 0x72, 0x37, 0xFF}}},
+	{{{15, -429, -233}, 0, {-2597, 25}, {0x00, 0x8F, 0xC6, 0xFF}}},
+	{{{15, -429, 230}, 0, {-2074, 25}, {0x00, 0x8F, 0x3A, 0xFF}}},
+	{{{15, -46, 503}, 0, {-1562, 25}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{15, 338, 230}, 0, {-1050, 25}, {0x00, 0x71, 0x3A, 0xFF}}},
+	{{{15, 338, -233}, 0, {-528, 25}, {0x00, 0x71, 0xC6, 0xFF}}},
+	{{{15, -46, -506}, 0, {-16, 25}, {0x00, 0x00, 0x81, 0xFF}}},
+	{{{15, -429, -233}, 0, {496, 25}, {0x00, 0x8F, 0xC6, 0xFF}}},
+};
+
+Gfx dedede_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_tri_1[] = {
+	gsSPVertex(dedede_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_vtx_1 + 0, 21, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSP2Triangles(4, 3, 0, 0, 4, 5, 3, 0),
+	gsSP2Triangles(6, 5, 4, 0, 6, 7, 5, 0),
+	gsSP2Triangles(8, 7, 6, 0, 8, 9, 7, 0),
+	gsSP2Triangles(10, 9, 8, 0, 10, 11, 9, 0),
+	gsSP2Triangles(12, 11, 10, 0, 12, 10, 13, 0),
+	gsSP2Triangles(11, 12, 14, 0, 11, 14, 15, 0),
+	gsSP2Triangles(16, 11, 15, 0, 16, 9, 11, 0),
+	gsSP2Triangles(17, 9, 16, 0, 17, 7, 9, 0),
+	gsSP2Triangles(18, 7, 17, 0, 18, 5, 7, 0),
+	gsSP2Triangles(19, 5, 18, 0, 19, 3, 5, 0),
+	gsSP2Triangles(20, 3, 19, 0, 20, 1, 3, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -5229,6 +5451,105 @@ Gfx mat_revert_dedede_Beak_Full[] = {
 	gsSPEndDisplayList(),
 };
 
+Gfx mat_dedede_Goggles_Strap[] = {
+	gsSPClearGeometryMode(G_CULL_BACK),
+	gsSPSetLights1(dedede_Goggles_Strap_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT, 0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_dedede_Goggles_Strap[] = {
+	gsSPSetGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_dedede_Goggles_Strap_Gold[] = {
+	gsSPClearGeometryMode(G_CULL_BACK),
+	gsSPSetLights1(dedede_Goggles_Strap_Gold_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, SHADE, TEXEL0_ALPHA, SHADE, 0, 0, 0, ENVIRONMENT, TEXEL0, SHADE, TEXEL0_ALPHA, SHADE, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, dedede_Googles_Decal_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 1),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_16b, 1, dedede_Googles_Decal_ci4),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_16b, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 31, 2048),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_4b, 1, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 3, 0, G_TX_CLAMP | G_TX_NOMIRROR, 4, 0),
+	gsDPSetTileSize(0, 0, 0, 60, 28),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_dedede_Goggles_Strap_Gold[] = {
+	gsSPSetGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_dedede_Goggles[] = {
+	gsSPClearGeometryMode(G_CULL_BACK),
+	gsSPSetLights1(dedede_Goggles_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, dedede_Goggles_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 91),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, dedede_Goggles_ci8),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 6, 0),
+	gsDPSetTileSize(0, 0, 0, 252, 124),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_dedede_Goggles[] = {
+	gsSPSetGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_dedede_Tube[] = {
+	gsSPClearGeometryMode(G_CULL_BACK),
+	gsSPSetLights1(dedede_Tube_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, ENVIRONMENT, 0),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, dedede_Goggles_Tube_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 143),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, dedede_Goggles_Tube_ci8),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 1023, 512),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 4, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 6, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 252),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_dedede_Tube[] = {
+	gsSPSetGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPEndDisplayList(),
+};
+
 Gfx mat_dedede_Skin[] = {
 	gsSPCopyLightsPlayerPart(SKIN),
 	gsDPPipeSync(),
@@ -5816,6 +6137,56 @@ Gfx mat_revert_dedede_Kabu_Body[] = {
 	gsSPEndDisplayList(),
 };
 
+Gfx mat_dedede_Floatie_Colors[] = {
+	gsSPSetLights1(dedede_Floatie_Colors_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, dedede_FloatieColors_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 2),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, dedede_FloatieColors_ci8),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 63, 1024),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 2, 0, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 3, 0, G_TX_WRAP | G_TX_NOMIRROR, 4, 0),
+	gsDPSetTileSize(0, 0, 0, 60, 28),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_dedede_Floatie_Colors[] = {
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_dedede_Floatie_Base[] = {
+	gsSPSetLights1(dedede_Floatie_Base_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, dedede_FloatieBase_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 4),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_16b, 1, dedede_FloatieBase_ci4),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_16b, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 63, 2048),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_4b, 1, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 4, 0, G_TX_WRAP | G_TX_NOMIRROR, 4, 0),
+	gsDPSetTileSize(0, 0, 0, 60, 60),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_dedede_Floatie_Base[] = {
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPEndDisplayList(),
+};
+
 Gfx mat_dedede_Feet[] = {
 	gsSPCopyLightsPlayerPart(SHOES),
 	gsDPPipeSync(),
@@ -6163,6 +6534,30 @@ Gfx dedede_Beak_Full_Switch_Option_Beak_Full_mesh_layer_1_mat_override_Beak_Frow
 	gsSPDisplayList(mat_dedede_Beak_Full),
 	gsSPDisplayList(dedede_Beak_Full_Switch_Option_Beak_Full_mesh_layer_1_tri_1),
 	gsSPDisplayList(mat_revert_dedede_Beak_Full),
+	gsSPEndDisplayList(),
+};
+
+Gfx dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_1[] = {
+	gsSPDisplayList(mat_dedede_Goggles_Strap),
+	gsSPDisplayList(dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_dedede_Goggles_Strap),
+	gsSPDisplayList(mat_dedede_Goggles_Strap_Gold),
+	gsSPDisplayList(dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_dedede_Goggles_Strap_Gold),
+	gsSPEndDisplayList(),
+};
+
+Gfx dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_6[] = {
+	gsSPDisplayList(mat_dedede_Goggles),
+	gsSPDisplayList(dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_6_tri_0),
+	gsSPDisplayList(mat_revert_dedede_Goggles),
+	gsSPEndDisplayList(),
+};
+
+Gfx dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_4[] = {
+	gsSPDisplayList(mat_dedede_Tube),
+	gsSPDisplayList(dedede_Goggles_Switch_Option_Goggles_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_dedede_Tube),
 	gsSPEndDisplayList(),
 };
 
@@ -6721,6 +7116,16 @@ Gfx dedede_Kabu_Partner_Switch_Option_Kabu_Partner_DL_mesh_layer_1[] = {
 	gsSPDisplayList(mat_dedede_Coat_Inside),
 	gsSPDisplayList(dedede_Kabu_Partner_Switch_Option_Kabu_Partner_DL_mesh_layer_1_tri_1),
 	gsSPDisplayList(mat_revert_dedede_Coat_Inside),
+	gsSPEndDisplayList(),
+};
+
+Gfx dedede_Floatie_Switch_Option_Floatie_DL_mesh_layer_1[] = {
+	gsSPDisplayList(mat_dedede_Floatie_Colors),
+	gsSPDisplayList(dedede_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_dedede_Floatie_Colors),
+	gsSPDisplayList(mat_dedede_Floatie_Base),
+	gsSPDisplayList(dedede_Floatie_Switch_Option_Floatie_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_dedede_Floatie_Base),
 	gsSPEndDisplayList(),
 };
 

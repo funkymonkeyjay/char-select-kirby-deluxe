@@ -421,6 +421,7 @@ const GeoLayout kirby_Goggles[] = {
 	GEO_OPEN_NODE(),
 		GEO_DISPLAY_LIST(LAYER_OPAQUE, kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1),
 		GEO_DISPLAY_LIST(LAYER_TRANSPARENT_DECAL, kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_6),
+		GEO_DISPLAY_LIST(LAYER_ALPHA, kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_4),
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
@@ -1574,6 +1575,7 @@ const GeoLayout kirby_7_LoD_Switch__Unused__opt0_Cap_State_Switch_opt1_jump_kirb
 	GEO_OPEN_NODE(),
 		GEO_DISPLAY_LIST(LAYER_TRANSPARENT, kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_1),
 		GEO_DISPLAY_LIST(LAYER_TRANSPARENT, kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_6),
+		GEO_DISPLAY_LIST(LAYER_TRANSPARENT, kirby_Goggles_Switch_Option_Goggles_DL_mesh_layer_4),
 	GEO_CLOSE_NODE(),
 	GEO_RETURN(),
 };
