@@ -19,6 +19,7 @@ KIRBY_1UP_SOUND = audio_sample_load("SOUND_1UP.ogg")
 DEDEDE_INHALE_SOUND = audio_sample_load("SOUND_INHALE_DDD.ogg")
 
 -- KIRBY --
+--E_MODEL_KIRBY = smlua_model_util_get_id("kirby_wing_geo")
 E_MODEL_KIRBY = smlua_model_util_get_id("kirby_geo")
 
 local TEX_GRAFFITI_KIRBY = get_texture_info("kirby-graffiti")

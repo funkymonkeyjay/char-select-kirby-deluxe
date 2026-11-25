@@ -133,6 +133,11 @@ kirbyAnims = {
 		[CHAR_ANIM_KIRBY_DODGE_BACK] = MARIO_MOUTH_OPEN, 
 		[CHAR_ANIM_SWINGING_BOWSER] = function (m, frame) return bowserThrowCheck(m) and MARIO_MOUTH_OPEN or MARIO_MOUTH_NORMAL end, 
 		[CHAR_ANIM_KIRBY_ABOVE_WATER_MOVE] = MARIO_MOUTH_FROWN, 
+		[CHAR_ANIM_FORWARD_SPINNING] = function (m, frame) if m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA then return MARIO_MOUTH_OPEN end end, 
+		[CHAR_ANIM_BACKWARD_SPINNING] = function (m, frame) if m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA then return MARIO_MOUTH_OPEN end end, 
+		[CHAR_ANIM_WATER_FORWARD_KB] = MARIO_MOUTH_OPEN, 
+   		[CHAR_ANIM_BACKWARDS_WATER_KB] = MARIO_MOUTH_OPEN, 
+		[CHAR_ANIM_SLOW_LAND_FROM_DIVE] = function (m, frame) if m.prevAction == ACT_KIRBY_HURT_BACKWARD or m.prevAction == ACT_KIRBY_HURT_FORWARD or m.prevAction == ACT_KIRBY_HURT_LAVA then return MARIO_MOUTH_FROWN end end, 
 	}, 
 	eyes = {
 		[CHAR_ANIM_FINAL_BOWSER_RAISE_HAND_SPIN] = function (m, frame) if frame > 62 and frame < 99 then return MARIO_EYES_CLOSED_INTENSE end return MARIO_EYES_BLINK end, 
@@ -204,7 +209,9 @@ kirbyAnims = {
 		[CHAR_ANIM_KIRBY_DODGE_FRONT] = MARIO_EYES_ANGRY, 
 		[CHAR_ANIM_KIRBY_DODGE_BACK] = MARIO_EYES_ANGRY, 
 		[CHAR_ANIM_FIRST_PERSON] = function (m, frame) return checkForBoss(m) and MARIO_EYES_ANGRY or MARIO_EYES_BLINK end, 
-		--[CHAR_ANIM_WALK_PANTING] = MARIO_EYES_CLOSED, 
+		[CHAR_ANIM_FORWARD_SPINNING] = function (m, frame) if m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA then return MARIO_EYES_CLOSED_INTENSE end end, 
+		[CHAR_ANIM_BACKWARD_SPINNING] = function (m, frame) if m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA then return MARIO_EYES_CLOSED_INTENSE end end, 
+		[CHAR_ANIM_SLOW_LAND_FROM_DIVE] = function (m, frame) if m.prevAction == ACT_KIRBY_HURT_BACKWARD or m.prevAction == ACT_KIRBY_HURT_FORWARD or m.prevAction == ACT_KIRBY_HURT_LAVA then return MARIO_EYES_CLOSED_INTENSE end end, 
 	}, 
 	anims = {
 		[CHAR_ANIM_SINGLE_JUMP] = function (m, frame) return determineFatAnim(m, "JUMP") end, 
@@ -268,6 +275,8 @@ kirbyAnims = {
 		[CHAR_ANIM_WATER_ACTION_END_WITH_OBJ] = function (m, frame) return not isMovesetOff() and "KIRBY_IN_WATER_FRAME" or nil end, 
 		[CHAR_ANIM_FLUTTERKICK] = function (m, frame) return not isMovesetOff() and "KIRBY_IN_WATER_FRAME" or nil end, 
 		[CHAR_ANIM_FLUTTERKICK_WITH_OBJ] = function (m, frame) return not isMovesetOff() and "KIRBY_IN_WATER_FRAME" or nil end, 
+		[CHAR_ANIM_WATER_FORWARD_KB] = function (m, frame) return not isMovesetOff() and "KIRBY_WATER_FORWARD_KB" or nil end, 
+   		[CHAR_ANIM_BACKWARDS_WATER_KB] = function (m, frame) return not isMovesetOff() and "KIRBY_WATER_BACKWARD_KB" or nil end, 
 	}, 
 }
 
@@ -350,6 +359,10 @@ dededeAnims = {
 		[CHAR_ANIM_WALK_PANTING] = MARIO_MOUTH_FROWN, 
 		[CHAR_ANIM_KIRBY_ABOVE_WATER_IDLE] = MARIO_MOUTH_SMILE, 
 		[CHAR_ANIM_KIRBY_ABOVE_WATER_MOVE] = MARIO_MOUTH_HAPPY, 
+		[CHAR_ANIM_WATER_FORWARD_KB] = MARIO_MOUTH_FROWN, 
+   		[CHAR_ANIM_BACKWARDS_WATER_KB] = MARIO_MOUTH_FROWN, 
+		[CHAR_ANIM_FORWARD_SPINNING] = function (m, frame) if m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA then return MARIO_MOUTH_FROWN end end, 
+		[CHAR_ANIM_BACKWARD_SPINNING] = function (m, frame) if m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA then return MARIO_MOUTH_FROWN end end, 
 	},
 	eyes = {
 		[charSelect.CS_ANIM_MENU] = function (m, frame)
@@ -454,6 +467,10 @@ dededeAnims = {
 		[CHAR_ANIM_SWINGING_BOWSER] = function (m, frame) return bowserThrowCheck(m) and MARIO_EYES_CLOSED_INTENSE or MARIO_EYES_ANGRY end, 
 		[CHAR_ANIM_WALK_PANTING] = MARIO_EYES_CLOSED, 
 		[CHAR_ANIM_KIRBY_ABOVE_WATER_MOVE] = MARIO_EYES_ANGRY, 
+		[CHAR_ANIM_WATER_FORWARD_KB] = MARIO_EYES_CLOSED_INTENSE, 
+   		[CHAR_ANIM_BACKWARDS_WATER_KB] = MARIO_EYES_CLOSED_INTENSE, 
+		[CHAR_ANIM_FORWARD_SPINNING] = function (m, frame) if m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA then return MARIO_EYES_CLOSED_INTENSE end end, 
+		[CHAR_ANIM_BACKWARD_SPINNING] = function (m, frame) if m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA then return MARIO_EYES_CLOSED_INTENSE end end, 
 	}, 
 	hands = {
 		[charSelect.CS_ANIM_MENU] = MARIO_HAND_PEACE_SIGN, 
@@ -552,5 +569,7 @@ dededeAnims = {
 		[CHAR_ANIM_WATER_ACTION_END_WITH_OBJ] = function (m, frame) return not isMovesetOff() and "DEDEDE_IN_WATER_FRAME" or nil end, 
 		[CHAR_ANIM_FLUTTERKICK] = function (m, frame) return not isMovesetOff() and "DEDEDE_IN_WATER_FRAME" or nil end, 
 		[CHAR_ANIM_FLUTTERKICK_WITH_OBJ] = function (m, frame) return not isMovesetOff() and "DEDEDE_IN_WATER_FRAME" or nil end, 
+		[CHAR_ANIM_WATER_FORWARD_KB] = function (m, frame) return not isMovesetOff() and "DEDEDE_WATER_FORWARD_KB" or nil end, 
+   		[CHAR_ANIM_BACKWARDS_WATER_KB] = function (m, frame) return not isMovesetOff() and "DEDEDE_WATER_BACKWARD_KB" or nil end, 
 	},
 }

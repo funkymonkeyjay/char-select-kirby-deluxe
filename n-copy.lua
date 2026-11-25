@@ -107,14 +107,22 @@ KIRBY_COPY_ANGEL = 1
 KIRBY_COPY_STEEL = 2
 KIRBY_COPY_GHOST = 3
 
+local E_MODEL_KIRBY_WING =  smlua_model_util_get_id("kirby_wing_geo")
 local E_MODEL_KIRBY_GHOST = smlua_model_util_get_id("kirby_ghost_geo")
 local E_MODEL_KIRBY_METAL = smlua_model_util_get_id("kirby_metal_geo")
+
+-- Library made by @wibblus, used to give Wing Kirby's leaf straps physics.
+init_physbone_chain(E_MODEL_KIRBY_WING, 0)
+init_physbone_chain(E_MODEL_KIRBY_WING, 1)
 
 local UvScroll = require("/lib/uv-scroll") -- Library made by @djoslin, used to give Ghost Kirby's lower "bedsheet" torso a sort of animation.
 UvScroll.hook_scrolling_function("kirby_ghost_Torso_mesh_layer_5_tri_0", function(input_vtx, original_uv, current_uv) local speed = 50; current_uv[1] = current_uv[1] + speed end)
 
+local E_MODEL_FEATHER_PROYECTILE = smlua_model_util_get_id("wing_proyectile_geo")
 hook_behavior(id_bhvTreeLeaf, OBJ_LIST_UNIMPORTANT, false, nil, function (o) -- Allows for enemy collision!
     if o.oBehParams == 1 then
+        o.oFaceAnglePitch = degrees_to_sm64(90) - (o.oVelY * 160)
+        o.oFaceAngleRoll = 0
         local hasAttacked = obj_attack_collided_from_other_object(o)
         for _, list in ipairs({OBJ_LIST_GENACTOR, OBJ_LIST_SURFACE, OBJ_LIST_PUSHABLE, OBJ_LIST_PLAYER}) do
             local oHit = obj_get_first(list)
@@ -142,7 +150,7 @@ kirbyAbilityHooks = {
         model = E_MODEL_KIRBY,
     },
     [KIRBY_COPY_ANGEL] = {
-        model = E_MODEL_KIRBY,
+        model = E_MODEL_KIRBY_WING,
         [HOOK_MARIO_UPDATE] = function (m)
             local p = gPlayerSyncTable[m.playerIndex]
             m.flags = m.flags | MARIO_WING_CAP
@@ -156,7 +164,7 @@ kirbyAbilityHooks = {
                     m.marioObj.header.gfx.animInfo.animID = -1
                     m.marioObj.header.gfx.animInfo.animFrame = 0
                     if m.playerIndex == 0 then
-                        spawn_sync_object(id_bhvTreeLeaf, E_MODEL_LEAVES, m.pos.x + sins(m.faceAngle.y) * 50, m.pos.y + 40, m.pos.z + coss(m.faceAngle.y) * 50, function (o)
+                        spawn_sync_object(id_bhvTreeLeaf, E_MODEL_FEATHER_PROYECTILE, m.pos.x + sins(m.faceAngle.y) * 50, m.pos.y + 40, m.pos.z + coss(m.faceAngle.y) * 50, function (o)
                             obj_scale_xyz(o, 1.5, 3, 1.5)
                             o.oForwardVel = 43.75
                             local angle = degrees_to_sm64(25)

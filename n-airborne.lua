@@ -251,14 +251,9 @@ function act_kirby_swim(m)
 		m.marioObj.header.gfx.animInfo.animID = -1
 		set_character_animation(m, CHAR_ANIM_KIRBY_IN_WATER_FLUTTER)
 		m.marioObj.header.gfx.animInfo.animFrame = 0
-		if m.forwardVel == 0 then
-			-- TODO: spawn bubble
-		end
-		local ANGLE_LIMIT = 90
-		local angleDiff = (sm64_to_degrees(m.faceAngle.y) - sm64_to_degrees(m.intendedYaw) + 180 + 360) % 360 - 180
-		if angleDiff < -ANGLE_LIMIT or angleDiff > ANGLE_LIMIT then
-			m.faceAngle.y = m.intendedYaw
-		end
+		--if m.forwardVel == 0 then
+			-- spawn bubble
+		--end
 		m.forwardVel = m.intendedMag == 0 and 160 or 100
 	end
 	m.forwardVel = approach_f32_symmetric(m.forwardVel, 0, 3)

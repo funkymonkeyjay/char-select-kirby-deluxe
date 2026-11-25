@@ -96,6 +96,20 @@ end
 
 hook_event(HOOK_MARIO_UPDATE, function(m) if m.playerIndex ~= 0 then return end gPlayerSyncTable[m.playerIndex].kirbyAltCostume = charSelect.character_get_current_costume(m.playerIndex) end)
 
+function kirbyAbilityHat_JJJ(node, matStackIndex)
+	local asSwitchNode = cast_graph_node(node)
+	local m = geo_get_mario_state()
+
+	--node.flags = GRAPH_RENDER_ACTIVE
+	if (m.action & ACT_FLAG_SWIMMING) ~= 0 and m.pos.y < m.waterLevel - 100 then
+		--node.flags = ~GRAPH_RENDER_ACTIVE
+	end
+end
+
+function kirbyWingAbility_JJJ(node, matStackIndex)
+
+end
+
 function kirbyWater_JJJ(node, matStackIndex)
 	local asSwitchNode = cast_graph_node(node)
 	local m = geo_get_mario_state()
