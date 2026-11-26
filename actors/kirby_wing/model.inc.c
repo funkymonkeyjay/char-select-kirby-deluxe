@@ -1,15 +1,3 @@
-Lights1 kirby_wing_Wing_Cap_Base_lights = gdSPDefLights1(
-	0x7F, 0x7F, 0x7F,
-	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
-
-Lights1 kirby_wing_Wing_Cap_Leaves_lights = gdSPDefLights1(
-	0x7F, 0x7F, 0x7F,
-	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
-
-Lights1 kirby_wing_Wing_Cap_Rings_lights = gdSPDefLights1(
-	0x7F, 0x7F, 0x7F,
-	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
-
 Lights1 kirby_wing_Kirby__Skin__lights = gdSPDefLights1(
 	0x7F, 0x41, 0x53,
 	0xFF, 0x89, 0xAA, 0x28, 0x28, 0x28);
@@ -98,6 +86,14 @@ Lights1 kirby_wing_Tube_lights = gdSPDefLights1(
 	0xFF, 0xFF, 0xFF,
 	0x0, 0x0, 0x0, 0x28, 0x28, 0x28);
 
+Lights1 kirby_wing_Wing_Cap_Base_lights = gdSPDefLights1(
+	0x7F, 0x7F, 0x7F,
+	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
+
+Lights1 kirby_wing_Wing_Cap_Leaves_lights = gdSPDefLights1(
+	0x7F, 0x7F, 0x7F,
+	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
+
 Lights1 kirby_wing_Floatie_Colors_lights = gdSPDefLights1(
 	0x7F, 0x7F, 0x7F,
 	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
@@ -109,38 +105,6 @@ Lights1 kirby_wing_Floatie_Base_lights = gdSPDefLights1(
 Lights1 kirby_wing_Kirby__Shoes__lights = gdSPDefLights1(
 	0x5C, 0x0, 0x13,
 	0xBC, 0x0, 0x30, 0x28, 0x28, 0x28);
-
-Texture kirby_wing_Wing_Base_ci4[] = {
-	#include "actors/kirby_wing/Wing_Base.ci4.inc.c"
-};
-
-Texture kirby_wing_Wing_Base_pal_rgba16[] = {
-	#include "actors/kirby_wing/Wing_Base.rgba16.pal"
-};
-
-Texture kirby_wing_Wing_Leaves_ci8[] = {
-	#include "actors/kirby_wing/Wing_Leaves.ci8.inc.c"
-};
-
-Texture kirby_wing_Wing_Leaves_pal_rgba16[] = {
-	#include "actors/kirby_wing/Wing_Leaves.rgba16.pal"
-};
-
-Texture kirby_wing_Wing_Ring_ci8[] = {
-	#include "actors/kirby_wing/Wing_Ring.ci8.inc.c"
-};
-
-Texture kirby_wing_Wing_Ring_pal_rgba16[] = {
-	#include "actors/kirby_wing/Wing_Ring.rgba16.pal"
-};
-
-Texture kirby_wing_Wing_Wings_ci8[] = {
-	#include "actors/kirby_wing/Wing_Wings.ci8.inc.c"
-};
-
-Texture kirby_wing_Wing_Wings_pal_rgba16[] = {
-	#include "actors/kirby_wing/Wing_Wings.rgba16.pal"
-};
 
 Texture kirby_wing_Eye__Normal__ci8[] = {
 	#include "actors/kirby_wing/Eye__Normal_.ci8.inc.c"
@@ -346,6 +310,38 @@ Texture kirby_wing_Goggles_Tube_pal_rgba16[] = {
 	#include "actors/kirby_wing/Goggles_Tube.rgba16.pal"
 };
 
+Texture kirby_wing_Wing_Base_ci4[] = {
+	#include "actors/kirby_wing/Wing_Base.ci4.inc.c"
+};
+
+Texture kirby_wing_Wing_Base_pal_rgba16[] = {
+	#include "actors/kirby_wing/Wing_Base.rgba16.pal"
+};
+
+Texture kirby_wing_Wing_Leaves_ci8[] = {
+	#include "actors/kirby_wing/Wing_Leaves.ci8.inc.c"
+};
+
+Texture kirby_wing_Wing_Leaves_pal_rgba16[] = {
+	#include "actors/kirby_wing/Wing_Leaves.rgba16.pal"
+};
+
+Texture kirby_wing_Wing_Ring_ci8[] = {
+	#include "actors/kirby_wing/Wing_Ring.ci8.inc.c"
+};
+
+Texture kirby_wing_Wing_Ring_pal_rgba16[] = {
+	#include "actors/kirby_wing/Wing_Ring.rgba16.pal"
+};
+
+Texture kirby_wing_Wing_Wings_ci8[] = {
+	#include "actors/kirby_wing/Wing_Wings.ci8.inc.c"
+};
+
+Texture kirby_wing_Wing_Wings_pal_rgba16[] = {
+	#include "actors/kirby_wing/Wing_Wings.rgba16.pal"
+};
+
 Texture kirby_wing_FloatieColors_ci8[] = {
 	#include "actors/kirby_wing/FloatieColors.ci8.inc.c"
 };
@@ -360,424 +356,6 @@ Texture kirby_wing_FloatieBase_ci4[] = {
 
 Texture kirby_wing_FloatieBase_pal_rgba16[] = {
 	#include "actors/kirby_wing/FloatieBase.rgba16.pal"
-};
-
-Vtx kirby_wing_0_Copy_Hat_DL_mesh_layer_1_vtx_0[18] = {
-	{{{50, -135, -142}, 0, {-524, 240}, {0x1B, 0xA3, 0xAE, 0xFF}}},
-	{{{71, -194, 0}, 0, {-1139, -16}, {0x22, 0x86, 0x00, 0xFF}}},
-	{{{7, -210, 0}, 0, {-1139, 240}, {0x22, 0x86, 0x00, 0xFF}}},
-	{{{107, -122, -132}, 0, {-524, -16}, {0x17, 0xB4, 0x9D, 0xFF}}},
-	{{{155, -26, -168}, 0, {-16, -16}, {0x05, 0x21, 0x85, 0xFF}}},
-	{{{107, 1, -176}, 0, {-16, 240}, {0x1D, 0x09, 0x85, 0xFF}}},
-	{{{147, 90, -112}, 0, {496, 240}, {0x35, 0x57, 0xB4, 0xFF}}},
-	{{{193, 63, -115}, 0, {496, -16}, {0x17, 0x62, 0xB3, 0xFF}}},
-	{{{160, 127, 0}, 0, {1022, 240}, {0x40, 0x6D, 0x00, 0xFF}}},
-	{{{208, 97, 0}, 0, {1022, -16}, {0x28, 0x78, 0x00, 0xFF}}},
-	{{{147, 90, 112}, 0, {1547, 240}, {0x35, 0x57, 0x4C, 0xFF}}},
-	{{{193, 63, 115}, 0, {1547, -16}, {0x17, 0x62, 0x4D, 0xFF}}},
-	{{{107, 1, 176}, 0, {2059, 240}, {0x1D, 0x09, 0x7B, 0xFF}}},
-	{{{155, -26, 168}, 0, {2059, -16}, {0x05, 0x21, 0x7B, 0xFF}}},
-	{{{50, -135, 142}, 0, {2568, 240}, {0x1B, 0xA3, 0x52, 0xFF}}},
-	{{{107, -122, 132}, 0, {2568, -16}, {0x17, 0xB4, 0x63, 0xFF}}},
-	{{{71, -194, 0}, 0, {3182, -16}, {0x22, 0x86, 0x00, 0xFF}}},
-	{{{7, -210, 0}, 0, {3182, 240}, {0x22, 0x86, 0x00, 0xFF}}},
-};
-
-Gfx kirby_wing_0_Copy_Hat_DL_mesh_layer_1_tri_0[] = {
-	gsSPVertex(kirby_wing_0_Copy_Hat_DL_mesh_layer_1_vtx_0 + 0, 18, 0),
-	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
-	gsSP2Triangles(0, 4, 3, 0, 0, 5, 4, 0),
-	gsSP2Triangles(6, 4, 5, 0, 6, 7, 4, 0),
-	gsSP2Triangles(8, 7, 6, 0, 8, 9, 7, 0),
-	gsSP2Triangles(10, 9, 8, 0, 10, 11, 9, 0),
-	gsSP2Triangles(12, 11, 10, 0, 12, 13, 11, 0),
-	gsSP2Triangles(14, 13, 12, 0, 14, 15, 13, 0),
-	gsSP2Triangles(14, 16, 15, 0, 14, 17, 16, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_0_Copy_Hat_DL_mesh_layer_4_vtx_0[16] = {
-	{{{193, 63, -115}, 0, {1008, 1008}, {0x17, 0x62, 0xB3, 0xFF}}},
-	{{{303, -75, -258}, 0, {-16, -16}, {0xEE, 0x53, 0xA2, 0xFF}}},
-	{{{155, -26, -168}, 0, {-16, 1008}, {0x05, 0x21, 0x85, 0xFF}}},
-	{{{380, 20, -177}, 0, {1008, -16}, {0x02, 0x6C, 0xBD, 0xFF}}},
-	{{{303, -75, 258}, 0, {1008, -16}, {0xEE, 0x53, 0x5E, 0xFF}}},
-	{{{380, 20, 177}, 0, {-16, -16}, {0x02, 0x6C, 0x43, 0xFF}}},
-	{{{193, 63, 115}, 0, {-16, 1008}, {0x17, 0x62, 0x4D, 0xFF}}},
-	{{{155, -26, 168}, 0, {1008, 1008}, {0x05, 0x21, 0x7B, 0xFF}}},
-	{{{380, 20, 177}, 0, {1008, -16}, {0x02, 0x6C, 0x43, 0xFF}}},
-	{{{430, 71, 0}, 0, {-16, -16}, {0x0F, 0x7E, 0x00, 0xFF}}},
-	{{{208, 97, 0}, 0, {-16, 1008}, {0x28, 0x78, 0x00, 0xFF}}},
-	{{{193, 63, 115}, 0, {1008, 1008}, {0x17, 0x62, 0x4D, 0xFF}}},
-	{{{430, 71, 0}, 0, {1008, -16}, {0x0F, 0x7E, 0x00, 0xFF}}},
-	{{{380, 20, -177}, 0, {-16, -16}, {0x02, 0x6C, 0xBD, 0xFF}}},
-	{{{208, 97, 0}, 0, {1008, 1008}, {0x28, 0x78, 0x00, 0xFF}}},
-	{{{193, 63, -115}, 0, {-13, 1008}, {0x17, 0x62, 0xB3, 0xFF}}},
-};
-
-Gfx kirby_wing_0_Copy_Hat_DL_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_0_Copy_Hat_DL_mesh_layer_4_vtx_0 + 0, 16, 0),
-	gsSP2Triangles(0, 1, 2, 0, 1, 0, 3, 0),
-	gsSP2Triangles(4, 5, 6, 0, 7, 4, 6, 0),
-	gsSP2Triangles(8, 9, 10, 0, 11, 8, 10, 0),
-	gsSP2Triangles(12, 13, 14, 0, 15, 14, 13, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_0_Copy_Hat_DL_mesh_layer_4_vtx_1[8] = {
-	{{{83, -85, 180}, 0, {-16, 496}, {0x02, 0xFE, 0x7F, 0xFF}}},
-	{{{187, -72, 179}, 0, {496, 496}, {0x02, 0xFE, 0x7F, 0xFF}}},
-	{{{175, 32, 180}, 0, {496, -16}, {0x02, 0xFE, 0x7F, 0xFF}}},
-	{{{70, 20, 182}, 0, {-16, -16}, {0x02, 0xFE, 0x7F, 0xFF}}},
-	{{{83, -85, -183}, 0, {-16, 496}, {0xFE, 0x02, 0x7F, 0xFF}}},
-	{{{187, -72, -181}, 0, {496, 496}, {0xFE, 0x02, 0x7F, 0xFF}}},
-	{{{175, 32, -183}, 0, {496, -16}, {0xFE, 0x02, 0x7F, 0xFF}}},
-	{{{70, 20, -184}, 0, {-16, -16}, {0xFE, 0x02, 0x7F, 0xFF}}},
-};
-
-Gfx kirby_wing_0_Copy_Hat_DL_mesh_layer_4_tri_1[] = {
-	gsSPVertex(kirby_wing_0_Copy_Hat_DL_mesh_layer_4_vtx_1 + 0, 8, 0),
-	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
-	gsSP2Triangles(4, 5, 6, 0, 4, 6, 7, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Wing_DL_mesh_layer_4_vtx_0[8] = {
-	{{{96, 16, -1}, 0, {1008, 2032}, {0xF4, 0x0B, 0x7E, 0xFF}}},
-	{{{63, 504, -30}, 0, {1008, -16}, {0xF4, 0x0B, 0x7E, 0xFF}}},
-	{{{-127, 453, -62}, 0, {-16, -16}, {0xF4, 0x0B, 0x7E, 0xFF}}},
-	{{{-96, -16, 1}, 0, {-16, 2032}, {0xF4, 0x0B, 0x7E, 0xFF}}},
-	{{{96, 16, -1}, 0, {1008, 2032}, {0xFA, 0xEE, 0x7E, 0xFF}}},
-	{{{199, 395, 72}, 0, {1008, -16}, {0xFA, 0xEE, 0x7E, 0xFF}}},
-	{{{7, 392, 48}, 0, {-16, -16}, {0xFA, 0xEE, 0x7E, 0xFF}}},
-	{{{-96, -16, 1}, 0, {-16, 2032}, {0xFA, 0xEE, 0x7E, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Wing_DL_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_Left_Wing_DL_mesh_layer_4_vtx_0 + 0, 8, 0),
-	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
-	gsSP2Triangles(4, 5, 6, 0, 4, 6, 7, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Wing_DL_mesh_layer_4_vtx_0[8] = {
-	{{{96, 16, 1}, 0, {1008, 2032}, {0xF4, 0x0B, 0x82, 0xFF}}},
-	{{{-127, 453, 62}, 0, {-16, -16}, {0xF4, 0x0B, 0x82, 0xFF}}},
-	{{{63, 504, 30}, 0, {1008, -16}, {0xF4, 0x0B, 0x82, 0xFF}}},
-	{{{-96, -16, -1}, 0, {-16, 2032}, {0xF4, 0x0B, 0x82, 0xFF}}},
-	{{{96, 16, 1}, 0, {1008, 2032}, {0xFA, 0xEE, 0x82, 0xFF}}},
-	{{{-96, -16, -1}, 0, {-16, 2032}, {0xFA, 0xEE, 0x82, 0xFF}}},
-	{{{7, 392, -48}, 0, {-16, -16}, {0xFA, 0xEE, 0x82, 0xFF}}},
-	{{{199, 395, -72}, 0, {1008, -16}, {0xFA, 0xEE, 0x82, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Wing_DL_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_Right_Wing_DL_mesh_layer_4_vtx_0 + 0, 8, 0),
-	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
-	gsSP2Triangles(4, 5, 6, 0, 4, 6, 7, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_1_mesh_layer_1_vtx_0[4] = {
-	{{{18, 5, 10}, 0, {1553, -15}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{-18, -5, -10}, 0, {1553, 239}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{-2, -125, 23}, 0, {1070, 239}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{33, -114, 43}, 0, {1070, -15}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_1_mesh_layer_1_tri_0[] = {
-	gsSPVertex(kirby_wing_Left_Strap_1_mesh_layer_1_vtx_0 + 0, 4, 0),
-	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_1_mesh_layer_4_vtx_0[4] = {
-	{{{18, 5, 10}, 0, {-7, 1005}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{33, -114, 43}, 0, {938, 1005}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{127, -95, 98}, 0, {997, -27}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{110, 32, 63}, 0, {-7, -27}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_1_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_Left_Strap_1_mesh_layer_4_vtx_0 + 0, 4, 0),
-	gsSP2Triangles(0, 1, 2, 0, 3, 0, 2, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_2_skinned_mesh_layer_1_vtx_0[2] = {
-	{{{33, -114, 43}, 0, {1040, -15}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{-2, -125, 23}, 0, {1070, 239}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_2_skinned_mesh_layer_1_tri_0[] = {
-	gsSPVertex(kirby_wing_Left_Strap_2_skinned_mesh_layer_1_vtx_0 + 0, 2, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_2_mesh_layer_1_vtx_0[2] = {
-	{{{-18, -5, -10}, 0, {1010, 239}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{18, 5, 10}, 0, {1010, -15}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_2_mesh_layer_1_tri_0[] = {
-	gsSPVertex(kirby_wing_Left_Strap_2_mesh_layer_1_vtx_0 + 0, 2, 2),
-	gsSP2Triangles(0, 1, 2, 0, 2, 3, 0, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_2_mesh_layer_1_vtx_1[4] = {
-	{{{18, 5, 10}, 0, {1010, -15}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{-18, -5, -10}, 0, {1010, 239}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{-2, -125, 23}, 0, {527, 239}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{33, -114, 43}, 0, {527, -15}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_2_mesh_layer_1_tri_1[] = {
-	gsSPVertex(kirby_wing_Left_Strap_2_mesh_layer_1_vtx_1 + 0, 4, 0),
-	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_2_skinned_mesh_layer_4_vtx_0[2] = {
-	{{{33, -114, 43}, 0, {997, 1005}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{127, -95, 98}, 0, {997, -27}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_2_skinned_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_Left_Strap_2_skinned_mesh_layer_4_vtx_0 + 0, 2, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_2_mesh_layer_4_vtx_0[3] = {
-	{{{18, 5, 10}, 0, {1056, 1005}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{33, -114, 43}, 0, {2000, 1005}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{127, -95, 98}, 0, {2059, -27}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_2_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_Left_Strap_2_mesh_layer_4_vtx_0 + 0, 3, 2),
-	gsSP2Triangles(0, 2, 1, 0, 3, 1, 2, 0),
-	gsSP1Triangle(4, 1, 3, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_3_skinned_mesh_layer_1_vtx_0[2] = {
-	{{{33, -114, 43}, 0, {497, -15}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{-2, -125, 23}, 0, {527, 239}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_3_skinned_mesh_layer_1_tri_0[] = {
-	gsSPVertex(kirby_wing_Left_Strap_3_skinned_mesh_layer_1_vtx_0 + 0, 2, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_3_mesh_layer_1_vtx_0[2] = {
-	{{{-18, -5, -10}, 0, {467, 239}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{18, 5, 10}, 0, {467, -15}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_3_mesh_layer_1_tri_0[] = {
-	gsSPVertex(kirby_wing_Left_Strap_3_mesh_layer_1_vtx_0 + 0, 2, 2),
-	gsSP2Triangles(0, 1, 2, 0, 2, 3, 0, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_3_mesh_layer_1_vtx_1[4] = {
-	{{{18, 5, 10}, 0, {467, -15}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{-18, -5, -10}, 0, {467, 239}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{-2, -125, 23}, 0, {-16, 239}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{33, -114, 43}, 0, {-16, -15}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_3_mesh_layer_1_tri_1[] = {
-	gsSPVertex(kirby_wing_Left_Strap_3_mesh_layer_1_vtx_1 + 0, 4, 0),
-	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_3_skinned_mesh_layer_4_vtx_0[2] = {
-	{{{33, -114, 43}, 0, {2059, 1005}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{127, -95, 98}, 0, {2059, -27}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_3_skinned_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_Left_Strap_3_skinned_mesh_layer_4_vtx_0 + 0, 2, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_3_mesh_layer_4_vtx_0[2] = {
-	{{{18, 5, 10}, 0, {2118, 1005}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{126, -88, 96}, 0, {3062, -27}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_3_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_Left_Strap_3_mesh_layer_4_vtx_0 + 0, 2, 2),
-	gsSP2Triangles(0, 2, 1, 0, 1, 2, 3, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Left_Strap_3_mesh_layer_4_vtx_1[3] = {
-	{{{18, 5, 10}, 0, {2118, 1005}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{33, -114, 43}, 0, {3062, 1005}, {0xBD, 0x15, 0x6A, 0xFF}}},
-	{{{126, -88, 96}, 0, {3062, -27}, {0xBD, 0x15, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Left_Strap_3_mesh_layer_4_tri_1[] = {
-	gsSPVertex(kirby_wing_Left_Strap_3_mesh_layer_4_vtx_1 + 0, 3, 0),
-	gsSP1Triangle(0, 1, 2, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_1_mesh_layer_1_vtx_0[4] = {
-	{{{18, 5, -10}, 0, {1553, -15}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{-18, -5, 10}, 0, {1553, 239}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{-2, -125, -23}, 0, {1070, 239}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{33, -114, -43}, 0, {1070, -15}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_1_mesh_layer_1_tri_0[] = {
-	gsSPVertex(kirby_wing_Right_Strap_1_mesh_layer_1_vtx_0 + 0, 4, 0),
-	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_1_mesh_layer_4_vtx_0[4] = {
-	{{{18, 5, -10}, 0, {-7, 1005}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{33, -114, -43}, 0, {938, 1005}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{127, -95, -98}, 0, {997, -27}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{110, 32, -63}, 0, {-7, -27}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_1_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_Right_Strap_1_mesh_layer_4_vtx_0 + 0, 4, 0),
-	gsSP2Triangles(0, 1, 2, 0, 3, 0, 2, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_2_skinned_mesh_layer_1_vtx_0[2] = {
-	{{{33, -114, -43}, 0, {1040, -15}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{-2, -125, -23}, 0, {1070, 239}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_2_skinned_mesh_layer_1_tri_0[] = {
-	gsSPVertex(kirby_wing_Right_Strap_2_skinned_mesh_layer_1_vtx_0 + 0, 2, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_2_mesh_layer_1_vtx_0[2] = {
-	{{{-18, -5, 10}, 0, {1010, 239}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{18, 5, -10}, 0, {1010, -15}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_2_mesh_layer_1_tri_0[] = {
-	gsSPVertex(kirby_wing_Right_Strap_2_mesh_layer_1_vtx_0 + 0, 2, 2),
-	gsSP2Triangles(0, 1, 2, 0, 2, 3, 0, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_2_mesh_layer_1_vtx_1[4] = {
-	{{{18, 5, -10}, 0, {1010, -15}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{-18, -5, 10}, 0, {1010, 239}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{-2, -125, -23}, 0, {527, 239}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{33, -114, -43}, 0, {527, -15}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_2_mesh_layer_1_tri_1[] = {
-	gsSPVertex(kirby_wing_Right_Strap_2_mesh_layer_1_vtx_1 + 0, 4, 0),
-	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_2_skinned_mesh_layer_4_vtx_0[2] = {
-	{{{33, -114, -43}, 0, {997, 1005}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{127, -95, -98}, 0, {997, -27}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_2_skinned_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_Right_Strap_2_skinned_mesh_layer_4_vtx_0 + 0, 2, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_2_mesh_layer_4_vtx_0[3] = {
-	{{{18, 5, -10}, 0, {1056, 1005}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{33, -114, -43}, 0, {2000, 1005}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{127, -95, -98}, 0, {2059, -27}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_2_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_Right_Strap_2_mesh_layer_4_vtx_0 + 0, 3, 2),
-	gsSP2Triangles(0, 2, 1, 0, 3, 1, 2, 0),
-	gsSP1Triangle(4, 1, 3, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_3_skinned_mesh_layer_1_vtx_0[2] = {
-	{{{33, -114, -43}, 0, {497, -15}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{-2, -125, -23}, 0, {527, 239}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_3_skinned_mesh_layer_1_tri_0[] = {
-	gsSPVertex(kirby_wing_Right_Strap_3_skinned_mesh_layer_1_vtx_0 + 0, 2, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_3_mesh_layer_1_vtx_0[2] = {
-	{{{-18, -5, 10}, 0, {467, 239}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{18, 5, -10}, 0, {467, -15}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_3_mesh_layer_1_tri_0[] = {
-	gsSPVertex(kirby_wing_Right_Strap_3_mesh_layer_1_vtx_0 + 0, 2, 2),
-	gsSP2Triangles(0, 1, 2, 0, 2, 3, 0, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_3_mesh_layer_1_vtx_1[4] = {
-	{{{18, 5, -10}, 0, {467, -15}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{-18, -5, 10}, 0, {467, 239}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{-2, -125, -23}, 0, {-16, 239}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{33, -114, -43}, 0, {-16, -15}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_3_mesh_layer_1_tri_1[] = {
-	gsSPVertex(kirby_wing_Right_Strap_3_mesh_layer_1_vtx_1 + 0, 4, 0),
-	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_3_skinned_mesh_layer_4_vtx_0[3] = {
-	{{{33, -114, -43}, 0, {2059, 1005}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{127, -95, -98}, 0, {2059, -27}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{127, -95, -98}, 0, {2059, -27}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_3_skinned_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_Right_Strap_3_skinned_mesh_layer_4_vtx_0 + 0, 3, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_3_mesh_layer_4_vtx_0[3] = {
-	{{{18, 5, -10}, 0, {2118, 1005}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{18, 5, -10}, 0, {2118, 1005}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{126, -88, -96}, 0, {3062, -27}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_3_mesh_layer_4_tri_0[] = {
-	gsSPVertex(kirby_wing_Right_Strap_3_mesh_layer_4_vtx_0 + 0, 3, 3),
-	gsSP2Triangles(0, 3, 1, 0, 2, 4, 5, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx kirby_wing_Right_Strap_3_mesh_layer_4_vtx_1[3] = {
-	{{{18, 5, -10}, 0, {2118, 1005}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{33, -114, -43}, 0, {3062, 1005}, {0x43, 0xEB, 0x6A, 0xFF}}},
-	{{{126, -88, -96}, 0, {3062, -27}, {0x43, 0xEB, 0x6A, 0xFF}}},
-};
-
-Gfx kirby_wing_Right_Strap_3_mesh_layer_4_tri_1[] = {
-	gsSPVertex(kirby_wing_Right_Strap_3_mesh_layer_4_vtx_1 + 0, 3, 0),
-	gsSP1Triangle(0, 1, 2, 0),
-	gsSPEndDisplayList(),
 };
 
 Vtx kirby_wing_Head_DL_mesh_layer_1_vtx_0[46] = {
@@ -1321,6 +899,418 @@ Gfx kirby_wing_Goggles_Switch_Option_Goggles_DL_mesh_layer_4_tri_0[] = {
 	gsSPEndDisplayList(),
 };
 
+Vtx kirby_wing_0_Copy_Hat_DL_mesh_layer_1_vtx_0[18] = {
+	{{{50, -135, -142}, 0, {-524, 240}, {0x1B, 0xA3, 0xAE, 0xFF}}},
+	{{{71, -194, 0}, 0, {-1139, -16}, {0x22, 0x86, 0x00, 0xFF}}},
+	{{{7, -210, 0}, 0, {-1139, 240}, {0x22, 0x86, 0x00, 0xFF}}},
+	{{{107, -122, -132}, 0, {-524, -16}, {0x17, 0xB4, 0x9D, 0xFF}}},
+	{{{155, -26, -168}, 0, {-16, -16}, {0x05, 0x21, 0x85, 0xFF}}},
+	{{{107, 1, -176}, 0, {-16, 240}, {0x1D, 0x09, 0x85, 0xFF}}},
+	{{{147, 90, -112}, 0, {496, 240}, {0x35, 0x57, 0xB4, 0xFF}}},
+	{{{193, 63, -115}, 0, {496, -16}, {0x17, 0x62, 0xB3, 0xFF}}},
+	{{{160, 127, 0}, 0, {1022, 240}, {0x40, 0x6D, 0x00, 0xFF}}},
+	{{{208, 97, 0}, 0, {1022, -16}, {0x28, 0x78, 0x00, 0xFF}}},
+	{{{147, 90, 112}, 0, {1547, 240}, {0x35, 0x57, 0x4C, 0xFF}}},
+	{{{193, 63, 115}, 0, {1547, -16}, {0x17, 0x62, 0x4D, 0xFF}}},
+	{{{107, 1, 176}, 0, {2059, 240}, {0x1D, 0x09, 0x7B, 0xFF}}},
+	{{{155, -26, 168}, 0, {2059, -16}, {0x05, 0x21, 0x7B, 0xFF}}},
+	{{{50, -135, 142}, 0, {2568, 240}, {0x1B, 0xA3, 0x52, 0xFF}}},
+	{{{107, -122, 132}, 0, {2568, -16}, {0x17, 0xB4, 0x63, 0xFF}}},
+	{{{71, -194, 0}, 0, {3182, -16}, {0x22, 0x86, 0x00, 0xFF}}},
+	{{{7, -210, 0}, 0, {3182, 240}, {0x22, 0x86, 0x00, 0xFF}}},
+};
+
+Gfx kirby_wing_0_Copy_Hat_DL_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_wing_0_Copy_Hat_DL_mesh_layer_1_vtx_0 + 0, 18, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSP2Triangles(0, 4, 3, 0, 0, 5, 4, 0),
+	gsSP2Triangles(6, 4, 5, 0, 6, 7, 4, 0),
+	gsSP2Triangles(8, 7, 6, 0, 8, 9, 7, 0),
+	gsSP2Triangles(10, 9, 8, 0, 10, 11, 9, 0),
+	gsSP2Triangles(12, 11, 10, 0, 12, 13, 11, 0),
+	gsSP2Triangles(14, 13, 12, 0, 14, 15, 13, 0),
+	gsSP2Triangles(14, 16, 15, 0, 14, 17, 16, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_0_Copy_Hat_DL_mesh_layer_4_vtx_0[16] = {
+	{{{193, 63, -115}, 0, {1008, 1008}, {0x17, 0x62, 0xB3, 0xFF}}},
+	{{{303, -75, -258}, 0, {-16, -16}, {0xEE, 0x53, 0xA2, 0xFF}}},
+	{{{155, -26, -168}, 0, {-16, 1008}, {0x05, 0x21, 0x85, 0xFF}}},
+	{{{380, 20, -177}, 0, {1008, -16}, {0x02, 0x6C, 0xBD, 0xFF}}},
+	{{{303, -75, 258}, 0, {1008, -16}, {0xEE, 0x53, 0x5E, 0xFF}}},
+	{{{380, 20, 177}, 0, {-16, -16}, {0x02, 0x6C, 0x43, 0xFF}}},
+	{{{193, 63, 115}, 0, {-16, 1008}, {0x17, 0x62, 0x4D, 0xFF}}},
+	{{{155, -26, 168}, 0, {1008, 1008}, {0x05, 0x21, 0x7B, 0xFF}}},
+	{{{380, 20, 177}, 0, {1008, -16}, {0x02, 0x6C, 0x43, 0xFF}}},
+	{{{430, 71, 0}, 0, {-16, -16}, {0x0F, 0x7E, 0x00, 0xFF}}},
+	{{{208, 97, 0}, 0, {-16, 1008}, {0x28, 0x78, 0x00, 0xFF}}},
+	{{{193, 63, 115}, 0, {1008, 1008}, {0x17, 0x62, 0x4D, 0xFF}}},
+	{{{430, 71, 0}, 0, {1008, -16}, {0x0F, 0x7E, 0x00, 0xFF}}},
+	{{{380, 20, -177}, 0, {-16, -16}, {0x02, 0x6C, 0xBD, 0xFF}}},
+	{{{208, 97, 0}, 0, {1008, 1008}, {0x28, 0x78, 0x00, 0xFF}}},
+	{{{193, 63, -115}, 0, {-13, 1008}, {0x17, 0x62, 0xB3, 0xFF}}},
+};
+
+Gfx kirby_wing_0_Copy_Hat_DL_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_0_Copy_Hat_DL_mesh_layer_4_vtx_0 + 0, 16, 0),
+	gsSP2Triangles(0, 1, 2, 0, 1, 0, 3, 0),
+	gsSP2Triangles(4, 5, 6, 0, 7, 4, 6, 0),
+	gsSP2Triangles(8, 9, 10, 0, 11, 8, 10, 0),
+	gsSP2Triangles(12, 13, 14, 0, 15, 14, 13, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_0_Copy_Hat_DL_mesh_layer_4_vtx_1[8] = {
+	{{{83, -85, 180}, 0, {-16, 496}, {0x02, 0xFE, 0x7F, 0xFF}}},
+	{{{187, -72, 179}, 0, {496, 496}, {0x02, 0xFE, 0x7F, 0xFF}}},
+	{{{175, 32, 180}, 0, {496, -16}, {0x02, 0xFE, 0x7F, 0xFF}}},
+	{{{70, 20, 182}, 0, {-16, -16}, {0x02, 0xFE, 0x7F, 0xFF}}},
+	{{{83, -85, -183}, 0, {-16, 496}, {0xFE, 0x02, 0x7F, 0xFF}}},
+	{{{187, -72, -181}, 0, {496, 496}, {0xFE, 0x02, 0x7F, 0xFF}}},
+	{{{175, 32, -183}, 0, {496, -16}, {0xFE, 0x02, 0x7F, 0xFF}}},
+	{{{70, 20, -184}, 0, {-16, -16}, {0xFE, 0x02, 0x7F, 0xFF}}},
+};
+
+Gfx kirby_wing_0_Copy_Hat_DL_mesh_layer_4_tri_1[] = {
+	gsSPVertex(kirby_wing_0_Copy_Hat_DL_mesh_layer_4_vtx_1 + 0, 8, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(4, 5, 6, 0, 4, 6, 7, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Wing_DL_mesh_layer_4_vtx_0[8] = {
+	{{{192, 31, -1}, 0, {1008, 2032}, {0xF4, 0x0B, 0x7E, 0xFF}}},
+	{{{159, 519, -31}, 0, {1008, -16}, {0xF4, 0x0B, 0x7E, 0xFF}}},
+	{{{-32, 469, -63}, 0, {-16, -16}, {0xF4, 0x0B, 0x7E, 0xFF}}},
+	{{{0, 0, 0}, 0, {-16, 2032}, {0xF4, 0x0B, 0x7E, 0xFF}}},
+	{{{192, 31, -1}, 0, {1008, 2032}, {0xFA, 0xEE, 0x7E, 0xFF}}},
+	{{{295, 411, 71}, 0, {1008, -16}, {0xFA, 0xEE, 0x7E, 0xFF}}},
+	{{{103, 408, 47}, 0, {-16, -16}, {0xFA, 0xEE, 0x7E, 0xFF}}},
+	{{{0, 0, 0}, 0, {-16, 2032}, {0xFA, 0xEE, 0x7E, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Wing_DL_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_Left_Wing_DL_mesh_layer_4_vtx_0 + 0, 8, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(4, 5, 6, 0, 4, 6, 7, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Wing_DL_mesh_layer_4_vtx_0[8] = {
+	{{{192, 31, 1}, 0, {1008, 2032}, {0xF4, 0x0B, 0x82, 0xFF}}},
+	{{{-32, 469, 63}, 0, {-16, -16}, {0xF4, 0x0B, 0x82, 0xFF}}},
+	{{{159, 520, 31}, 0, {1008, -16}, {0xF4, 0x0B, 0x82, 0xFF}}},
+	{{{0, 0, 0}, 0, {-16, 2032}, {0xF4, 0x0B, 0x82, 0xFF}}},
+	{{{192, 31, 1}, 0, {1008, 2032}, {0xFA, 0xEE, 0x82, 0xFF}}},
+	{{{0, 0, 0}, 0, {-16, 2032}, {0xFA, 0xEE, 0x82, 0xFF}}},
+	{{{103, 408, -47}, 0, {-16, -16}, {0xFA, 0xEE, 0x82, 0xFF}}},
+	{{{295, 411, -71}, 0, {1008, -16}, {0xFA, 0xEE, 0x82, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Wing_DL_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_Right_Wing_DL_mesh_layer_4_vtx_0 + 0, 8, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSP2Triangles(4, 5, 6, 0, 4, 6, 7, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_1_mesh_layer_1_vtx_0[4] = {
+	{{{18, 5, 10}, 0, {1553, -15}, {0xBD, 0x15, 0x6A, 0xFF}}},
+	{{{-18, -5, -10}, 0, {1553, 239}, {0xBD, 0x15, 0x6A, 0xFF}}},
+	{{{-2, -125, 23}, 0, {1070, 239}, {0xC4, 0x20, 0x6B, 0xFF}}},
+	{{{33, -114, 43}, 0, {1070, -15}, {0xBE, 0x11, 0x6B, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_1_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_wing_Left_Strap_1_mesh_layer_1_vtx_0 + 0, 4, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_1_mesh_layer_4_vtx_0[4] = {
+	{{{110, 32, 63}, 0, {-7, -27}, {0xBD, 0x15, 0x6A, 0xFF}}},
+	{{{18, 5, 10}, 0, {-7, 1005}, {0xBD, 0x15, 0x6A, 0xFF}}},
+	{{{127, -95, 98}, 0, {806, -256}, {0xBE, 0x1E, 0x68, 0xFF}}},
+	{{{33, -114, 43}, 0, {939, 1005}, {0xBE, 0x11, 0x6B, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_1_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_Left_Strap_1_mesh_layer_4_vtx_0 + 0, 4, 0),
+	gsSP2Triangles(0, 1, 2, 0, 1, 3, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_2_skinned_mesh_layer_1_vtx_0[2] = {
+	{{{-2, -125, 23}, 0, {1010, 239}, {0xC4, 0x20, 0x6B, 0xFF}}},
+	{{{33, -114, 43}, 0, {1040, -15}, {0xBE, 0x11, 0x6B, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_2_skinned_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_wing_Left_Strap_2_skinned_mesh_layer_1_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_2_mesh_layer_1_vtx_0[2] = {
+	{{{18, -4, 10}, 0, {1010, -15}, {0xBF, 0x27, 0x66, 0xFF}}},
+	{{{-64, -107, 23}, 0, {527, 239}, {0xE0, 0x3B, 0x6C, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_2_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_wing_Left_Strap_2_mesh_layer_1_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(0, 2, 1, 0, 2, 0, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_2_mesh_layer_1_vtx_1[3] = {
+	{{{18, -4, 10}, 0, {1010, -15}, {0xBF, 0x27, 0x66, 0xFF}}},
+	{{{-64, -107, 23}, 0, {527, 239}, {0xE0, 0x3B, 0x6C, 0xFF}}},
+	{{{-28, -116, 43}, 0, {527, -15}, {0xCB, 0x2E, 0x6A, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_2_mesh_layer_1_tri_1[] = {
+	gsSPVertex(kirby_wing_Left_Strap_2_mesh_layer_1_vtx_1 + 0, 3, 0),
+	gsSP1Triangle(0, 1, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_2_skinned_mesh_layer_4_vtx_0[2] = {
+	{{{33, -114, 43}, 0, {939, 1005}, {0xBE, 0x11, 0x6B, 0xFF}}},
+	{{{127, -95, 98}, 0, {806, -256}, {0xBE, 0x1E, 0x68, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_2_skinned_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_Left_Strap_2_skinned_mesh_layer_4_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_2_mesh_layer_4_vtx_0[3] = {
+	{{{18, -4, 10}, 0, {1056, 1005}, {0xBF, 0x27, 0x66, 0xFF}}},
+	{{{-28, -116, 43}, 0, {2001, 1005}, {0xCB, 0x2E, 0x6A, 0xFF}}},
+	{{{62, -146, 98}, 0, {1958, -310}, {0xCE, 0x34, 0x69, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_2_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_Left_Strap_2_mesh_layer_4_vtx_0 + 0, 3, 2),
+	gsSP2Triangles(0, 2, 1, 0, 3, 1, 2, 0),
+	gsSP1Triangle(4, 1, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_3_skinned_mesh_layer_1_vtx_0[2] = {
+	{{{-64, -107, 23}, 0, {467, 239}, {0xE0, 0x3B, 0x6C, 0xFF}}},
+	{{{-28, -116, 43}, 0, {497, -15}, {0xCB, 0x2E, 0x6A, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_3_skinned_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_wing_Left_Strap_3_skinned_mesh_layer_1_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_3_mesh_layer_1_vtx_0[2] = {
+	{{{11, -15, 10}, 0, {467, -15}, {0xE0, 0x3F, 0x69, 0xFF}}},
+	{{{-117, -42, 23}, 0, {-16, 239}, {0xFB, 0x47, 0x69, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_3_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_wing_Left_Strap_3_mesh_layer_1_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(0, 2, 1, 0, 2, 0, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_3_mesh_layer_1_vtx_1[3] = {
+	{{{11, -15, 10}, 0, {467, -15}, {0xE0, 0x3F, 0x69, 0xFF}}},
+	{{{-117, -42, 23}, 0, {-16, 239}, {0xFB, 0x47, 0x69, 0xFF}}},
+	{{{-95, -72, 43}, 0, {-16, -15}, {0xFB, 0x46, 0x6A, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_3_mesh_layer_1_tri_1[] = {
+	gsSPVertex(kirby_wing_Left_Strap_3_mesh_layer_1_vtx_1 + 0, 3, 0),
+	gsSP1Triangle(0, 1, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_3_skinned_mesh_layer_4_vtx_0[2] = {
+	{{{-28, -116, 43}, 0, {2001, 1005}, {0xCB, 0x2E, 0x6A, 0xFF}}},
+	{{{62, -146, 98}, 0, {1958, -310}, {0xCE, 0x34, 0x69, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_3_skinned_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_Left_Strap_3_skinned_mesh_layer_4_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_3_mesh_layer_4_vtx_0[2] = {
+	{{{11, -15, 10}, 0, {2118, 1005}, {0xE0, 0x3F, 0x69, 0xFF}}},
+	{{{-37, -149, 96}, 0, {3056, -693}, {0xEC, 0x49, 0x66, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_3_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_Left_Strap_3_mesh_layer_4_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(0, 2, 1, 0, 1, 2, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Left_Strap_3_mesh_layer_4_vtx_1[3] = {
+	{{{11, -15, 10}, 0, {2118, 1005}, {0xE0, 0x3F, 0x69, 0xFF}}},
+	{{{-95, -72, 43}, 0, {3062, 1005}, {0xFB, 0x46, 0x6A, 0xFF}}},
+	{{{-37, -149, 96}, 0, {3056, -693}, {0xEC, 0x49, 0x66, 0xFF}}},
+};
+
+Gfx kirby_wing_Left_Strap_3_mesh_layer_4_tri_1[] = {
+	gsSPVertex(kirby_wing_Left_Strap_3_mesh_layer_4_vtx_1 + 0, 3, 0),
+	gsSP1Triangle(0, 1, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_1_mesh_layer_1_vtx_0[4] = {
+	{{{18, 5, -10}, 0, {1553, -15}, {0x43, 0xEB, 0x6A, 0xFF}}},
+	{{{-18, -5, 10}, 0, {1553, 239}, {0x43, 0xEB, 0x6A, 0xFF}}},
+	{{{-2, -125, -23}, 0, {1070, 239}, {0x3C, 0xE0, 0x6B, 0xFF}}},
+	{{{33, -114, -43}, 0, {1070, -15}, {0x42, 0xEF, 0x6B, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_1_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_wing_Right_Strap_1_mesh_layer_1_vtx_0 + 0, 4, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_1_mesh_layer_4_vtx_0[4] = {
+	{{{110, 32, -63}, 0, {-7, -27}, {0x43, 0xEB, 0x6A, 0xFF}}},
+	{{{18, 5, -10}, 0, {-7, 1005}, {0x43, 0xEB, 0x6A, 0xFF}}},
+	{{{127, -95, -98}, 0, {806, -256}, {0x42, 0xE2, 0x68, 0xFF}}},
+	{{{33, -114, -43}, 0, {937, 1005}, {0x42, 0xEF, 0x6B, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_1_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_Right_Strap_1_mesh_layer_4_vtx_0 + 0, 4, 0),
+	gsSP2Triangles(0, 1, 2, 0, 1, 3, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_2_skinned_mesh_layer_1_vtx_0[2] = {
+	{{{-2, -125, -23}, 0, {1010, 239}, {0x3C, 0xE0, 0x6B, 0xFF}}},
+	{{{33, -114, -43}, 0, {1040, -15}, {0x42, 0xEF, 0x6B, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_2_skinned_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_wing_Right_Strap_2_skinned_mesh_layer_1_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_2_mesh_layer_1_vtx_0[2] = {
+	{{{18, -4, -10}, 0, {1010, -15}, {0x41, 0xD9, 0x66, 0xFF}}},
+	{{{-64, -107, -23}, 0, {527, 239}, {0x20, 0xC5, 0x6C, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_2_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_wing_Right_Strap_2_mesh_layer_1_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(0, 2, 1, 0, 2, 0, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_2_mesh_layer_1_vtx_1[3] = {
+	{{{18, -4, -10}, 0, {1010, -15}, {0x41, 0xD9, 0x66, 0xFF}}},
+	{{{-64, -107, -23}, 0, {527, 239}, {0x20, 0xC5, 0x6C, 0xFF}}},
+	{{{-28, -116, -43}, 0, {527, -15}, {0x35, 0xD2, 0x6A, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_2_mesh_layer_1_tri_1[] = {
+	gsSPVertex(kirby_wing_Right_Strap_2_mesh_layer_1_vtx_1 + 0, 3, 0),
+	gsSP1Triangle(0, 1, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_2_skinned_mesh_layer_4_vtx_0[2] = {
+	{{{33, -114, -43}, 0, {937, 1005}, {0x42, 0xEF, 0x6B, 0xFF}}},
+	{{{127, -95, -98}, 0, {806, -256}, {0x42, 0xE2, 0x68, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_2_skinned_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_Right_Strap_2_skinned_mesh_layer_4_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_2_mesh_layer_4_vtx_0[3] = {
+	{{{18, -4, -10}, 0, {1056, 1005}, {0x41, 0xD9, 0x66, 0xFF}}},
+	{{{-28, -116, -43}, 0, {2001, 1005}, {0x35, 0xD2, 0x6A, 0xFF}}},
+	{{{62, -146, -98}, 0, {1958, -310}, {0x32, 0xCC, 0x69, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_2_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_Right_Strap_2_mesh_layer_4_vtx_0 + 0, 3, 2),
+	gsSP2Triangles(0, 2, 1, 0, 3, 1, 2, 0),
+	gsSP1Triangle(4, 1, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_3_skinned_mesh_layer_1_vtx_0[2] = {
+	{{{-64, -107, -23}, 0, {467, 239}, {0x20, 0xC5, 0x6C, 0xFF}}},
+	{{{-28, -116, -43}, 0, {497, -15}, {0x35, 0xD2, 0x6A, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_3_skinned_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_wing_Right_Strap_3_skinned_mesh_layer_1_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_3_mesh_layer_1_vtx_0[2] = {
+	{{{11, -15, -10}, 0, {467, -15}, {0x20, 0xC1, 0x69, 0xFF}}},
+	{{{-117, -42, -23}, 0, {-16, 239}, {0x05, 0xB9, 0x69, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_3_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_wing_Right_Strap_3_mesh_layer_1_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(0, 2, 1, 0, 2, 0, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_3_mesh_layer_1_vtx_1[3] = {
+	{{{11, -15, -10}, 0, {467, -15}, {0x20, 0xC1, 0x69, 0xFF}}},
+	{{{-117, -42, -23}, 0, {-16, 239}, {0x05, 0xB9, 0x69, 0xFF}}},
+	{{{-95, -72, -43}, 0, {-16, -15}, {0x05, 0xBA, 0x6A, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_3_mesh_layer_1_tri_1[] = {
+	gsSPVertex(kirby_wing_Right_Strap_3_mesh_layer_1_vtx_1 + 0, 3, 0),
+	gsSP1Triangle(0, 1, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_3_skinned_mesh_layer_4_vtx_0[2] = {
+	{{{-28, -116, -43}, 0, {2001, 1005}, {0x35, 0xD2, 0x6A, 0xFF}}},
+	{{{62, -146, -98}, 0, {1958, -310}, {0x32, 0xCC, 0x69, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_3_skinned_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_Right_Strap_3_skinned_mesh_layer_4_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_3_mesh_layer_4_vtx_0[2] = {
+	{{{11, -15, -10}, 0, {2118, 1005}, {0x20, 0xC1, 0x69, 0xFF}}},
+	{{{-37, -149, -96}, 0, {3056, -693}, {0x14, 0xB7, 0x66, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_3_mesh_layer_4_tri_0[] = {
+	gsSPVertex(kirby_wing_Right_Strap_3_mesh_layer_4_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(0, 2, 1, 0, 1, 2, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_wing_Right_Strap_3_mesh_layer_4_vtx_1[3] = {
+	{{{11, -15, -10}, 0, {2118, 1005}, {0x20, 0xC1, 0x69, 0xFF}}},
+	{{{-95, -72, -43}, 0, {3062, 1005}, {0x05, 0xBA, 0x6A, 0xFF}}},
+	{{{-37, -149, -96}, 0, {3056, -693}, {0x14, 0xB7, 0x66, 0xFF}}},
+};
+
+Gfx kirby_wing_Right_Strap_3_mesh_layer_4_tri_1[] = {
+	gsSPVertex(kirby_wing_Right_Strap_3_mesh_layer_4_vtx_1 + 0, 3, 0),
+	gsSP1Triangle(0, 1, 2, 0),
+	gsSPEndDisplayList(),
+};
+
 Vtx kirby_wing_Left_Arm_Color_mesh_layer_1_vtx_0[43] = {
 	{{{-10, 0, -44}, 0, {752, 155}, {0xB5, 0x01, 0x99, 0xFF}}},
 	{{{-33, 0, 0}, 0, {688, -16}, {0x81, 0x01, 0x00, 0xFF}}},
@@ -1828,113 +1818,6 @@ Gfx kirby_wing_Right_Shoe_DL_mesh_layer_1_tri_0[] = {
 	gsSPEndDisplayList(),
 };
 
-
-Gfx mat_kirby_wing_Wing_Cap_Base[] = {
-	gsSPClearGeometryMode(G_CULL_BACK),
-	gsSPSetLights1(kirby_wing_Wing_Cap_Base_lights),
-	gsDPPipeSync(),
-	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
-	gsDPSetAlphaDither(G_AD_NOISE),
-	gsDPSetTextureLUT(G_TT_RGBA16),
-	gsSPTexture(65535, 65535, 0, 0, 1),
-	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, kirby_wing_Wing_Base_pal_rgba16),
-	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-	gsDPLoadTLUTCmd(5, 12),
-	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_16b, 1, kirby_wing_Wing_Base_ci4),
-	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_16b, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-	gsDPLoadBlock(7, 0, 0, 31, 2048),
-	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_4b, 1, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 3, 0, G_TX_WRAP | G_TX_NOMIRROR, 4, 0),
-	gsDPSetTileSize(0, 0, 0, 60, 28),
-	gsSPEndDisplayList(),
-};
-
-Gfx mat_revert_kirby_wing_Wing_Cap_Base[] = {
-	gsSPSetGeometryMode(G_CULL_BACK),
-	gsDPPipeSync(),
-	gsDPSetAlphaDither(G_AD_DISABLE),
-	gsDPSetTextureLUT(G_TT_NONE),
-	gsSPEndDisplayList(),
-};
-
-Gfx mat_kirby_wing_Wing_Cap_Leaves[] = {
-	gsSPClearGeometryMode(G_CULL_BACK),
-	gsSPSetLights1(kirby_wing_Wing_Cap_Leaves_lights),
-	gsDPPipeSync(),
-	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, ENVIRONMENT, 0),
-	gsDPSetAlphaDither(G_AD_NOISE),
-	gsDPSetTextureLUT(G_TT_RGBA16),
-	gsSPTexture(65535, 65535, 0, 0, 1),
-	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, kirby_wing_Wing_Leaves_pal_rgba16),
-	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-	gsDPLoadTLUTCmd(5, 157),
-	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, kirby_wing_Wing_Leaves_ci8),
-	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-	gsDPLoadBlock(7, 0, 0, 511, 512),
-	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 4, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 5, 0),
-	gsDPSetTileSize(0, 0, 0, 124, 124),
-	gsSPEndDisplayList(),
-};
-
-Gfx mat_revert_kirby_wing_Wing_Cap_Leaves[] = {
-	gsSPSetGeometryMode(G_CULL_BACK),
-	gsDPPipeSync(),
-	gsDPSetAlphaDither(G_AD_DISABLE),
-	gsDPSetTextureLUT(G_TT_NONE),
-	gsSPEndDisplayList(),
-};
-
-Gfx mat_kirby_wing_Wing_Cap_Rings[] = {
-	gsSPClearGeometryMode(G_CULL_BACK),
-	gsSPSetLights1(kirby_wing_Wing_Cap_Rings_lights),
-	gsDPPipeSync(),
-	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, ENVIRONMENT, 0),
-	gsDPSetAlphaDither(G_AD_NOISE),
-	gsDPSetTextureLUT(G_TT_RGBA16),
-	gsSPTexture(65535, 65535, 0, 0, 1),
-	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, kirby_wing_Wing_Ring_pal_rgba16),
-	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-	gsDPLoadTLUTCmd(5, 103),
-	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, kirby_wing_Wing_Ring_ci8),
-	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-	gsDPLoadBlock(7, 0, 0, 127, 1024),
-	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 2, 0, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 4, 0, G_TX_WRAP | G_TX_NOMIRROR, 4, 0),
-	gsDPSetTileSize(0, 0, 0, 60, 60),
-	gsSPEndDisplayList(),
-};
-
-Gfx mat_revert_kirby_wing_Wing_Cap_Rings[] = {
-	gsSPSetGeometryMode(G_CULL_BACK),
-	gsDPPipeSync(),
-	gsDPSetAlphaDither(G_AD_DISABLE),
-	gsDPSetTextureLUT(G_TT_NONE),
-	gsSPEndDisplayList(),
-};
-
-Gfx mat_kirby_wing_Wing_Cap_Wings[] = {
-	gsSPClearGeometryMode(G_CULL_BACK),
-	gsDPPipeSync(),
-	gsDPSetCombineLERP(0, 0, 0, TEXEL0, TEXEL0, 0, ENVIRONMENT, 0, 0, 0, 0, TEXEL0, TEXEL0, 0, ENVIRONMENT, 0),
-	gsDPSetAlphaDither(G_AD_NOISE),
-	gsDPSetTextureLUT(G_TT_RGBA16),
-	gsSPTexture(65535, 65535, 0, 0, 1),
-	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, kirby_wing_Wing_Wings_pal_rgba16),
-	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-	gsDPLoadTLUTCmd(5, 177),
-	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, kirby_wing_Wing_Wings_ci8),
-	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-	gsDPLoadBlock(7, 0, 0, 1023, 512),
-	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 4, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 6, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
-	gsDPSetTileSize(0, 0, 0, 124, 252),
-	gsSPEndDisplayList(),
-};
-
-Gfx mat_revert_kirby_wing_Wing_Cap_Wings[] = {
-	gsSPSetGeometryMode(G_CULL_BACK),
-	gsDPPipeSync(),
-	gsDPSetAlphaDither(G_AD_DISABLE),
-	gsDPSetTextureLUT(G_TT_NONE),
-	gsSPEndDisplayList(),
-};
 
 Gfx mat_kirby_wing_Kirby__Skin_[] = {
 	gsSPCopyLightsPlayerPart(SKIN),
@@ -2672,6 +2555,112 @@ Gfx mat_revert_kirby_wing_Tube[] = {
 	gsSPEndDisplayList(),
 };
 
+Gfx mat_kirby_wing_Wing_Cap_Base[] = {
+	gsSPClearGeometryMode(G_CULL_BACK),
+	gsSPSetLights1(kirby_wing_Wing_Cap_Base_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, kirby_wing_Wing_Base_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 12),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_16b, 1, kirby_wing_Wing_Base_ci4),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_16b, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 31, 2048),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_4b, 1, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 3, 0, G_TX_WRAP | G_TX_NOMIRROR, 4, 0),
+	gsDPSetTileSize(0, 0, 0, 60, 28),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_kirby_wing_Wing_Cap_Base[] = {
+	gsSPSetGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_kirby_wing_Wing_Cap_Leaves[] = {
+	gsSPClearGeometryMode(G_CULL_BACK),
+	gsSPSetLights1(kirby_wing_Wing_Cap_Leaves_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, ENVIRONMENT, 0),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, kirby_wing_Wing_Leaves_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 157),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, kirby_wing_Wing_Leaves_ci8),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 511, 512),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 4, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 124),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_kirby_wing_Wing_Cap_Leaves[] = {
+	gsSPSetGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_kirby_wing_Wing_Cap_Rings[] = {
+	gsSPClearGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, kirby_wing_Wing_Ring_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 103),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, kirby_wing_Wing_Ring_ci8),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 127, 1024),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 2, 0, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 4, 0, G_TX_WRAP | G_TX_NOMIRROR, 4, 0),
+	gsDPSetTileSize(0, 0, 0, 60, 60),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_kirby_wing_Wing_Cap_Rings[] = {
+	gsSPSetGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_kirby_wing_Wing_Cap_Wings[] = {
+	gsSPClearGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(0, 0, 0, TEXEL0, TEXEL0, 0, ENVIRONMENT, 0, 0, 0, 0, TEXEL0, TEXEL0, 0, ENVIRONMENT, 0),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, kirby_wing_Wing_Wings_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 177),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, kirby_wing_Wing_Wings_ci8),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 1023, 512),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 4, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 6, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 252),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_kirby_wing_Wing_Cap_Wings[] = {
+	gsSPSetGeometryMode(G_CULL_BACK),
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPEndDisplayList(),
+};
+
 Gfx mat_kirby_wing_Floatie_Colors[] = {
 	gsSPSetLights1(kirby_wing_Floatie_Colors_lights),
 	gsDPPipeSync(),
@@ -2734,183 +2723,6 @@ Gfx mat_kirby_wing_Kirby__Shoes_[] = {
 Gfx mat_revert_kirby_wing_Kirby__Shoes_[] = {
 	gsDPPipeSync(),
 	gsDPSetAlphaDither(G_AD_DISABLE),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_0_Copy_Hat_DL_mesh_layer_1[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
-	gsSPDisplayList(kirby_wing_0_Copy_Hat_DL_mesh_layer_1_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_0_Copy_Hat_DL_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
-	gsSPDisplayList(kirby_wing_0_Copy_Hat_DL_mesh_layer_4_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Rings),
-	gsSPDisplayList(kirby_wing_0_Copy_Hat_DL_mesh_layer_4_tri_1),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Rings),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Left_Wing_DL_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Wings),
-	gsSPDisplayList(kirby_wing_Left_Wing_DL_mesh_layer_4_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Wings),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Right_Wing_DL_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Wings),
-	gsSPDisplayList(kirby_wing_Right_Wing_DL_mesh_layer_4_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Wings),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Left_Strap_1_mesh_layer_1[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
-	gsSPDisplayList(kirby_wing_Left_Strap_1_mesh_layer_1_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Left_Strap_1_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
-	gsSPDisplayList(kirby_wing_Left_Strap_1_mesh_layer_4_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Left_Strap_2_skinned_mesh_layer_1[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
-	gsSPDisplayList(kirby_wing_Left_Strap_2_skinned_mesh_layer_1_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Left_Strap_2_mesh_layer_1[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
-	gsSPDisplayList(kirby_wing_Left_Strap_2_mesh_layer_1_tri_0),
-	gsSPDisplayList(kirby_wing_Left_Strap_2_mesh_layer_1_tri_1),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Left_Strap_2_skinned_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
-	gsSPDisplayList(kirby_wing_Left_Strap_2_skinned_mesh_layer_4_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Left_Strap_2_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
-	gsSPDisplayList(kirby_wing_Left_Strap_2_mesh_layer_4_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Left_Strap_3_skinned_mesh_layer_1[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
-	gsSPDisplayList(kirby_wing_Left_Strap_3_skinned_mesh_layer_1_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Left_Strap_3_mesh_layer_1[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
-	gsSPDisplayList(kirby_wing_Left_Strap_3_mesh_layer_1_tri_0),
-	gsSPDisplayList(kirby_wing_Left_Strap_3_mesh_layer_1_tri_1),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Left_Strap_3_skinned_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
-	gsSPDisplayList(kirby_wing_Left_Strap_3_skinned_mesh_layer_4_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Left_Strap_3_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
-	gsSPDisplayList(kirby_wing_Left_Strap_3_mesh_layer_4_tri_0),
-	gsSPDisplayList(kirby_wing_Left_Strap_3_mesh_layer_4_tri_1),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Right_Strap_1_mesh_layer_1[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
-	gsSPDisplayList(kirby_wing_Right_Strap_1_mesh_layer_1_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Right_Strap_1_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
-	gsSPDisplayList(kirby_wing_Right_Strap_1_mesh_layer_4_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Right_Strap_2_skinned_mesh_layer_1[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
-	gsSPDisplayList(kirby_wing_Right_Strap_2_skinned_mesh_layer_1_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Right_Strap_2_mesh_layer_1[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
-	gsSPDisplayList(kirby_wing_Right_Strap_2_mesh_layer_1_tri_0),
-	gsSPDisplayList(kirby_wing_Right_Strap_2_mesh_layer_1_tri_1),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Right_Strap_2_skinned_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
-	gsSPDisplayList(kirby_wing_Right_Strap_2_skinned_mesh_layer_4_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Right_Strap_2_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
-	gsSPDisplayList(kirby_wing_Right_Strap_2_mesh_layer_4_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Right_Strap_3_skinned_mesh_layer_1[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
-	gsSPDisplayList(kirby_wing_Right_Strap_3_skinned_mesh_layer_1_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Right_Strap_3_mesh_layer_1[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
-	gsSPDisplayList(kirby_wing_Right_Strap_3_mesh_layer_1_tri_0),
-	gsSPDisplayList(kirby_wing_Right_Strap_3_mesh_layer_1_tri_1),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Right_Strap_3_skinned_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
-	gsSPDisplayList(kirby_wing_Right_Strap_3_skinned_mesh_layer_4_tri_0),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
-	gsSPEndDisplayList(),
-};
-
-Gfx kirby_wing_Right_Strap_3_mesh_layer_4[] = {
-	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
-	gsSPDisplayList(kirby_wing_Right_Strap_3_mesh_layer_4_tri_0),
-	gsSPDisplayList(kirby_wing_Right_Strap_3_mesh_layer_4_tri_1),
-	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
 	gsSPEndDisplayList(),
 };
 
@@ -3760,6 +3572,183 @@ Gfx kirby_wing_Goggles_Switch_Option_Goggles_DL_mesh_layer_4[] = {
 	gsSPDisplayList(mat_kirby_wing_Tube),
 	gsSPDisplayList(kirby_wing_Goggles_Switch_Option_Goggles_DL_mesh_layer_4_tri_0),
 	gsSPDisplayList(mat_revert_kirby_wing_Tube),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_0_Copy_Hat_DL_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
+	gsSPDisplayList(kirby_wing_0_Copy_Hat_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_0_Copy_Hat_DL_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
+	gsSPDisplayList(kirby_wing_0_Copy_Hat_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Rings),
+	gsSPDisplayList(kirby_wing_0_Copy_Hat_DL_mesh_layer_4_tri_1),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Rings),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Left_Wing_DL_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Wings),
+	gsSPDisplayList(kirby_wing_Left_Wing_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Wings),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Right_Wing_DL_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Wings),
+	gsSPDisplayList(kirby_wing_Right_Wing_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Wings),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Left_Strap_1_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
+	gsSPDisplayList(kirby_wing_Left_Strap_1_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Left_Strap_1_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
+	gsSPDisplayList(kirby_wing_Left_Strap_1_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Left_Strap_2_skinned_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
+	gsSPDisplayList(kirby_wing_Left_Strap_2_skinned_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Left_Strap_2_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
+	gsSPDisplayList(kirby_wing_Left_Strap_2_mesh_layer_1_tri_0),
+	gsSPDisplayList(kirby_wing_Left_Strap_2_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Left_Strap_2_skinned_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
+	gsSPDisplayList(kirby_wing_Left_Strap_2_skinned_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Left_Strap_2_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
+	gsSPDisplayList(kirby_wing_Left_Strap_2_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Left_Strap_3_skinned_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
+	gsSPDisplayList(kirby_wing_Left_Strap_3_skinned_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Left_Strap_3_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
+	gsSPDisplayList(kirby_wing_Left_Strap_3_mesh_layer_1_tri_0),
+	gsSPDisplayList(kirby_wing_Left_Strap_3_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Left_Strap_3_skinned_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
+	gsSPDisplayList(kirby_wing_Left_Strap_3_skinned_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Left_Strap_3_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
+	gsSPDisplayList(kirby_wing_Left_Strap_3_mesh_layer_4_tri_0),
+	gsSPDisplayList(kirby_wing_Left_Strap_3_mesh_layer_4_tri_1),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Right_Strap_1_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
+	gsSPDisplayList(kirby_wing_Right_Strap_1_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Right_Strap_1_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
+	gsSPDisplayList(kirby_wing_Right_Strap_1_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Right_Strap_2_skinned_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
+	gsSPDisplayList(kirby_wing_Right_Strap_2_skinned_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Right_Strap_2_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
+	gsSPDisplayList(kirby_wing_Right_Strap_2_mesh_layer_1_tri_0),
+	gsSPDisplayList(kirby_wing_Right_Strap_2_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Right_Strap_2_skinned_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
+	gsSPDisplayList(kirby_wing_Right_Strap_2_skinned_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Right_Strap_2_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
+	gsSPDisplayList(kirby_wing_Right_Strap_2_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Right_Strap_3_skinned_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
+	gsSPDisplayList(kirby_wing_Right_Strap_3_skinned_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Right_Strap_3_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Base),
+	gsSPDisplayList(kirby_wing_Right_Strap_3_mesh_layer_1_tri_0),
+	gsSPDisplayList(kirby_wing_Right_Strap_3_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Base),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Right_Strap_3_skinned_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
+	gsSPDisplayList(kirby_wing_Right_Strap_3_skinned_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_wing_Right_Strap_3_mesh_layer_4[] = {
+	gsSPDisplayList(mat_kirby_wing_Wing_Cap_Leaves),
+	gsSPDisplayList(kirby_wing_Right_Strap_3_mesh_layer_4_tri_0),
+	gsSPDisplayList(kirby_wing_Right_Strap_3_mesh_layer_4_tri_1),
+	gsSPDisplayList(mat_revert_kirby_wing_Wing_Cap_Leaves),
 	gsSPEndDisplayList(),
 };
 

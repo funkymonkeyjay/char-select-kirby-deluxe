@@ -1,12 +1,34 @@
 -- working variables for physbones
 local physBoneMem
 
+--[[
 local function init_physbone_memory()
     physBoneMem = {}
     setmetatable(physBoneMem, {
         __call = function(t, o, i)
             t[o] = t[o] or {}
             t[o][i] = t[o][i] or { prevPos = gVec3fZero(), prevYaw = 0, prevPitch = 0, yaw = 0, pitch = 0 }
+            return t[o][i]
+        end
+    })
+end
+]]
+local function init_physbone_memory()
+    physBoneMem = {}
+    setmetatable(physBoneMem, {
+        __call = function(t, o, i)
+            t[o] = t[o] or {}
+            t[o][i] = t[o][i] or {
+                prevPos = gVec3fZero(),
+                prevRootYaw = 0,
+                prevRootPitch = 0,
+                yaw = 0,
+                pitch = 0,
+                yawVel = 0,
+                pitchVel = 0,
+                prevYaw = 0, 
+                prevPitch = 0,
+            }
             return t[o][i]
         end
     })

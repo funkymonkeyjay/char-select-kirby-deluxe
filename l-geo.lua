@@ -97,17 +97,40 @@ end
 hook_event(HOOK_MARIO_UPDATE, function(m) if m.playerIndex ~= 0 then return end gPlayerSyncTable[m.playerIndex].kirbyAltCostume = charSelect.character_get_current_costume(m.playerIndex) end)
 
 function kirbyAbilityHat_JJJ(node, matStackIndex)
-	local asSwitchNode = cast_graph_node(node)
 	local m = geo_get_mario_state()
 
-	--node.flags = GRAPH_RENDER_ACTIVE
+	local copyHat = node.next
+	copyHat.flags = copyHat.flags | GRAPH_RENDER_ACTIVE
 	if (m.action & ACT_FLAG_SWIMMING) ~= 0 and m.pos.y < m.waterLevel - 100 then
-		--node.flags = ~GRAPH_RENDER_ACTIVE
+		copyHat.flags = copyHat.flags & ~GRAPH_RENDER_ACTIVE
 	end
 end
 
 function kirbyWingAbility_JJJ(node, matStackIndex)
+	local asNode = cast_graph_node(node)
+	local rotNode = cast_graph_node(node.next)
+	local scaleNode = cast_graph_node(node.next.children)
 
+	local m = geo_get_mario_state()
+	local bodyState = geo_get_body_state()
+
+	local scale = (m.action == ACT_FLYING or bodyState.wingFlutter ~= 0 or (m.action == ACT_FREEFALL and gPlayerSyncTable[m.playerIndex].kirbyIsAbilityAction)) and 1 or 0.575
+	scaleNode.scale = math.lerp(scaleNode.scale, scale, 0.375)
+
+	local rotX = 0
+	if m.action == ACT_FLYING or bodyState.wingFlutter ~= 0 then
+		if bodyState.wingFlutter == 0 then
+			rotX = (coss((get_area_update_counter() & 0xFF) << 13) + 1) * 8192
+		else
+			rotX = (coss((get_area_update_counter() & 7) << 13) + 1) * 5120
+		end
+		scale = 1
+	elseif m.action == ACT_FREEFALL and m.vel.y > 0 and ((asNode.parameter == 1 and rotNode.rotation.x < 8000) or (asNode.parameter == 0 and rotNode.rotation.x > -8000)) then
+		rotX = 25000
+		rotNode.rotation.x = asNode.parameter == 1 and rotX or -rotX
+		scale = 1
+	end
+	rotNode.rotation.x = approach_s16_symmetric(rotNode.rotation.x, asNode.parameter == 1 and rotX or -rotX, 8000)
 end
 
 function kirbyWater_JJJ(node, matStackIndex)
