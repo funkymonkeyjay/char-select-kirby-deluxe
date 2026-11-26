@@ -176,6 +176,7 @@ kirbyAbilityHooks = {
                     end
                 end
             elseif m.action == ACT_GROUND_POUND and m.prevAction == ACT_FLYING and p.kirbyIsAbilityAction then
+                set_mario_particle_flags(m, PARTICLE_DUST, 0)
                 if m.actionState ~= 1 then
                     m.vel.y = 96
                     m.actionState = 1
