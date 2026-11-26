@@ -69,7 +69,7 @@ function act_dedede_jump_land(m)
         set_mario_particle_flags(m, PARTICLE_MIST_CIRCLE, 0)
         if (idx == 0) then
             if (m.flags & MARIO_METAL_CAP) ~= 0 then
-                spawn_sync_object(id_bhvDededeShockwave_JJJ, E_MODEL_BOWSER_WAVE, m.pos.x, m.pos.y, m.pos.z, function(o) end)
+                spawn_sync_object(id_bhvDededeShockwave_JJJ, E_MODEL_BOWSER_WAVE, m.pos.x, m.pos.y, m.pos.z, function(o) o.oGravity = 1 end)
                 set_camera_shake_from_hit(SHAKE_LARGE_DAMAGE)
             else
                 set_camera_shake_from_hit(SHAKE_ENV_BOWSER_JUMP)

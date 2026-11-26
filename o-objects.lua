@@ -476,33 +476,33 @@ function bhv_dedede_shock_wave_loop(o)
     cur_obj_scale(o.oBowserShockWaveUnkF4)
     cur_obj_align_gfx_with_floor()
 
-    local TIME_LIMIT = 30
+    local TIME_LIMIT = 30 * o.oGravity
+    local shockLow, shockHigh = o.oBowserShockWaveUnkF4 * 4.5, o.oBowserShockWaveUnkF4 * 5
     if o.oTimer > TIME_LIMIT then
         o.oOpacity = o.oOpacity - 20
         if o.oOpacity <= 0 then
             obj_mark_for_deletion(o)
         end
     elseif o.oTimer < TIME_LIMIT and mario_is_in_air_action(gMarioStates[0]) == 0 then
-        local shockLow, shockHigh = o.oBowserShockWaveUnkF4 * 4.5, o.oBowserShockWaveUnkF4 * 5
         if shockLow < o.oDistanceToMario and o.oDistanceToMario < shockHigh and gServerSettings.playerInteractions == PLAYER_INTERACTIONS_PVP then
             gMarioStates[0].marioObj.oInteractStatus = gMarioStates[0].marioObj.oInteractStatus | INT_STATUS_HIT_BY_SHOCKWAVE
         end
+    end
 
-        -- Object collisions
-        for _, list in ipairs(objectLists) do
-            local oHit = obj_get_first(list)
-            while oHit and list ~= OBJ_LIST_PLAYER do
-                if o ~= oHit then
-                    local distanceToObject = lateral_dist_between_objects(o, oHit)
-                    local distY = o.oPosY - oHit.oPosY
-                    if (shockLow < distanceToObject and distanceToObject < shockHigh) and math.abs(distY) <= 100 and (oHit.header.gfx.node.flags & GRAPH_RENDER_INVISIBLE) == 0 then
-                        if (oHit.oInteractType == INTERACT_BREAKABLE or obj_is_attackable(oHit)) and obj_has_behavior_id(oHit, id_bhvBowser) == 0 then
-                            oHit.oInteractStatus = oHit.oInteractStatus | INT_STATUS_WAS_ATTACKED | INT_STATUS_INTERACTED | INT_STATUS_TOUCHED_BOB_OMB | ATTACK_PUNCH
-                        end
+     -- Object collisions
+    for _, list in ipairs(objectLists) do
+        local oHit = obj_get_first(list)
+        while oHit and list ~= OBJ_LIST_PLAYER do
+            if o ~= oHit then
+                local distanceToObject = lateral_dist_between_objects(o, oHit)
+                local distY = o.oPosY - oHit.oPosY
+                if (shockLow < distanceToObject and distanceToObject < shockHigh) and math.abs(distY) <= 100 and (oHit.header.gfx.node.flags & GRAPH_RENDER_INVISIBLE) == 0 then
+                    if (oHit.oInteractType == INTERACT_BREAKABLE or obj_is_attackable(oHit)) and obj_has_behavior_id(oHit, id_bhvBowser) == 0 then
+                        oHit.oInteractStatus = oHit.oInteractStatus | INT_STATUS_WAS_ATTACKED | INT_STATUS_INTERACTED | INT_STATUS_TOUCHED_BOB_OMB | ATTACK_PUNCH
                     end
                 end
-                oHit = obj_get_next(oHit)
             end
+            oHit = obj_get_next(oHit)
         end
     end
 end

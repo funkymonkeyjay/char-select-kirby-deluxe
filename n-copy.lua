@@ -174,8 +174,16 @@ kirbyAbilityHooks = {
                             o.oBehParams = 1
                         end)
                     end
-                    -- Spawn leaf object
                 end
+            elseif m.action == ACT_GROUND_POUND and m.prevAction == ACT_FLYING and p.kirbyIsAbilityAction then
+                if m.actionState ~= 1 then
+                    m.vel.y = 96
+                    m.actionState = 1
+                end
+                m.vel.x = 64 * sins(m.faceAngle.y)
+                m.vel.z = 64 * coss(m.faceAngle.y)
+                m.vel.y = m.vel.y - 8
+                m.faceAngle.z = m.faceAngle.z + 1000
             elseif smlua_anim_util_get_current_animation_name(m.marioObj) == "KIRBY_WING_FLY_START" then
                 set_mario_particle_flags(m, PARTICLE_SPARKLES, 0)
             else
@@ -195,9 +203,17 @@ kirbyAbilityHooks = {
 
                 return ACT_FREEFALL
             end
+            if incomingAction == ACT_GROUND_POUND_LAND and p.kirbyIsAbilityAction then
+                play_sound(SOUND_GENERAL_POUND_ROCK, m.marioObj.header.gfx.cameraToObject)
+                spawn_sync_object(id_bhvDededeShockwave_JJJ, E_MODEL_BOWSER_WAVE, m.pos.x, m.pos.y, m.pos.z, function(o) o.oGravity = 0.125 end)
+                return ACT_FORWARD_ROLLOUT
+            end
+            if incomingAction == ACT_GROUND_POUND and m.action == ACT_FLYING then
+                p.kirbyIsAbilityAction = true
+                return
+            end
             if (incomingAction == ACT_PUNCHING and m.action ~= ACT_CROUCHING) or incomingAction == ACT_MOVE_PUNCHING then
                 p.kirbyIsAbilityAction = true
-                --play_sound(SOUND_GENERAL_SWISH_AIR, m.marioObj.header.gfx.cameraToObject)
                 return ACT_PLACING_DOWN
             end
             if incomingAction == ACT_DIVE or (incomingAction == ACT_JUMP_KICK and m.action ~= ACT_KIRBY_PUFF) then

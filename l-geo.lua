@@ -113,22 +113,22 @@ function kirbyWingAbility_JJJ(node, matStackIndex)
 
 	local m = geo_get_mario_state()
 	local bodyState = geo_get_body_state()
+	local p = gPlayerSyncTable[m.playerIndex]
 
-	local scale = (m.action == ACT_FLYING or bodyState.wingFlutter ~= 0 or (m.action == ACT_FREEFALL and gPlayerSyncTable[m.playerIndex].kirbyIsAbilityAction)) and 1 or 0.575
+	local scale = (m.action == ACT_FLYING or bodyState.wingFlutter ~= 0
+	or ((m.action == ACT_FREEFALL or (m.action == ACT_GROUND_POUND and m.prevAction == ACT_FLYING)) and p.kirbyIsAbilityAction)) and 1 or 0.575
 	scaleNode.scale = math.lerp(scaleNode.scale, scale, 0.375)
 
 	local rotX = 0
-	if m.action == ACT_FLYING or bodyState.wingFlutter ~= 0 then
+	if m.action == ACT_FLYING or bodyState.wingFlutter ~= 0 or (m.action == ACT_GROUND_POUND and m.prevAction == ACT_FLYING and p.kirbyIsAbilityAction) then
 		if bodyState.wingFlutter == 0 then
 			rotX = (coss((get_area_update_counter() & 0xFF) << 13) + 1) * 8192
 		else
 			rotX = (coss((get_area_update_counter() & 7) << 13) + 1) * 5120
 		end
-		scale = 1
 	elseif m.action == ACT_FREEFALL and m.vel.y > 0 and ((asNode.parameter == 1 and rotNode.rotation.x < 8000) or (asNode.parameter == 0 and rotNode.rotation.x > -8000)) then
 		rotX = 25000
 		rotNode.rotation.x = asNode.parameter == 1 and rotX or -rotX
-		scale = 1
 	end
 	rotNode.rotation.x = approach_s16_symmetric(rotNode.rotation.x, asNode.parameter == 1 and rotX or -rotX, 8000)
 end
