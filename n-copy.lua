@@ -151,6 +151,8 @@ kirbyAbilityHooks = {
     },
     [KIRBY_COPY_ANGEL] = {
         model = E_MODEL_KIRBY_WING,
+        icon = get_texture_info("copy_wing"), 
+        color = {r = 255, g = 96, b = 96}, 
         [HOOK_MARIO_UPDATE] = function (m)
             local p = gPlayerSyncTable[m.playerIndex]
             m.flags = m.flags | MARIO_WING_CAP
@@ -185,6 +187,11 @@ kirbyAbilityHooks = {
                 m.vel.z = 64 * coss(m.faceAngle.y)
                 m.vel.y = m.vel.y - 8
                 m.faceAngle.z = m.faceAngle.z + 1000
+                if (m.input & INPUT_B_PRESSED) ~= 0 and m.vel.y < -80 then
+                    set_mario_action(m, ACT_FLYING, 0)
+                    m.faceAngle.x = -10922
+                    m.forwardVel = 64
+                end
             elseif smlua_anim_util_get_current_animation_name(m.marioObj) == "KIRBY_WING_FLY_START" then
                 set_mario_particle_flags(m, PARTICLE_SPARKLES, 0)
             else
@@ -229,6 +236,8 @@ kirbyAbilityHooks = {
     },
     [KIRBY_COPY_STEEL] = {
         model = E_MODEL_KIRBY_METAL,
+        icon = get_texture_info("copy_metal"), 
+        color = {r = 80, g = 255, b = 80}, 
         [HOOK_MARIO_UPDATE] = function (m)
             m.flags = m.flags | MARIO_METAL_CAP
 
@@ -241,8 +250,8 @@ kirbyAbilityHooks = {
 
             if gPlayerSyncTable[0].kirbyIsAbilityAction and (m.action == ACT_BUTT_SLIDE_AIR or m.action == ACT_BUTT_SLIDE or m.action == ACT_BUTT_SLIDE_STOP) then
                 if m.action == ACT_BUTT_SLIDE then
-                    m.slideVelX = m.slideVelX * 1.0375
-                    m.slideVelZ = m.slideVelZ * 1.0375
+                    m.slideVelX = m.slideVelX * 1.05
+                    m.slideVelZ = m.slideVelZ * 1.05
                 end
                 gPlayerSyncTable[idx].kirbyScaleY = 1000; m.marioObj.header.gfx.scale.y = 1
                 m.marioBodyState.torsoAngle.x, m.marioBodyState.torsoAngle.y, m.marioBodyState.torsoAngle.z = 0, 0, 0
@@ -299,6 +308,8 @@ kirbyAbilityHooks = {
     },
     [KIRBY_COPY_GHOST] = {
         model = E_MODEL_KIRBY_GHOST,
+        icon = get_texture_info("copy_ghost"), 
+        color = {r = 128, g = 128, b = 255}, 
         [HOOK_MARIO_UPDATE] = function (m)
             m.capTimer = 0
             m.flags = m.flags | MARIO_VANISH_CAP
@@ -340,10 +351,10 @@ function call_kirby_copy_hook(index, hook, ...)
 end
 
 -- Creates a new entry in the ability hooks and returns the ID
-local function allocate_kirby_copy(modelId)
+local function allocate_kirby_copy(modelId, icon)
     modelId = modelId or E_MODEL_KIRBY
     local copyNum = #kirbyAbilityHooks + 1
-    kirbyAbilityHooks[copyNum] = {model = modelId}
+    kirbyAbilityHooks[copyNum] = {model = modelId, icon = icon}
     return copyNum
 end
 

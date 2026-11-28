@@ -7,6 +7,7 @@ local origCamY, origFocusY = 0, 0
 --local light1, light2 = 0, 0
 function act_kirby_powerup(m)
 	local TO_BRIGHTNESS_LEVEL = 1200
+	
 
 	if m.actionTimer == 0 then
 		play_character_sound(m, CHAR_SOUND_PUNCH_WAH)
@@ -17,6 +18,7 @@ function act_kirby_powerup(m)
 		enable_time_stop_if_alone()
 		
 		if m.playerIndex == 0 then
+			gPlayerSyncTable[0].kirbyIsAbilityAction = false
 			m.actionArg = 45
 
 			--le_set_mode(LE_MODE_AFFECT_ALL_SHADED_AND_COLORED)

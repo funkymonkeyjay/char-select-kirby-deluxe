@@ -200,7 +200,22 @@ local KIRBY_PALETTES = {
 		name = "Lavender",
 		[PANTS] = "C786E7", [SHIRT] = "C786E7", [GLOVES] = "C786E7", [HAIR] = "C786E7", [SKIN] = "C786E7", [CAP] = "C786E7",
 		[SHOES] = "715CC2", [EMBLEM] = "FFFF00"
+	}, {
+		name = "GB Memories",
+		[PANTS] = "C0B89B", [SHIRT] = "C0B89B", [GLOVES] = "C0B89B", [HAIR] = "C0B89B", [SKIN] = "C0B89B", [CAP] = "C0B89B",
+		[SHOES] = "6B6350", [EMBLEM] = "FFFF00"
 	},
+}
+
+local TEX_PIE = {
+	[1] = get_texture_info("Pie1"),
+	[2] = get_texture_info("Pie2"),
+	[3] = get_texture_info("Pie3"),
+	[4] = get_texture_info("Pie4"),
+	[5] = get_texture_info("Pie5"),
+	[6] = get_texture_info("Pie6"),
+	[7] = get_texture_info("Pie7"),
+	[8] = get_texture_info("Pie8"),
 }
 
 local KIRBY_HEALTHMETER = {
@@ -208,16 +223,15 @@ local KIRBY_HEALTHMETER = {
         left = get_texture_info("LeftHealth"),
         right = get_texture_info("RightHealth"),
     },
-    pie = {
-        [1] = get_texture_info("Pie1"),
-        [2] = get_texture_info("Pie2"),
-        [3] = get_texture_info("Pie3"),
-        [4] = get_texture_info("Pie4"),
-        [5] = get_texture_info("Pie5"),
-        [6] = get_texture_info("Pie6"),
-        [7] = get_texture_info("Pie7"),
-        [8] = get_texture_info("Pie8"),
-    }
+    pie = TEX_PIE
+}
+
+local DEDEDE_HEALTHMETER = {
+    label = {
+        left = get_texture_info("LeftHealthDDD"),
+        right = get_texture_info("RightHealthDDD"),
+    },
+    pie = TEX_PIE
 }
 
 local kirbyCaps = {
@@ -262,18 +276,36 @@ local dededeCaps = {
 	metalWing = smlua_model_util_get_id("dedede_cap_metal_geo")
 }
 
-charSelect.character_add_palette_preset(E_MODEL_DEDEDE, {
-	[PANTS] = "FFDA89", 
-	[SHIRT] = "FF0000", 
-	[GLOVES] = "FFBC00", 
-	[HAIR] = "FFCF00", 
-	[SKIN] = "0089FF", 
-	[CAP] = "FF0000",
-	[SHOES] = "FFCF00", 
-	[EMBLEM] = "FFBC00"
-})
+local DEDEDE_PALETTES = {
+	{
+		name = "Your Majesty",
+		[PANTS] = "FFDA89", [SHIRT] = "FF0000", [GLOVES] = "FFBC00", [HAIR] = "FFCF00", 
+		[SKIN] = "0089FF", [CAP] = "FF0000", [SHOES] = "FFCF00", [EMBLEM] = "FFBC00"
+	},
+	{
+		name = "Mirror Shadow",
+		[PANTS] = "000000", [SHIRT] = "6D0D10", [GLOVES] = "585858", [HAIR] = "585858", 
+		[SKIN] = "000000", [CAP] = "6D0D10", [SHOES] = "585858", [EMBLEM] = "585858"
+	},
+	{
+		name = "Parallel",
+		[PANTS] = "FFB6B2", [SHIRT] = "373737", [GLOVES] = "A727AD", [HAIR] = "A727AD", 
+		[SKIN] = "666666", [CAP] = "373737", [SHOES] = "A727AD", [EMBLEM] = "8D2298"
+	},
+	{
+		name = "GB Memories",
+		[PANTS] = "9B9576", [SHIRT] = "BEAD96", [GLOVES] = "BEAD96", [HAIR] = "C0B89B", 
+		[SKIN] = "6B6350", [CAP] = "88826B", [SHOES] = "D1CBBA", [EMBLEM] = "95916E"
+	},
+}
+
+for i = 1, #DEDEDE_PALETTES do
+	charSelect.character_add_palette_preset(E_MODEL_DEDEDE, DEDEDE_PALETTES[i], DEDEDE_PALETTES[i].name)
+	--charSelect.character_add_palette_preset(E_MODEL_KIRBY_RETRO, KIRBY_PALETTES[i], KIRBY_PALETTES[i].name)
+end
 
 dededeCharID = charSelect.character_add("King Dedede", "The self-proclaimed king of Dream Land! He may be a bit of an egocentric troublemaker with a gluttonous appetite, but really, his heart of gold can shine whenever the situation calls for it, such as protecting the Dream Land residents, especially his Waddle Dee servants from time-to-time. Therefore; one could make the argument that a slice of cake for ol' Triple-D may be well-earned!", "@funkymonkeyjay", "0089FF", E_MODEL_DEDEDE, CT_MARIO, TEX_CUSTOM_LIFE_ICON, 1.6)
+charSelect.character_add_health_meter(dededeCharID, DEDEDE_HEALTHMETER)
 charSelect.character_set_nickname(dededeCharID, "Dedede")
 
 charSelect.character_add_caps(E_MODEL_DEDEDE, dededeCaps)
@@ -356,6 +388,7 @@ charSelect.credit_add(MOD_NAME, "pancakesSM64", "Masked/Credits M64")
 charSelect.credit_add(MOD_NAME, "WindowBreaker", "\"Jay Boy\" Render")
 charSelect.credit_add(MOD_NAME, "EmilyEmmi", "Footstep Sound Help")
 charSelect.credit_add(MOD_NAME, "Cooliokid 956", "Inhale Vortex Help")
+charSelect.credit_add(MOD_NAME, "Morishiko", "Some Dedede Palettes")
 charSelect.credit_add(MOD_NAME, "Wikirby", "Kirby Series Assets")
 
 -- SO RETRO! COMPATIBILITY

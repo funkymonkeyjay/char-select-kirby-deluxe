@@ -248,7 +248,7 @@ function act_kirby_swim(m)
 
 	if (m.controller.buttonPressed & B_BUTTON) ~= 0 and (m.intendedMag == 0 or m.forwardVel < 100) and not isOnSurface then
 		play_sound(SOUND_ACTION_SWIM_FAST, m.marioObj.header.gfx.cameraToObject)
-		m.marioObj.header.gfx.animInfo.animID = -1
+		m.marioObj.header.gfx.animInfo.animID = 0
 		set_character_animation(m, CHAR_ANIM_KIRBY_IN_WATER_FLUTTER)
 		m.marioObj.header.gfx.animInfo.animFrame = 0
 		--if m.forwardVel == 0 then

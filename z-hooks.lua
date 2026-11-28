@@ -396,9 +396,9 @@ if charSelect then
 		local currChar = charSelect.character_get_current_number(idx)
 		if currChar ~= dededeCharID then
 			-- Debug Api
-			if m.controller.buttonPressed & D_JPAD ~= 0 then
-				gPlayerSyncTable[0].kirbyCopyAbility_JJJ = 4
-			end
+			--if m.controller.buttonPressed & D_JPAD ~= 0 then
+				--gPlayerSyncTable[0].kirbyCopyAbility_JJJ = 4
+			--end
 
 			if prevPowerup ~= gPlayerSyncTable[0].kirbyCopyAbility_JJJ then
 				if gPlayerSyncTable[0].kirbyCopyAbility_JJJ ~= 0 then
@@ -448,6 +448,10 @@ if charSelect then
 				drop_and_set_mario_action(m, m.pos.y == m.floorHeight and ACT_DEDEDE_HAMMER_DOWN or ACT_DEDEDE_HAMMER_AIR, 0)
 				gPlayerSyncTable[0].dededeIsHammer_JJJ = false
 			end
+		end
+
+		if currChar == dededeCharID and (m.action & ACT_FLAG_SWIMMING) ~= 0 and gPlayerSyncTable[0].dededeIsHammer_JJJ then
+			gPlayerSyncTable[0].dededeIsHammer_JJJ = false
 		end
 
 		if (m.action == ACT_CROUCHING or m.action == ACT_CROUCH_SLIDE) and (m.controller.stickX == 0 and m.controller.stickY == 0) then
@@ -773,13 +777,23 @@ if charSelect then
 		m.vel.z = m.vel.z * hScale
 
 	end)
+
+	function action_value_to_string(action)
+		for k, v in pairs(_G) do
+			if v == action then
+				return k
+			end
+		end
+		return tostring(action)
+	end
 	
 	hook_event(HOOK_ALLOW_INTERACT, function (m, o, intType)
 		local p = gPlayerSyncTable[m.playerIndex]
 
 		-- Piece of code I found on "Coop Central" by "@.kristy.", originally from Sonic Rebooted which, before that, was from Pasta Castle.
 		if m.action == ACT_KIRBY_INHALE or m.action == ACT_DEDEDE_DIVE_SLIDE then
-			if (intType & (INTERACT_GRABBABLE) ~= 0) and o.oInteractionSubtype & (INT_SUBTYPE_NOT_GRABBABLE) == 0 and not (obj_has_behavior_id(o, id_bhvBobomb) ~= 0 or (obj_has_behavior_id(o, id_bhvUkiki) ~= 0 and o.oBehParams2ndByte == UKIKI_CAP)) then
+			if (intType & (INTERACT_GRABBABLE) ~= 0) and o.oInteractionSubtype & (INT_SUBTYPE_NOT_GRABBABLE) == 0
+			 and not (obj_has_behavior_id(o, id_bhvBobomb) ~= 0 or (obj_has_behavior_id(o, id_bhvUkiki) ~= 0 and o.oBehParams2ndByte == UKIKI_CAP)) then
 				m.interactObj = o
 				m.input = m.input | INPUT_INTERACT_OBJ_GRABBABLE
 				if o.oSyncID ~= 0 then
@@ -787,16 +801,36 @@ if charSelect then
 				end
 			end
 		end
-		
-		local hR = call_kirby_copy_hook(m.playerIndex, HOOK_ALLOW_INTERACT, m, o, intType)
-		if hR ~= nil then
-			return hR
+
+		local currChar = charSelect.character_get_current_number()
+
+		-- Break blocks!
+		if currChar == kirbyCharID or currChar == dededeCharID then
+			if (m.action == ACT_SLIDE_KICK_SLIDE or m.action == ACT_KIRBY_SLIDE or m.action == ACT_SLIDE_KICK
+			 or (m.action == ACT_FORWARD_ROLLOUT and m.prevAction == ACT_SLIDE_KICK_SLIDE)) then
+				if obj_has_behavior_id(o, id_bhvBreakableBoxSmall) ~= 0 then
+					o.oHeldState = 0
+					o.oBreakableBoxSmallReleased = 1
+					o.oFlags = o.oFlags & ~0x08
+					o.oAction = 0
+					o.oInteractStatus = o.oInteractStatus | (ATTACK_KICK_OR_TRIP | INT_STATUS_INTERACTED | INT_STATUS_WAS_ATTACKED | INT_STATUS_STOP_RIDING)
+				end
+				if obj_has_behavior_id(o, id_bhvBreakableBox) ~= 0 then
+					o.oInteractStatus = o.oInteractStatus | (INT_STATUS_INTERACTED | INT_STATUS_WAS_ATTACKED)
+				end
+			end
+			
+			if currChar == kirbyCharID then
+				local hR = call_kirby_copy_hook(m.playerIndex, HOOK_ALLOW_INTERACT, m, o, intType)
+				if hR ~= nil then
+					return hR
+				end
+			end
 		end
 		
 		if m.playerIndex ~= 0 then return end
 		
 		local oUpdated = false
-		local currChar = charSelect.character_get_current_number()
 		
 		if currChar == kirbyCharID then
 			if not isMovesetOff() and get_mario_cap_flag(o) ~= 0 and (obj_has_behavior_id(o, id_bhvWingCap) ~= 0 or obj_has_behavior_id(o, id_bhvMetalCap) ~= 0 or obj_has_behavior_id(o, id_bhvVanishCap) ~= 0) then
@@ -891,8 +925,11 @@ if charSelect then
 	end)
 
 	local TEX_CIRCLE_TRANS = get_texture_info("texture_transition_circle_half")
+	local TEX_ABILITY_BASE = get_texture_info("CopyAbilityBase")
+
+	local abilityY, abilityIndex = 240, 0
 	hook_event(HOOK_ON_HUD_RENDER_BEHIND, function ()
-		local modelId = charSelect.character_get_current_number()
+		local currChar = charSelect.character_get_current_number()
 		local m = gMarioStates[0]
 
 		djui_hud_set_resolution(RESOLUTION_N64)
@@ -910,11 +947,11 @@ if charSelect then
 			djui_hud_set_color(0, 0, 0, 85 * alpha)
 
 			local worldPos = {x = 0, y = 0, z = 0}
-			djui_hud_world_pos_to_screen_pos({x = m.pos.x, y = m.pos.y + 78 + (modelId == dededeCharID and 50 or 0), z = m.pos.z}, worldPos)
+			djui_hud_world_pos_to_screen_pos({x = m.pos.x, y = m.pos.y + 78 + (currChar == dededeCharID and 50 or 0), z = m.pos.z}, worldPos)
 
 			local nonFloorScale = (math.max(-worldPos.z, 0) / 625)
 			local calculatedScale = ((0.67^nonFloorScale) * 5.5) - 0.45
-			local desiredScale = calculatedScale * (modelId == dededeCharID and 1.5 or 1)
+			local desiredScale = calculatedScale * (currChar == dededeCharID and 1.5 or 1)
 
 			local x = worldPos.x
 			local y = worldPos.y - ((TEX_CIRCLE_TRANS.height / 2) * desiredScale)
@@ -930,6 +967,26 @@ if charSelect then
 		else
 			deathTimer = 0
 		end
+
+		if currChar == kirbyCharID then
+			djui_hud_set_color(255, 255, 255, 255)
+			djui_hud_render_texture(TEX_ABILITY_BASE, 22, abilityY, 1, 1)
+			local kH = kirbyAbilityHooks[abilityIndex]
+			if kH.icon then
+				djui_hud_set_color(kH.color and kH.color.r or 255, kH.color and kH.color.g or 255, kH.color and kH.color.b or 255, 255)
+				djui_hud_render_texture(kH.icon, 22, abilityY + 16, 1, 1)
+			end
+			if gPlayerSyncTable[0].kirbyCopyAbility_JJJ ~= 0 then
+				abilityIndex = gPlayerSyncTable[0].kirbyCopyAbility_JJJ
+				if abilityY >= 240 then abilityY = 145 end
+				local speed = math.max((169 - abilityY) * 0.5, 2)
+				abilityY = math.min(abilityY + speed, 169)
+			else
+				abilityY = math.min(abilityY + 20, 240)
+			end
+		end
+
+		djui_hud_set_color(255, 255, 255, 255)
 	end)
 end
 

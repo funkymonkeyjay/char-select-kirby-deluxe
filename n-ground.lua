@@ -358,7 +358,7 @@ function act_being_inhaled(m)
 		if m.actionTimer <= 0 then m.actionArg = 0 end
 
 		local stickFlippedCond = prevStickInput ~= (m.input & INPUT_ZERO_MOVEMENT)
-		local buttonPressCond = (m.input & (INPUT_A_PRESSED | INPUT_B_PRESSED | INPUT_Z_PRESSED)) ~= 0 or stickFlippedCond
+		local buttonPressCond = (m.input & (INPUT_A_PRESSED | INPUT_B_PRESSED | INPUT_Z_PRESSED)) ~= 0 or stickFlippedCond or gPlayerSyncTable[mOther.playerIndex].kirbyMouthCounter_JJJ == 0
 		if buttonPressCond then
 			if m.actionTimer <= 0 then play_character_sound(m, CHAR_SOUND_UH); m.actionTimer = BUTTON_PRESS_TIME end
 			m.actionArg = m.actionArg + 1
