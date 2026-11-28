@@ -972,7 +972,7 @@ if charSelect then
 			djui_hud_set_color(255, 255, 255, 255)
 			djui_hud_render_texture(TEX_ABILITY_BASE, 22, abilityY, 1, 1)
 			local kH = kirbyAbilityHooks[abilityIndex]
-			if kH.icon then
+			if kH and kH.icon then
 				djui_hud_set_color(kH.color and kH.color.r or 255, kH.color and kH.color.g or 255, kH.color and kH.color.b or 255, 255)
 				djui_hud_render_texture(kH.icon, 22, abilityY + 16, 1, 1)
 			end

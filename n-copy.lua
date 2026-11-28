@@ -351,10 +351,10 @@ function call_kirby_copy_hook(index, hook, ...)
 end
 
 -- Creates a new entry in the ability hooks and returns the ID
-local function allocate_kirby_copy(modelId, icon)
+local function allocate_kirby_copy(modelId, icon, color)
     modelId = modelId or E_MODEL_KIRBY
     local copyNum = #kirbyAbilityHooks + 1
-    kirbyAbilityHooks[copyNum] = {model = modelId, icon = icon}
+    kirbyAbilityHooks[copyNum] = {model = modelId, icon = icon, color = color}
     return copyNum
 end
 
