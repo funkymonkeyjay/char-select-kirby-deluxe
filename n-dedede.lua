@@ -336,8 +336,10 @@ function act_dedede_hammer_flip(m)
     if m.actionTimer == 0 then
         if m.actionArg >= 30 then
             create_sound_spawner(SOUND_GENERAL_BREAK_BOX)
-            spawn_non_sync_object(id_bhvVertStarParticleSpawner, E_MODEL_NONE, m.pos.x + sins(m.faceAngle.y) * 250, m.pos.y + 75, m.pos.z + coss(m.faceAngle.y) * 250, 
-            function(o) o.oMoveAngleYaw = m.faceAngle.y end)
+            if m.playerIndex == 0 then
+                spawn_sync_object(id_bhvVertStarParticleSpawner, E_MODEL_NONE, m.pos.x + sins(m.faceAngle.y) * 250, m.pos.y + 75, m.pos.z + coss(m.faceAngle.y) * 250, 
+                function(o) o.oMoveAngleYaw = m.faceAngle.y end)
+            end
         else
             play_sound(SOUND_ACTION_TWIRL, m.marioObj.header.gfx.cameraToObject)
         end
@@ -374,21 +376,23 @@ local function act_dedede_hammer(m, arg)
             o.oDededeHitEnemy = 0
         end)
         play_sound((m.flags & MARIO_METAL_CAP) ~= 0 and SOUND_GENERAL_WALL_EXPLOSION or SOUND_ACTION_BOUNCE_OFF_OBJECT, m.marioObj.header.gfx.cameraToObject)
-        spawn_sync_object(id_bhvHorStarParticleSpawner, E_MODEL_NONE, m.pos.x + sins(m.faceAngle.y) * 200, m.pos.y, m.pos.z + coss(m.faceAngle.y) * 200, nil)
-        if m.playerIndex == 0 and (m.flags & MARIO_METAL_CAP) ~= 0 then
-            set_camera_shake_from_hit(SHAKE_MED_DAMAGE)
+        if m.playerIndex == 0 then
+            spawn_sync_object(id_bhvHorStarParticleSpawner, E_MODEL_NONE, m.pos.x + sins(m.faceAngle.y) * 200, m.pos.y, m.pos.z + coss(m.faceAngle.y) * 200, nil)
+            if (m.flags & MARIO_METAL_CAP) ~= 0 then
+                set_camera_shake_from_hit(SHAKE_MED_DAMAGE)
 
-            local fireball = spawn_sync_object(id_bhvDededeBouncingFireball_JJJ, E_MODEL_RED_FLAME, m.pos.x + sins(m.faceAngle.y) * 275, m.pos.y, m.pos.z + coss(m.faceAngle.y) * 275, function (o)
-                o.oMoveAngleYaw = m.marioObj.oMoveAngleYaw
-                o.oBehParams = 1
-            end)
-            fireball.oHomeX = fireball.oPosX
-            fireball.oHomeY = fireball.oPosY
-            fireball.oHomeZ = fireball.oPosZ
-            local size = 4.25
-            obj_scale_xyz(fireball, size, size, size)
-            obj_become_tangible(fireball)
-            --maskedFireTimer = 0
+                local fireball = spawn_sync_object(id_bhvDededeBouncingFireball_JJJ, E_MODEL_RED_FLAME, m.pos.x + sins(m.faceAngle.y) * 275, m.pos.y, m.pos.z + coss(m.faceAngle.y) * 275, function (o)
+                    o.oMoveAngleYaw = m.marioObj.oMoveAngleYaw
+                    o.oBehParams = 1
+                end)
+                fireball.oHomeX = fireball.oPosX
+                fireball.oHomeY = fireball.oPosY
+                fireball.oHomeZ = fireball.oPosZ
+                local size = 4.25
+                obj_scale_xyz(fireball, size, size, size)
+                obj_become_tangible(fireball)
+                --maskedFireTimer = 0
+            end
         end
     elseif arg == 0 then
         if frame >= 3 and (m.controller.buttonDown & L_TRIG) == 0 then

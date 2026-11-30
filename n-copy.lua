@@ -23,7 +23,7 @@ function act_kirby_ghost(m)
     end
 
     local verticalDir = 0
-    if (m.controller.buttonDown & A_BUTTON) ~= 0 then
+    if (m.controller.buttonDown & A_BUTTON) ~= 0 and m.pos.y < gPlayerSyncTable[m.playerIndex].kirbyPuffCeiling_JJJ then
         verticalDir = 24
     elseif (m.controller.buttonDown & Z_TRIG) ~= 0 then
         verticalDir = -24
@@ -32,6 +32,7 @@ function act_kirby_ghost(m)
     m.vel.y = toApplyVel
 
     if m.pos.y == m.floorHeight and m.vel.y <= 0 then
+        gPlayerSyncTable[m.playerIndex].kirbyPuffCeiling_JJJ = m.marioObj.header.gfx.pos.y + 1500
         perform_ground_step(m)
     else
         perform_air_step(m, 0)

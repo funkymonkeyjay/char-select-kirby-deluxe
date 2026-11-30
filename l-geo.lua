@@ -34,6 +34,18 @@ function kirbyWing_JJJ(node, matStackIndex)
 	end
 end
 
+function dededeCapEffect_JJJ(node, matStackIndex) -- Function meant to give Dedede a unique model for when he gets shocked.
+	local switchCase = cast_graph_node(node)
+	local bodyState = geo_get_body_state()
+	local m = geo_get_mario_state()
+
+	local toSelect = bodyState.modelState >> 8
+	if (toSelect == 2 or toSelect == 3) and (m.action == ACT_SHOCKED or m.action == ACT_WATER_SHOCKED) then
+		toSelect = 4
+	end
+	switchCase.selectedCase = toSelect
+end
+
 function dededeHammer_JJJ(node, matStackIndex)
 	local asSwitchNode = cast_graph_node(node)
 	local m = geo_get_mario_state()
@@ -139,7 +151,7 @@ function kirbyWater_JJJ(node, matStackIndex)
 
 	asSwitchNode.selectedCase = 0
 	local trueWaterLevel = m.waterLevel - 100
-	if not isMovesetOff() and (m.action & ACT_FLAG_SWIMMING) ~= 0
+	if not isMovesetOff() and (m.action & ACT_GROUP_MASK) == ACT_GROUP_SUBMERGED
 	 and ((asSwitchNode.parameter == 0 and m.pos.y >= trueWaterLevel) or
 	      (asSwitchNode.parameter == 1 and m.pos.y <  trueWaterLevel)) then
 		asSwitchNode.selectedCase = 1

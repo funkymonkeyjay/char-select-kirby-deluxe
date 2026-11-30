@@ -370,29 +370,6 @@ if charSelect then
 			gPlayerSyncTable[idx].kirbySlideCount = 0
 		end
 
-		--[[
-		if maskedFireTimer >= 0 then
-			local count = m.action == ACT_GROUND_POUND_LAND and 3 or 1
-			local space = 65535 / count
-			for i = 1, count do
-				local fireball = spawn_sync_object(id_bhvDededeBouncingFireball_JJJ, E_MODEL_RED_FLAME, m.pos.x + sins(m.faceAngle.y) * 275, m.pos.y, m.pos.z + coss(m.faceAngle.y) * 275, function (o)
-					o.oMoveAngleYaw = m.marioObj.oMoveAngleYaw + (space * i)
-					o.oBehParams = count
-				end)
-				fireball.oHomeX = fireball.oPosX
-				fireball.oHomeY = fireball.oPosY
-				fireball.oHomeZ = fireball.oPosZ
-				local size = (10 - maskedFireTimer) * 0.425 * (count >= 3 and 0.75 or 1)
-				obj_scale_xyz(fireball, size, size, size)
-				obj_become_tangible(fireball)
-			end
-			maskedFireTimer = maskedFireTimer + 1
-			if maskedFireTimer >= 5 then
-				maskedFireTimer = -1
-			end
-		end
-		]]
-
 		local currChar = charSelect.character_get_current_number(idx)
 		if currChar ~= dededeCharID then
 			-- Debug Api
@@ -425,8 +402,8 @@ if charSelect then
 			if (m.controller.buttonPressed & X_BUTTON) ~= 0 and gPlayerSyncTable[0].kirbyCopyAbility_JJJ ~= 0 then -- Alternative/Traditional way of getting rid of a copy ability.
 				kirbyRemoveAbility(m)
 			end
-		elseif not (m.heldObj or m.action == ACT_DEDEDE_GORDO or m.action == ACT_DEDEDE_HAMMER_FLIP or m.action == ACT_DEDEDE_HAMMER_UP or m.action == ACT_DEDEDE_HAMMER_DOWN) and checkFlags(m) then
-			--if (m.controller.buttonDown & X_BUTTON) ~= 0 then
+		elseif not (m.heldObj or m.action == ACT_DEDEDE_GORDO or m.action == ACT_DEDEDE_HAMMER_FLIP or m.action == ACT_DEDEDE_HAMMER_UP
+		or m.action == ACT_DEDEDE_HAMMER_DOWN or m.action == ACT_GROUND_POUND) and checkFlags(m) then
 			if (m.controller.buttonPressed & L_TRIG) ~= 0 then
 				if m.pos.y ~= m.floorHeight
 				 and m.action ~= ACT_DEDEDE_HAMMER_AIR and m.action ~= ACT_KIRBY_PUFF
@@ -471,7 +448,7 @@ if charSelect then
 			gPlayerSyncTable[idx].kirbyMouthCounter_JJJ = 0
 		end
 	
-		if (m.action & ACT_FLAG_INTANGIBLE) ~= 0 or (m.action & ACT_FLAG_INVULNERABLE) ~= 0 then
+		if (m.action & (ACT_FLAG_INTANGIBLE | ACT_FLAG_INVULNERABLE)) ~= 0 then
 			gPlayerSyncTable[idx].kirbyHasPuffed_JJJ = false -- Added just in case Kirby's puffing gets interrupted, be it by attack.
 			gPlayerSyncTable[idx].kirbyPuffTimer_JJJ = 0
 			gPlayerSyncTable[idx].dededeHasSuperJump_JJJ = false
@@ -491,15 +468,16 @@ if charSelect then
 			gPlayerSyncTable[idx].kirbyPuffCeiling_JJJ = m.marioObj.header.gfx.pos.y + 1100
 		end
 
-		if currChar == dededeCharID and m.action == ACT_GROUND_POUND and (m.input & INPUT_A_PRESSED) ~= 0 and not gPlayerSyncTable[idx].dededeHasSuperJump_JJJ then
+		if currChar == dededeCharID and (m.action == ACT_GROUND_POUND and m.actionArg ~= 2) and (m.input & INPUT_A_PRESSED) ~= 0 and not gPlayerSyncTable[idx].dededeHasSuperJump_JJJ then
 			return set_mario_action(m, ACT_DEDEDE_JUMP, 0)
 		end
 
 		if m.vel.y > 0 then gPlayerSyncTable[idx].kirbyFallTimer_JJJ = 0 end -- Shrimple as that!
 		
-		if m.pos.y ~= m.floorHeight and gPlayerSyncTable[idx].kirbyMouthCounter_JJJ == 0 and (m.action & ACT_FLAG_SWIMMING) == 0 and (m.action & ACT_FLAG_METAL_WATER) == 0 and not gPlayerSyncTable[idx].dededeIsHammer_JJJ
-			and m.action ~= ACT_SOFT_BONK and m.action ~= ACT_TOP_OF_POLE_JUMP and m.action ~= ACT_KIRBY_PUFF and m.action ~= ACT_FLYING_TRIPLE_JUMP and m.action ~= ACT_FLYING and m.action ~= ACT_SHOT_FROM_CANNON and m.action ~= ACT_WATER_JUMP and m.action ~= ACT_GROUND_POUND
-			and m.action ~= ACT_START_HANGING and m.action ~= ACT_HANGING and m.action ~= ACT_HANG_MOVING and m.action ~= ACT_BUBBLED and m.action ~= ACT_KIRBY_INHALE and not (m.action == ACT_LONG_JUMP and m.forwardVel < 0) and m.heldObj == nil then
+		if m.pos.y ~= m.floorHeight and gPlayerSyncTable[idx].kirbyMouthCounter_JJJ == 0
+			and (m.action & (ACT_FLAG_SWIMMING | ACT_FLAG_METAL_WATER | ACT_FLAG_HANGING | ACT_FLAG_RIDING_SHELL | ACT_FLAG_SWIMMING_OR_FLYING)) == 0 and not gPlayerSyncTable[idx].dededeIsHammer_JJJ
+			and m.action ~= ACT_SOFT_BONK and m.action ~= ACT_TOP_OF_POLE_JUMP and m.action ~= ACT_KIRBY_PUFF and m.action ~= ACT_SHOT_FROM_CANNON
+			and m.action ~= ACT_WATER_JUMP and m.action ~= ACT_GROUND_POUND and m.action ~= ACT_BUBBLED and m.action ~= ACT_KIRBY_INHALE and m.heldObj == nil then
 			gPlayerSyncTable[idx].kirbyFallTimer_JJJ = gPlayerSyncTable[idx].kirbyFallTimer_JJJ + 1
 			if gPlayerSyncTable[idx].kirbyFallTimer_JJJ > 40 and (m.action == ACT_JUMP or m.action == ACT_FREEFALL or m.action == ACT_JUMP_KICK or m.action == ACT_TOP_OF_POLE_JUMP) and m.vel.y < 0 then
 				m.marioObj.header.gfx.animInfo.animID = -1
@@ -511,10 +489,9 @@ if charSelect then
 			if gPlayerSyncTable[idx].kirbyHasPuffed_JJJ and gPlayerSyncTable[idx].kirbyFallTimer_JJJ >= 10 and m.pos.y < gPlayerSyncTable[idx].kirbyPuffCeiling_JJJ and gPlayerSyncTable[idx].kirbyPuffTimer_JJJ < PUFF_TIMER_LIMIT then
 				gPlayerSyncTable[idx].kirbyHasPuffed_JJJ = false
 			end
-			--if (m.input & INPUT_A_PRESSED) ~= 0 and gPlayerSyncTable[idx].kirbyFallTimer_JJJ >= 2 then
 			if (m.input & INPUT_A_PRESSED) ~= 0 and m.pos.y - m.floorHeight > 75 and not (m.action == ACT_JUMP and m.actionArg ~= 0 and gPlayerSyncTable[idx].kirbyFallTimer_JJJ < 2) then
 				if currChar == dededeCharID and (m.flags & MARIO_WING_CAP) ~= 0 then 
-					if m.action ~= ACT_GROUND_POUND then
+					if m.action ~= ACT_GROUND_POUND and m.action ~= ACT_FLYING_TRIPLE_JUMP then
 						spawn_mist_particles_variable(20, -20, 10)
 						play_sound(SOUND_ACTION_TWIRL, m.marioObj.header.gfx.cameraToObject)
 						drop_and_set_mario_action(m, ACT_FLYING_TRIPLE_JUMP, 0)
@@ -968,7 +945,8 @@ if charSelect then
 			deathTimer = 0
 		end
 
-		if currChar == kirbyCharID then
+		local isHUDHidden = hud_is_hidden() or (hud_get_value(HUD_DISPLAY_FLAGS) & HUD_DISPLAY_FLAG_LIVES) == 0 or gHudDisplay.flags == HUD_DISPLAY_NONE
+		if currChar == kirbyCharID and not isHUDHidden then
 			djui_hud_set_color(255, 255, 255, 255)
 			djui_hud_render_texture(TEX_ABILITY_BASE, 22, abilityY, 1, 1)
 			local kH = kirbyAbilityHooks[abilityIndex]

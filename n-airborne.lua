@@ -54,18 +54,15 @@ end
 PUFF_TIMER_LIMIT = 250 -- Global constant for allowed puff time.
 
 local function puffHazardSurface(m, type) -- Hacky bugfix for quicksand death on air actions.
-	if m.playerIndex ~= 0 then return end
-	local currChar = charSelect.character_get_current_number()
-	--if (type == HAZARD_TYPE_QUICKSAND or type == SURFACE_INSTANT_QUICKSAND or type == SURFACE_DEEP_QUICKSAND) and m.action == ACT_KIRBY_PUFF and m.pos.y ~= m.floorHeight then
+	local currChar = charSelect.character_get_current_number(m.playerIndex)
+	if not (currChar == kirbyCharID or currChar == dededeCharID) then return end
 	if (type == HAZARD_TYPE_QUICKSAND or type == SURFACE_INSTANT_QUICKSAND or type == SURFACE_DEEP_QUICKSAND)
-	and (m.action == ACT_KIRBY_PUFF or m.action == ACT_KIRBY_SLIDE or m.action == ACT_KIRBY_POWERUP or m.action == ACT_KIRBY_JUMBO_STAR
-	  or m.action == ACT_KIRBY_JUMBO_STAR or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_LAVA
-	  or m.action == ACT_DEDEDE_JUMP or m.action == ACT_DEDEDE_HAMMER_AIR or m.action == ACT_KIRBY_DODGE)
+	and (m.action & ACT_FLAG_CUSTOM_ACTION) ~= 0 and (m.action & (ACT_FLAG_AIR | ACT_FLAG_SWIMMING_OR_FLYING | ACT_FLAG_ALLOW_VERTICAL_WIND_ACTION | ACT_FLAG_CONTROL_JUMP_HEIGHT)) ~= 0
 	and m.pos.y ~= m.floorHeight then
 		return false
 	end
-	if type == HAZARD_TYPE_LAVA_FLOOR and (currChar == kirbyCharID or currChar == dededeCharID) then
-		if (m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA) or ((currChar == kirbyCharID or currChar == dededeCharID) and not isMovesetOff() and m.invincTimer > 0) then
+	if type == HAZARD_TYPE_LAVA_FLOOR then
+		if (m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA) or (not isMovesetOff() and m.invincTimer > 0) then
 			return false
 		elseif m.invincTimer <= 0 then
 			m.hurtCounter = m.hurtCounter + 12
@@ -127,7 +124,7 @@ function act_kirby_puff(m)
 	
 	if (m.input & INPUT_Z_PRESSED) ~= 0 then
 		gPlayerSyncTable[idx].kirbyPuffTimer_JJJ = 0
-		return set_mario_action(m, ACT_GROUND_POUND, 0)
+		return set_mario_action(m, ACT_GROUND_POUND, 2)
     end
 
 	if m.marioObj.header.gfx.animInfo.animID == CHAR_ANIM_KIRBY_PUFF_RISE and is_anim_at_end(m) == 1 then
