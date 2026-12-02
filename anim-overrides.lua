@@ -73,7 +73,7 @@ kirbyAnims = {
 		[CHAR_ANIM_CREDITS_TAKE_OFF_CAP] = function (m, frame) if frame > 10 then return MARIO_MOUTH_HAPPY end return MARIO_MOUTH_SMILE end, 
 		[CHAR_ANIM_FINAL_BOWSER_RAISE_HAND_SPIN] = function (m, frame) if frame > 40 and frame < 62 then return MARIO_MOUTH_SMILE end return MARIO_MOUTH_HAPPY end, 
 		[CHAR_ANIM_FINAL_BOWSER_WING_CAP_TAKE_OFF] = MARIO_MOUTH_HAPPY, 
-		[CHAR_ANIM_CREDITS_PEACE_SIGN] = function (m, frame) if frame > 97 then return MARIO_MOUTH_HAPPY end return MARIO_MOUTH_SMILE end, 
+		--[CHAR_ANIM_CREDITS_PEACE_SIGN] = function (m, frame) if frame > 97 then return MARIO_MOUTH_HAPPY end return MARIO_MOUTH_SMILE end, 
 		[CHAR_ANIM_WING_CAP_FLY] = MARIO_MOUTH_HAPPY, 
 		[CHAR_ANIM_HANG_ON_OWL] = MARIO_MOUTH_FROWN, 
 		[CHAR_ANIM_LAND_ON_STOMACH] = MARIO_MOUTH_FROWN, 
@@ -110,7 +110,6 @@ kirbyAnims = {
 		[CHAR_ANIM_KIRBY_HELLO] = function (m, frame) if frame > 8 and frame < 36 then return MARIO_MOUTH_HAPPY end return MARIO_MOUTH_SMILE end, 
 		[CHAR_ANIM_PUT_CAP_ON] = function (m, frame) if frame > 19 and frame < 32 then return MARIO_MOUTH_HAPPY end return MARIO_MOUTH_SMILE end, 
 		[CHAR_ANIM_FIRST_PERSON] = function (m, frame) return checkForBoss(m) and MARIO_MOUTH_FROWN or MARIO_MOUTH_NORMAL end, 
-		[CHAR_ANIM_CREDITS_LOOK_UP] = MARIO_MOUTH_SMILE, 
 		[CHAR_ANIM_IDLE_HEAD_LEFT] = function (m, frame) if gPlayerSyncTable[m.playerIndex].kirbyAltCostume == kirbyRetroCosID then return MARIO_MOUTH_SMILE end return MARIO_MOUTH_NORMAL end, 
 		[CHAR_ANIM_IDLE_HEAD_RIGHT] = function (m, frame) if gPlayerSyncTable[m.playerIndex].kirbyAltCostume == kirbyRetroCosID then return MARIO_MOUTH_SMILE end return MARIO_MOUTH_NORMAL end, 
 		[CHAR_ANIM_IDLE_HEAD_CENTER] = function (m, frame) if gPlayerSyncTable[m.playerIndex].kirbyAltCostume == kirbyRetroCosID then return MARIO_MOUTH_SMILE end return MARIO_MOUTH_NORMAL end, 
@@ -138,6 +137,23 @@ kirbyAnims = {
 		[CHAR_ANIM_WATER_FORWARD_KB] = MARIO_MOUTH_OPEN, 
    		[CHAR_ANIM_BACKWARDS_WATER_KB] = MARIO_MOUTH_OPEN, 
 		[CHAR_ANIM_SLOW_LAND_FROM_DIVE] = function (m, frame) if m.prevAction == ACT_KIRBY_HURT_BACKWARD or m.prevAction == ACT_KIRBY_HURT_FORWARD or m.prevAction == ACT_KIRBY_HURT_LAVA then return MARIO_MOUTH_FROWN end end, 
+		[CHAR_ANIM_CREDITS_PEACE_SIGN] = function (m, frame)
+			if frame <= 15 then
+				return MARIO_MOUTH_OPEN
+			elseif frame > 25 and frame <= 38 then
+				return MARIO_MOUTH_FROWN
+			elseif frame > 38 and frame < 103 then
+				return MARIO_MOUTH_SMILE
+			elseif frame >= 103 then
+				return MARIO_MOUTH_HAPPY
+			end
+			return MARIO_MOUTH_NORMAL
+		end, 
+		[CHAR_ANIM_CREDITS_LOOK_UP] = function (m, frame) if m.actionTimer >= 75 and m.actionArg == 8 then return MARIO_MOUTH_FROWN end return MARIO_MOUTH_HAPPY end, 
+		[CHAR_ANIM_CREDITS_RAISE_HAND] = function (m, frame) return frame > 49 and MARIO_MOUTH_OPEN or MARIO_MOUTH_NORMAL end, 
+		[CHAR_ANIM_CREDITS_LOWER_HAND] = MARIO_MOUTH_OPEN, 
+		[CHAR_ANIM_CREDITS_START_WALK_LOOK_UP] = function (m, frame) return frame > 20 and MARIO_MOUTH_HAPPY or MARIO_MOUTH_NORMAL end, 
+		[CHAR_ANIM_CREDITS_LOOK_BACK_THEN_RUN] = function (m, frame) return frame > 14 and MARIO_MOUTH_HAPPY or MARIO_MOUTH_OPEN end, 
 	}, 
 	eyes = {
 		[CHAR_ANIM_FINAL_BOWSER_RAISE_HAND_SPIN] = function (m, frame) if frame > 62 and frame < 99 then return MARIO_EYES_CLOSED_INTENSE end return MARIO_EYES_BLINK end, 
@@ -145,9 +161,7 @@ kirbyAnims = {
 		[CHAR_ANIM_BACKWARD_AIR_KB] = MARIO_EYES_SHOCKED, 
 		[CHAR_ANIM_A_POSE] = MARIO_EYES_SHOCKED, 
 		[CHAR_ANIM_SKID_ON_GROUND] = MARIO_EYES_CLOSED_INTENSE, 
-		[CHAR_ANIM_CREDITS_RAISE_HAND] = function (m, frame) if frame > 68 then return MARIO_EYES_SHOCKED end return MARIO_EYES_BLINK end, 
-		[CHAR_ANIM_CREDITS_LOWER_HAND] = MARIO_EYES_SHOCKED, 
-		[CHAR_ANIM_CREDITS_PEACE_SIGN] = function (m, frame) if frame < 50 then return MARIO_EYES_CLOSED_INTENSE end return MARIO_EYES_BLINK end, 
+		[CHAR_ANIM_CREDITS_RAISE_HAND] = function (m, frame) return ((frame > 49 and frame < 71) and MARIO_EYES_SHOCKED) or ((frame >= 71 and frame < 75) and MARIO_EYES_CLOSED_INTENSE) or MARIO_EYES_BLINK end, 
 		[CHAR_ANIM_STAND_UP_FROM_LAVA_BOOST] = MARIO_EYES_CLOSED_INTENSE, 
 		[CHAR_ANIM_LAND_ON_STOMACH] = MARIO_EYES_CLOSED_INTENSE, 
 		[CHAR_ANIM_AIR_FORWARD_KB] = MARIO_EYES_CLOSED_INTENSE, 
@@ -212,6 +226,19 @@ kirbyAnims = {
 		[CHAR_ANIM_FORWARD_SPINNING] = function (m, frame) if m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA then return MARIO_EYES_CLOSED_INTENSE end end, 
 		[CHAR_ANIM_BACKWARD_SPINNING] = function (m, frame) if m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA then return MARIO_EYES_CLOSED_INTENSE end end, 
 		[CHAR_ANIM_SLOW_LAND_FROM_DIVE] = function (m, frame) if m.prevAction == ACT_KIRBY_HURT_BACKWARD or m.prevAction == ACT_KIRBY_HURT_FORWARD or m.prevAction == ACT_KIRBY_HURT_LAVA then return MARIO_EYES_CLOSED_INTENSE end end, 
+		[CHAR_ANIM_CREDITS_PEACE_SIGN] = function (m, frame)
+			if frame < 12 then
+				return MARIO_EYES_SHOCKED
+			elseif (frame >= 12 and frame <= 15) or (frame >= 78 and frame < 103) then
+				return MARIO_EYES_CLOSED_INTENSE
+			elseif frame >= 49 and frame < 78 then
+				return MARIO_EYES_CLOSED
+			end
+			return MARIO_EYES_BLINK
+		end, 
+		[CHAR_ANIM_CREDITS_LOOK_UP] = function (m, frame) if m.actionTimer >= 75 and m.actionArg == 8 then return MARIO_EYES_CLOSED_INTENSE end return MARIO_EYES_BLINK end, 
+		[CHAR_ANIM_CREDITS_START_WALK_LOOK_UP] = MARIO_EYES_CLOSED, 
+		[CHAR_ANIM_CREDITS_LOOK_BACK_THEN_RUN] = function (m, frame) return frame > 14 and MARIO_EYES_CLOSED_INTENSE or MARIO_EYES_SHOCKED end, 
 	}, 
 	anims = {
 		[CHAR_ANIM_SINGLE_JUMP] = function (m, frame) return determineFatAnim(m, "JUMP") end, 
@@ -277,6 +304,17 @@ kirbyAnims = {
 		[CHAR_ANIM_FLUTTERKICK_WITH_OBJ] = function (m, frame) return not isMovesetOff() and "KIRBY_IN_WATER_FRAME" or nil end, 
 		[CHAR_ANIM_WATER_FORWARD_KB] = function (m, frame) return not isMovesetOff() and "KIRBY_WATER_FORWARD_KB" or nil end, 
    		[CHAR_ANIM_BACKWARDS_WATER_KB] = function (m, frame) return not isMovesetOff() and "KIRBY_WATER_BACKWARD_KB" or nil end, 
+		[CHAR_ANIM_CREDITS_LOOK_UP] = "KIRBY_ENDING_CAP_HOLD",
+		[CHAR_ANIM_CREDITS_TAKE_OFF_CAP] = function (m, frame)
+			if frame == 15 then set_mario_particle_flags(m, PARTICLE_SPARKLES, 0) end
+			return "KIRBY_ENDING_CAP_OFF"
+		end,
+		[CHAR_ANIM_CREDITS_PEACE_SIGN] = "KIRBY_ENDING_PEACE",
+		[CHAR_ANIM_CREDITS_RAISE_HAND] = "KIRBY_ENDING_LOOK", 
+		[CHAR_ANIM_CREDITS_LOWER_HAND] = "KIRBY_ENDING_LOOK_END", 
+		[CHAR_ANIM_CREDITS_RETURN_FROM_LOOK_UP] = "KIRBY_LAND", 
+		[CHAR_ANIM_CREDITS_START_WALK_LOOK_UP] = "KIRBY_ENDING_WALK1", 
+		[CHAR_ANIM_CREDITS_LOOK_BACK_THEN_RUN] = "KIRBY_ENDING_WALK2", 
 	}, 
 }
 

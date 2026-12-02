@@ -226,14 +226,6 @@ local KIRBY_HEALTHMETER = {
     pie = TEX_PIE
 }
 
-local DEDEDE_HEALTHMETER = {
-    label = {
-        left = get_texture_info("LeftHealthDDD"),
-        right = get_texture_info("RightHealthDDD"),
-    },
-    pie = TEX_PIE
-}
-
 local kirbyCaps = {
 	normal = smlua_model_util_get_id("kirby_cap_geo"),
 	wing = smlua_model_util_get_id("kirby_cap_wing_geo"),
@@ -269,12 +261,8 @@ charSelect.character_set_category(kirbyCharID, "Kirby", true)
 -- KING DEDEDE --
 E_MODEL_DEDEDE = smlua_model_util_get_id("dedede_geo")
 
-local dededeCaps = {
-	normal = smlua_model_util_get_id("dedede_cap_geo"),
-	wing = smlua_model_util_get_id("dedede_cap_wing_geo"),
-	metal = smlua_model_util_get_id("dedede_cap_metal_geo"),
-	metalWing = smlua_model_util_get_id("dedede_cap_metal_geo")
-}
+local TEX_GRAFFITI_DEDEDE = get_texture_info("dedede-graffiti")
+--local TEX_CUSTOM_LIFE_ICON = get_texture_info("kirby-icon") 
 
 local DEDEDE_PALETTES = {
 	{
@@ -304,6 +292,21 @@ for i = 1, #DEDEDE_PALETTES do
 	--charSelect.character_add_palette_preset(E_MODEL_KIRBY_RETRO, KIRBY_PALETTES[i], KIRBY_PALETTES[i].name)
 end
 
+local DEDEDE_HEALTHMETER = {
+    label = {
+        left = get_texture_info("LeftHealthDDD"),
+        right = get_texture_info("RightHealthDDD"),
+    },
+    pie = TEX_PIE
+}
+
+local dededeCaps = {
+	normal = smlua_model_util_get_id("dedede_cap_geo"),
+	wing = smlua_model_util_get_id("dedede_cap_wing_geo"),
+	metal = smlua_model_util_get_id("dedede_cap_metal_geo"),
+	metalWing = smlua_model_util_get_id("dedede_cap_metal_geo")
+}
+
 dededeCharID = charSelect.character_add("King Dedede", "The self-proclaimed king of Dream Land! He may be a bit of an egocentric troublemaker with a gluttonous appetite, but really, his heart of gold can shine whenever the situation calls for it, such as protecting the Dream Land residents, especially his Waddle Dee servants from time-to-time. Therefore; one could make the argument that a slice of cake for ol' Triple-D may be well-earned!", "@funkymonkeyjay", "0089FF", E_MODEL_DEDEDE, CT_MARIO, TEX_CUSTOM_LIFE_ICON, 1.6)
 charSelect.character_add_health_meter(dededeCharID, DEDEDE_HEALTHMETER)
 charSelect.character_set_nickname(dededeCharID, "Dedede")
@@ -313,6 +316,7 @@ charSelect.character_add_voice(E_MODEL_DEDEDE, DEDEDE_VOICETABLE)
 charSelect.character_add_animations(E_MODEL_DEDEDE, dededeAnims.anims, dededeAnims.eyes, dededeAnims.hands)
 
 charSelect.character_add_menu_instrumental(dededeCharID, KIRBY_MENU_THEME)
+charSelect.character_add_graffiti(dededeCharID, TEX_GRAFFITI_DEDEDE)
 charSelect.character_set_category(dededeCharID, "Kirby", true)
 
 -- SEQUENCES
@@ -393,14 +397,25 @@ charSelect.credit_add(MOD_NAME, "Wikirby", "Kirby Series Assets")
 
 -- SO RETRO! COMPATIBILITY
 if retroCharAPI then
+	-- Kirby Colors
 	local NES_OUTLINE = {r = 0, g = 0, b = 0}
 	local NES_SHADE = {r = 252, g = 110, b = 202}
 	local NES_MAIN = {r = 251, g = 193, b = 227}
 	local NES_SHADE_FIRE = {r = 251, g = 129, b = 116}
 	local NES_MAIN_FIRE = {r = 251, g = 201, b = 195}
+
+	-- Dedede Colors
+	local NES_DEDEDE_SHADE = {r = 180, g = 50, b = 36}
+	local NES_DEDEDE_MAIN = {r = 255, g = 255, b = 255}
+	local NES_DEDEDE_SHADE_FIRE = {r = 84, g = 30, b = 4}
+	local NES_DEDEDE_MAIN_FIRE = {r = 180, g = 30, b = 36}
+
 	function setup_retro_sprites()
 		retroCharAPI.add_cs_character_sprites(kirbyCharID, get_texture_info("small_kirby"), get_texture_info("big_kirby"), 16, 16, 3, 24, 24, 2)
 		retroCharAPI.add_cs_character_palette(kirbyCharID, {NES_OUTLINE, NES_SHADE, NES_MAIN}, {NES_OUTLINE, NES_SHADE_FIRE, NES_MAIN_FIRE}, 1, 3)
+
+		retroCharAPI.add_cs_character_sprites(dededeCharID, get_texture_info("small_dedede"), get_texture_info("big_dedede"), 24, 24, 3, 32, 32, 3)
+		retroCharAPI.add_cs_character_palette(dededeCharID, {NES_OUTLINE, NES_DEDEDE_SHADE, NES_DEDEDE_MAIN}, {NES_OUTLINE, NES_DEDEDE_SHADE_FIRE, NES_DEDEDE_MAIN_FIRE}, 1, 3)
 	end
 	hook_event(HOOK_ON_MODS_LOADED, setup_retro_sprites)
 end

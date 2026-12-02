@@ -178,9 +178,9 @@ function act_kirby_jumbo_star(m)
 		m.faceAngle.y = m.marioObj.oFaceAngleYaw
 		
 		--spawn_sync_object(id_bhvGrandWarpStar, E_MODEL_STAR, m.pos.x, m.pos.y, m.pos.z, function (o) o.parentObj = m.marioObj end)
-		spawn_sync_object(id_bhvGrandWarpStar, E_MODEL_STAR, m.pos.x, m.pos.y, m.pos.z, function (o) o.oKirbySuckPlayer = network_global_index_from_local(m.playerIndex) end)
 		
 		if m.playerIndex == 0 then
+			spawn_sync_object(id_bhvGrandWarpStar, E_MODEL_STAR, m.pos.x, m.pos.y, m.pos.z, function (o) o.oKirbySuckPlayer = network_global_index_from_local(m.playerIndex) end)
 			camera_freeze()
 			play_cutscene_music(SEQUENCE_ARGS(15, SEQ_EVENT_CUTSCENE_VICTORY))
 		end
@@ -438,10 +438,12 @@ end
 function grand_warp_star_init(o)
 	local m = gMarioStates[network_local_index_from_global(o.oKirbySuckPlayer)]
 	if not m then obj_mark_for_deletion(o) end
+	--[[
 	if network_player_connected_count() <= 1 then -- KILL THE ORIGINAL, RAHHH (but only when the player is alone...)
 		local nearestStar = obj_get_nearest_object_with_behavior_id(o, id_bhvGrandStar)
 		if nearestStar then obj_mark_for_deletion(nearestStar) end
 	end
+	]]
 	cur_obj_scale(2)
 	setStarPosAngle(o, m)
 	network_init_object(o, true, nil)
@@ -456,11 +458,10 @@ end
 id_bhvGrandWarpStar = hook_behavior(nil, OBJ_LIST_DEFAULT, true, grand_warp_star_init, grand_warp_star_loop, "bhvGrandWarpStar")
 
 -- DEBUG
---[[
+
 hook_event(HOOK_UPDATE, function()
 	local nearestBowser = obj_get_nearest_object_with_behavior_id(o, id_bhvBowser)
 	if nearestBowser then
 		nearestBowser.oHealth = 1
 	end
 end)
-]]
