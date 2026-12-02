@@ -464,4 +464,8 @@ hook_event(HOOK_UPDATE, function()
 	if nearestBowser then
 		nearestBowser.oHealth = 1
 	end
+	if (gMarioStates[0].controller.buttonPressed & Y_BUTTON) ~= 0 then
+		djui_chat_message_create("go to hell!")
+		level_trigger_warp(gMarioStates[0], WARP_OP_CREDITS_START)
+	end
 end)

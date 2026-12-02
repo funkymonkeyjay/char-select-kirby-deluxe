@@ -244,7 +244,7 @@ kirbyAnims = {
 		[CHAR_ANIM_SINGLE_JUMP] = function (m, frame) return determineFatAnim(m, "JUMP") end, 
 		[CHAR_ANIM_LAND_FROM_SINGLE_JUMP] = function (m, frame) if m.action == ACT_EXIT_LAND_SAVE_DIALOG or m.action == ACT_INTRO_CUTSCENE then return "KIRBY_EXIT_BOUNCE_2" end return "KIRBY_LAND" end, 
 		[CHAR_ANIM_GENERAL_FALL] = function (m, frame) return (m.action == ACT_FREEFALL and gPlayerSyncTable[m.playerIndex].kirbyIsAbilityAction) and "KIRBY_WING_PUFF" or determineFatAnim(m, "FALL") end, 
-		[CHAR_ANIM_GENERAL_LAND] = function (m, frame) if m.action == ACT_EXIT_LAND_SAVE_DIALOG or m.action == ACT_SPAWN_SPIN_LANDING or m.action == ACT_END_PEACH_CUTSCENE then return "KIRBY_EXIT_BOUNCE" end return "KIRBY_LAND" end, 
+		[CHAR_ANIM_GENERAL_LAND] = function (m, frame) if m.action == ACT_EXIT_LAND_SAVE_DIALOG or m.action == ACT_SPAWN_NO_SPIN_LANDING or m.action == ACT_SPAWN_SPIN_LANDING or m.action == ACT_END_PEACH_CUTSCENE then return "KIRBY_EXIT_BOUNCE" end return "KIRBY_LAND" end, 
 		[CHAR_ANIM_WALKING] = function (m, frame) return determineFatAnim(m, "WALK") end, 
 		[CHAR_ANIM_START_TIPTOE] = function (m, frame) m.actionTimer = 2 end, 
 		[CHAR_ANIM_TIPTOE] = function (m, frame) return determineFatAnim(m, "TIPTOE") end, 
@@ -336,7 +336,7 @@ dededeAnims = {
 		[CHAR_ANIM_AIR_KICK] = function (m, frame) if m.action == ACT_JUMP_KICK and frame < 10 then return frame < 5 and MARIO_MOUTH_EVIL or MARIO_MOUTH_OPEN end return MARIO_MOUTH_HAPPY end, 
 		[CHAR_ANIM_SINGLE_JUMP] = MARIO_MOUTH_HAPPY, 
 		[CHAR_ANIM_GENERAL_FALL] = MARIO_MOUTH_HAPPY, 
-		[CHAR_ANIM_RUNNING] = MARIO_MOUTH_SMILE, 
+		[CHAR_ANIM_RUNNING] = function (m, frame) return (m.action == ACT_END_PEACH_CUTSCENE or m.action == ACT_BURNING_GROUND) and MARIO_MOUTH_FROWN or MARIO_MOUTH_SMILE end, 
 		[CHAR_ANIM_KIRBY_PUFF_FALL] = MARIO_MOUTH_EVIL, 
 		[CHAR_ANIM_KIRBY_PUFF_RISE] = MARIO_MOUTH_EVIL, 
 		[CHAR_ANIM_DEDEDE_FULL_IDLE] = MARIO_MOUTH_EVIL, 
@@ -478,6 +478,21 @@ dededeAnims = {
 		[CHAR_ANIM_WAKE_FROM_SLEEP] = MARIO_MOUTH_FROWN, 
 		[CHAR_ANIM_WAKE_FROM_LYING] = MARIO_MOUTH_FROWN, 
 		[CHAR_ANIM_SLIDEJUMP] = MARIO_MOUTH_HAPPY, 
+		[CHAR_ANIM_CREDITS_RAISE_HAND] = function (m, frame) return frame < 65 and MARIO_MOUTH_HAPPY or MARIO_MOUTH_FROWN end, 
+		[CHAR_ANIM_CREDITS_LOWER_HAND] = MARIO_MOUTH_FROWN, 
+		[CHAR_ANIM_CREDITS_TAKE_OFF_CAP] = MARIO_MOUTH_FROWN, 
+		[CHAR_ANIM_CREDITS_LOOK_UP] = MARIO_MOUTH_FROWN, 
+		[CHAR_ANIM_CREDITS_PEACE_SIGN] = function (m, frame)
+			if frame < 10 or (frame >= 48 and frame < 99) then
+				return MARIO_MOUTH_FROWN
+			elseif frame >= 10 and frame < 48 then
+				return MARIO_MOUTH_HAPPY
+			end
+			return MARIO_MOUTH_NORMAL
+		end, 
+		[CHAR_ANIM_CREDITS_START_WALK_LOOK_UP] = MARIO_MOUTH_FROWN, 
+		[CHAR_ANIM_CREDITS_LOOK_BACK_THEN_RUN] = MARIO_MOUTH_FROWN, 
+		[CHAR_ANIM_RELEASE_BOWSER] = MARIO_MOUTH_FROWN, 
 	},
 	eyes = {
 		[charSelect.CS_ANIM_MENU] = function (m, frame)
@@ -625,6 +640,34 @@ dededeAnims = {
 		[CHAR_ANIM_WALK_WITH_HEAVY_OBJ] = MARIO_EYES_CLOSED_INTENSE, 
 		[CHAR_ANIM_TRIPLE_JUMP] = MARIO_EYES_CLOSED_INTENSE, 
 		[CHAR_ANIM_WAKE_FROM_LYING] = MARIO_EYES_SHOCKED, 
+		[CHAR_ANIM_CREDITS_RAISE_HAND] = function (m, frame)
+			if frame < 44 then
+				return MARIO_EYES_HALF_CLOSED
+			elseif (frame >= 44 and frame < 65) or (frame >= 83) then
+				return MARIO_EYES_ANGRY
+			elseif frame > 65 and frame < 80 then
+				return MARIO_EYES_SHOCKED
+			elseif frame >= 80 and frame < 83 then
+				return MARIO_EYES_CLOSED_INTENSE
+			end
+			return MARIO_EYES_BLINK
+		end, 
+		[CHAR_ANIM_CREDITS_LOWER_HAND] = MARIO_EYES_ANGRY, 
+		[CHAR_ANIM_CREDITS_TAKE_OFF_CAP] = function (m, frame) return frame < 9 and MARIO_EYES_CLOSED or MARIO_EYES_HALF_CLOSED end, 
+		[CHAR_ANIM_CREDITS_LOOK_UP] = function (m, frame) if m.actionTimer >= 75 and m.actionArg == 8 then return MARIO_EYES_CLOSED_INTENSE end return MARIO_EYES_HALF_CLOSED end, 
+		[CHAR_ANIM_CREDITS_PEACE_SIGN] = function (m, frame)
+			if frame < 48 then
+				return MARIO_EYES_SHOCKED
+			elseif frame >= 48 and frame < 74 then
+				return MARIO_EYES_CLOSED_INTENSE
+			elseif frame >= 74 and frame < 99 then
+				return MARIO_EYES_HALF_CLOSED
+			end
+			return MARIO_EYES_LOOK_RIGHT
+		end, 
+		[CHAR_ANIM_CREDITS_START_WALK_LOOK_UP] = function (m, frame) return frame >= 8 and MARIO_EYES_LOOK_RIGHT or MARIO_EYES_BLINK end, 
+		[CHAR_ANIM_CREDITS_LOOK_BACK_THEN_RUN] = MARIO_EYES_HALF_CLOSED, 
+		[CHAR_ANIM_RELEASE_BOWSER] = MARIO_EYES_CLOSED_INTENSE, 
 	}, 
 	hands = {
 		[charSelect.CS_ANIM_MENU] = MARIO_HAND_PEACE_SIGN, 
@@ -645,6 +688,9 @@ dededeAnims = {
 			return MARIO_HAND_FISTS
 		end, 
 		[CHAR_ANIM_CREDITS_WAVING] = MARIO_HAND_OPEN, 
+		[CHAR_ANIM_CREDITS_RAISE_HAND] = function (m, frame) return frame >= 75 and MARIO_HAND_RIGHT_OPEN or MARIO_HAND_FISTS end, 
+		[CHAR_ANIM_CREDITS_LOWER_HAND] = MARIO_HAND_RIGHT_OPEN, 
+		[CHAR_ANIM_CREDITS_PEACE_SIGN] = MARIO_HAND_FISTS, 
 	}, 
 	anims = {
 		[charSelect.CS_ANIM_MENU] = "DEDEDE_MENU", 
@@ -661,7 +707,7 @@ dededeAnims = {
 		[CHAR_ANIM_SINGLE_JUMP] = "DEDEDE_JUMP", 
 		[CHAR_ANIM_LAND_FROM_SINGLE_JUMP] = function (m, frame) if m.action == ACT_EXIT_LAND_SAVE_DIALOG or m.action == ACT_INTRO_CUTSCENE then return "DEDEDE_EXIT_BOUNCE_2" end return "DEDEDE_LAND" end, 
 		[CHAR_ANIM_GENERAL_FALL] = "DEDEDE_FALL", 
-		[CHAR_ANIM_GENERAL_LAND] = function (m, frame) if m.action == ACT_EXIT_LAND_SAVE_DIALOG or m.action == ACT_SPAWN_SPIN_LANDING or m.action == ACT_END_PEACH_CUTSCENE then return "DEDEDE_EXIT_BOUNCE" end return "DEDEDE_LAND" end, 
+		[CHAR_ANIM_GENERAL_LAND] = function (m, frame) if m.action == ACT_EXIT_LAND_SAVE_DIALOG or m.action == ACT_SPAWN_NO_SPIN_LANDING or m.action == ACT_SPAWN_SPIN_LANDING or m.action == ACT_END_PEACH_CUTSCENE then return "DEDEDE_EXIT_BOUNCE" end return "DEDEDE_LAND" end, 
 		[CHAR_ANIM_KIRBY_INHALE_IDLE] = "DEDEDE_INHALE_IDLE", 
 		[CHAR_ANIM_KIRBY_INHALE_MOVE] = "DEDEDE_INHALE_MOVE", 
 		[CHAR_ANIM_KIRBY_PUFF_FALL] = "DEDEDE_PUFF_IDLE", 
@@ -725,5 +771,13 @@ dededeAnims = {
 		[CHAR_ANIM_FLUTTERKICK_WITH_OBJ] = function (m, frame) return not isMovesetOff() and "DEDEDE_IN_WATER_FRAME" or nil end, 
 		[CHAR_ANIM_WATER_FORWARD_KB] = function (m, frame) return not isMovesetOff() and "DEDEDE_WATER_FORWARD_KB" or nil end, 
    		[CHAR_ANIM_BACKWARDS_WATER_KB] = function (m, frame) return not isMovesetOff() and "DEDEDE_WATER_BACKWARD_KB" or nil end, 
+		[CHAR_ANIM_CREDITS_RAISE_HAND] = "DEDEDE_ENDING_LOOK", 
+		[CHAR_ANIM_CREDITS_LOWER_HAND] = "DEDEDE_ENDING_LOOK_END", 
+		[CHAR_ANIM_CREDITS_RETURN_FROM_LOOK_UP] = "DEDEDE_LAND", 
+		[CHAR_ANIM_CREDITS_TAKE_OFF_CAP] = "DEDEDE_ENDING_CAP_OFF", 
+		[CHAR_ANIM_CREDITS_LOOK_UP] = "DEDEDE_ENDING_CAP_HOLD", 
+		[CHAR_ANIM_CREDITS_PEACE_SIGN] = "DEDEDE_ENDING_PEACE",
+		[CHAR_ANIM_CREDITS_START_WALK_LOOK_UP] = "DEDEDE_ENDING_WALK1", 
+		[CHAR_ANIM_CREDITS_LOOK_BACK_THEN_RUN] = "DEDEDE_ENDING_WALK2", 
 	},
 }
