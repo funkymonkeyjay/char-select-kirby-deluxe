@@ -345,6 +345,21 @@ kirbyAbilityHooks = {
     },
 }
 
+function config_kirby_model(modelId)
+    charSelect.character_add_caps(modelId, kirbyCaps)
+    charSelect.character_add_voice(modelId, KIRBY_VOICETABLE)
+    charSelect.character_add_animations(modelId, kirbyAnims.anims, kirbyAnims.eyes)
+
+    for i = 1, #KIRBY_PALETTES do
+        charSelect.character_add_palette_preset(modelId, KIRBY_PALETTES[i], KIRBY_PALETTES[i].name)
+    end
+end
+
+-- Mirror base kirby stuff to models
+for _, copy in pairs(kirbyAbilityHooks) do
+    config_kirby_model(copy.model)
+end
+
 function call_kirby_copy_hook(index, hook, ...)
     local copyData = kirbyAbilityHooks[gPlayerSyncTable[index].kirbyCopyAbility_JJJ]
     if not copyData or not copyData[hook] then return end
@@ -353,7 +368,11 @@ end
 
 -- Creates a new entry in the ability hooks and returns the ID
 local function allocate_kirby_copy(modelId, icon, color)
-    modelId = modelId or E_MODEL_KIRBY
+    if not modelId then
+        modelId = E_MODEL_KIRBY
+    else
+        config_kirby_model(modelId)
+    end
     local copyNum = #kirbyAbilityHooks + 1
     kirbyAbilityHooks[copyNum] = {model = modelId, icon = icon, color = color}
     return copyNum

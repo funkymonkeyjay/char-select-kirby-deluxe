@@ -380,6 +380,8 @@ if charSelect then
 			if prevPowerup ~= gPlayerSyncTable[0].kirbyCopyAbility_JJJ then
 				if gPlayerSyncTable[0].kirbyCopyAbility_JJJ ~= 0 then
 					set_mario_action(m, ACT_PUTTING_ON_CAP, 0)
+					charSelect.character_edit(kirbyCharID, nil, nil, nil, nil, kirbyAbilityHooks[gPlayerSyncTable[0].kirbyCopyAbility_JJJ].model)
+					charSelect.character_edit_costume(kirbyCharID, 2, nil, nil, nil, nil, kirbyAbilityHooks[gPlayerSyncTable[0].kirbyCopyAbility_JJJ].model)
 				end
 				prevPowerup = gPlayerSyncTable[0].kirbyCopyAbility_JJJ
 			end

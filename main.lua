@@ -44,7 +44,7 @@ local function checkBowserThrow(m, origReturn)
 	return origReturn
 end
 
-local KIRBY_VOICETABLE = {
+KIRBY_VOICETABLE = {
 	[CHAR_SOUND_PUNCH_YAH] =          'SOUND_LAUNCH_STAR.ogg', 
 	[CHAR_SOUND_PUNCH_WAH] =          'SOUND_SWALLOW.ogg', 
 	[CHAR_SOUND_PUNCH_HOO] =          'SOUND_EXHALE.ogg', 
@@ -123,7 +123,7 @@ local DEDEDE_VOICETABLE = {
 	--[SOUND_MENU_THANK_YOU_PLAYING_MY_GAME] = 'SOUND_KIRBYS_BIRTHDAY.ogg', 
 }
 
-local KIRBY_PALETTES = {
+KIRBY_PALETTES = {
 	{
 		name = "Kirby Pink",
 		[PANTS] = "FF79AA", [SHIRT] = "FF79AA", [GLOVES] = "FF79AA", [HAIR] = "FF79AA", [SKIN] = "FF79AA", [CAP] = "FF79AA",
@@ -226,7 +226,7 @@ local KIRBY_HEALTHMETER = {
     pie = TEX_PIE
 }
 
-local kirbyCaps = {
+kirbyCaps = {
 	normal = smlua_model_util_get_id("kirby_cap_geo"),
 	wing = smlua_model_util_get_id("kirby_cap_wing_geo"),
 	metal = smlua_model_util_get_id("kirby_cap_metal_geo"),
@@ -235,7 +235,6 @@ local kirbyCaps = {
 
 for i = 1, #KIRBY_PALETTES do
 	charSelect.character_add_palette_preset(E_MODEL_KIRBY, KIRBY_PALETTES[i], KIRBY_PALETTES[i].name)
-	--charSelect.character_add_palette_preset(E_MODEL_KIRBY_RETRO, KIRBY_PALETTES[i], KIRBY_PALETTES[i].name)
 end
 
 kirbyCharID = charSelect.character_add("Kirby", "The fearless hero of Planet Popstar! His naïveté may lead him to act on sheer impulse, but this pink puffball will do whatever it takes to protect their friends from evil, hopefully he'll get a slice of cake afterward as a reward!", "@funkymonkeyjay", "FF79AA", E_MODEL_KIRBY, CT_MARIO, TEX_CUSTOM_LIFE_ICON)
