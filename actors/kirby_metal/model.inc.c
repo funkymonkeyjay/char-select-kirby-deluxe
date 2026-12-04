@@ -478,7 +478,7 @@ Gfx kirby_metal_Mouth_DL_mesh_layer_5_tri_0[] = {
 	gsSPEndDisplayList(),
 };
 
-Vtx kirby_metal_Head_Half_Closed_Switch_Option_Head_Half_Closed_mesh_layer_1_vtx_0[218] = {
+Vtx kirby_metal_Head_Half_Closed_Switch_Option_Head_Half_Closed_mesh_layer_1_vtx_0[214] = {
 	{{{176, 0, -102}, 0, {1276, -358}, {0x7A, 0xF2, 0xDF, 0xFF}}},
 	{{{203, 0, 0}, 0, {1148, -529}, {0x7A, 0xF2, 0xDF, 0xFF}}},
 	{{{176, -72, -72}, 0, {1020, -358}, {0x7A, 0xF2, 0xDF, 0xFF}}},
@@ -506,18 +506,6 @@ Vtx kirby_metal_Head_Half_Closed_Switch_Option_Head_Half_Closed_mesh_layer_1_vtx
 	{{{176, -72, 72}, 0, {1020, -358}, {0x7A, 0xDF, 0x0E, 0xFF}}},
 	{{{176, -102, 0}, 0, {764, -358}, {0x7A, 0xDF, 0x0E, 0xFF}}},
 	{{{203, 0, 0}, 0, {892, -529}, {0x7A, 0xDF, 0x0E, 0xFF}}},
-	{{{102, -176, 0}, 0, {764, -187}, {0x56, 0xAA, 0x24, 0xFF}}},
-	{{{176, -102, 0}, 0, {764, -358}, {0x56, 0xAA, 0x24, 0xFF}}},
-	{{{176, -72, 72}, 0, {1020, -358}, {0x56, 0xAA, 0x24, 0xFF}}},
-	{{{102, -176, 0}, 0, {764, -187}, {0x56, 0xAA, 0x24, 0xFF}}},
-	{{{176, -72, 72}, 0, {1020, -358}, {0x56, 0xAA, 0x24, 0xFF}}},
-	{{{102, -124, 124}, 0, {1020, -187}, {0x56, 0xAA, 0x24, 0xFF}}},
-	{{{-176, -102, 0}, 0, {764, 325}, {0xAA, 0xAA, 0x24, 0xFF}}},
-	{{{-102, -176, 0}, 0, {764, 154}, {0xAA, 0xAA, 0x24, 0xFF}}},
-	{{{-102, -124, 124}, 0, {1020, 154}, {0xAA, 0xAA, 0x24, 0xFF}}},
-	{{{-176, -102, 0}, 0, {764, 325}, {0xAA, 0xAA, 0x24, 0xFF}}},
-	{{{-102, -124, 124}, 0, {1020, 154}, {0xAA, 0xAA, 0x24, 0xFF}}},
-	{{{-176, -72, 72}, 0, {1020, 325}, {0xAA, 0xAA, 0x24, 0xFF}}},
 	{{{-203, 0, 0}, 0, {892, 495}, {0x86, 0xDF, 0x0E, 0xFF}}},
 	{{{-176, -102, 0}, 0, {764, 325}, {0x86, 0xDF, 0x0E, 0xFF}}},
 	{{{-176, -72, 72}, 0, {1020, 325}, {0x86, 0xDF, 0x0E, 0xFF}}},
@@ -665,6 +653,10 @@ Vtx kirby_metal_Head_Half_Closed_Switch_Option_Head_Half_Closed_mesh_layer_1_vtx
 	{{{-102, -124, -124}, 0, {1020, 154}, {0xAA, 0xDC, 0xAA, 0xFF}}},
 	{{{-176, -72, -72}, 0, {1020, 325}, {0xAA, 0xDC, 0xAA, 0xFF}}},
 	{{{-102, 0, -176}, 0, {1276, 154}, {0xAA, 0xDC, 0xAA, 0xFF}}},
+	{{{102, -176, 0}, 0, {764, -187}, {0x56, 0xAA, 0x24, 0xFF}}},
+	{{{176, -102, 0}, 0, {764, -358}, {0x56, 0xAA, 0x24, 0xFF}}},
+	{{{176, -72, 72}, 0, {1020, -358}, {0x56, 0xAA, 0x24, 0xFF}}},
+	{{{102, -124, 124}, 0, {1020, -187}, {0x56, 0xAA, 0x24, 0xFF}}},
 	{{{0, -203, 0}, 0, {764, -17}, {0x1F, 0x8E, 0x2F, 0xFF}}},
 	{{{102, -176, 0}, 0, {764, -187}, {0x1F, 0x8E, 0x2F, 0xFF}}},
 	{{{102, -124, 124}, 0, {1020, -187}, {0x1F, 0x8E, 0x2F, 0xFF}}},
@@ -673,6 +665,10 @@ Vtx kirby_metal_Head_Half_Closed_Switch_Option_Head_Half_Closed_mesh_layer_1_vtx
 	{{{0, -203, 0}, 0, {764, -17}, {0xE1, 0x8E, 0x2F, 0xFF}}},
 	{{{0, -144, 144}, 0, {1020, -17}, {0xE1, 0x8E, 0x2F, 0xFF}}},
 	{{{-102, -176, 0}, 0, {764, 154}, {0xE1, 0x8E, 0x2F, 0xFF}}},
+	{{{-176, -102, 0}, 0, {764, 325}, {0xAA, 0xAA, 0x24, 0xFF}}},
+	{{{-102, -176, 0}, 0, {764, 154}, {0xAA, 0xAA, 0x24, 0xFF}}},
+	{{{-102, -124, 124}, 0, {1020, 154}, {0xAA, 0xAA, 0x24, 0xFF}}},
+	{{{-176, -72, 72}, 0, {1020, 325}, {0xAA, 0xAA, 0x24, 0xFF}}},
 	{{{176, 72, -72}, 0, {1532, -358}, {0x56, 0x24, 0xAA, 0xFF}}},
 	{{{102, 0, -176}, 0, {1276, -187}, {0x56, 0x24, 0xAA, 0xFF}}},
 	{{{102, 124, -124}, 0, {1532, -187}, {0x56, 0x24, 0xAA, 0xFF}}},
@@ -729,23 +725,23 @@ Gfx kirby_metal_Head_Half_Closed_Switch_Option_Head_Half_Closed_mesh_layer_1_tri
 	gsSP2Triangles(6, 7, 8, 0, 9, 10, 11, 0),
 	gsSP2Triangles(12, 13, 14, 0, 15, 16, 17, 0),
 	gsSP2Triangles(18, 19, 20, 0, 21, 22, 23, 0),
-	gsSP2Triangles(24, 25, 26, 0, 27, 28, 29, 0),
-	gsSP2Triangles(30, 31, 32, 0, 33, 34, 35, 0),
-	gsSP2Triangles(36, 37, 38, 0, 36, 38, 39, 0),
-	gsSP2Triangles(40, 41, 42, 0, 40, 43, 41, 0),
-	gsSP2Triangles(44, 45, 46, 0, 44, 46, 47, 0),
-	gsSP2Triangles(48, 49, 50, 0, 48, 51, 49, 0),
+	gsSP2Triangles(24, 25, 26, 0, 24, 26, 27, 0),
+	gsSP2Triangles(28, 29, 30, 0, 28, 31, 29, 0),
+	gsSP2Triangles(32, 33, 34, 0, 32, 34, 35, 0),
+	gsSP2Triangles(36, 37, 38, 0, 36, 39, 37, 0),
+	gsSP2Triangles(40, 41, 42, 0, 40, 42, 43, 0),
+	gsSP2Triangles(44, 45, 46, 0, 44, 47, 45, 0),
+	gsSP2Triangles(48, 49, 50, 0, 48, 50, 51, 0),
 	gsSP2Triangles(52, 53, 54, 0, 52, 54, 55, 0),
 	gsSP2Triangles(56, 57, 58, 0, 56, 59, 57, 0),
 	gsSP2Triangles(60, 61, 62, 0, 60, 62, 63, 0),
-	gsSPVertex(kirby_metal_Head_Half_Closed_Switch_Option_Head_Half_Closed_mesh_layer_1_vtx_0 + 190, 28, 0),
+	gsSPVertex(kirby_metal_Head_Half_Closed_Switch_Option_Head_Half_Closed_mesh_layer_1_vtx_0 + 190, 24, 0),
 	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
-	gsSP2Triangles(4, 5, 6, 0, 4, 7, 5, 0),
+	gsSP2Triangles(4, 5, 6, 0, 4, 6, 7, 0),
 	gsSP2Triangles(8, 9, 10, 0, 8, 10, 11, 0),
-	gsSP2Triangles(12, 13, 14, 0, 12, 14, 15, 0),
+	gsSP2Triangles(12, 13, 14, 0, 12, 15, 13, 0),
 	gsSP2Triangles(16, 17, 18, 0, 16, 19, 17, 0),
 	gsSP2Triangles(20, 21, 22, 0, 20, 23, 21, 0),
-	gsSP2Triangles(24, 25, 26, 0, 24, 27, 25, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -1985,6 +1981,159 @@ Gfx kirby_metal_Right_Shoe_DL_mesh_layer_1_tri_0[] = {
 	gsSP2Triangles(24, 25, 26, 0, 24, 26, 27, 0),
 	gsSP2Triangles(28, 29, 30, 0, 28, 31, 29, 0),
 	gsSP2Triangles(32, 33, 34, 0, 32, 34, 35, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_vtx_0[58] = {
+	{{{176, 0, -102}, 0, {1276, -358}, {0x6A, 0x00, 0xBB, 0xFF}}},
+	{{{203, 0, 0}, 0, {1148, -529}, {0x7F, 0x00, 0x00, 0xFF}}},
+	{{{176, -72, -72}, 0, {1020, -358}, {0x6A, 0xCF, 0xCF, 0xFF}}},
+	{{{102, 0, -176}, 0, {1276, -187}, {0x3C, 0x00, 0x90, 0xFF}}},
+	{{{102, -124, -124}, 0, {1020, -187}, {0x3C, 0xB1, 0xB1, 0xFF}}},
+	{{{102, -176, 0}, 0, {764, -187}, {0x3C, 0x90, 0x00, 0xFF}}},
+	{{{176, -102, 0}, 0, {764, -358}, {0x6A, 0xBB, 0x00, 0xFF}}},
+	{{{203, 0, 0}, 0, {892, -529}, {0x7F, 0x00, 0x00, 0xFF}}},
+	{{{176, -72, 72}, 0, {1020, -358}, {0x6A, 0xCF, 0x31, 0xFF}}},
+	{{{102, -124, 124}, 0, {1020, -187}, {0x3C, 0xB1, 0x4F, 0xFF}}},
+	{{{176, 0, 102}, 0, {1276, -358}, {0x6A, 0x00, 0x45, 0xFF}}},
+	{{{102, 0, 176}, 0, {1276, -187}, {0x3C, 0x00, 0x70, 0xFF}}},
+	{{{176, 72, 72}, 0, {1532, -358}, {0x6A, 0x31, 0x31, 0xFF}}},
+	{{{203, 0, 0}, 0, {1404, -529}, {0x7F, 0x00, 0x00, 0xFF}}},
+	{{{102, 124, 124}, 0, {1532, -187}, {0x3C, 0x4F, 0x4F, 0xFF}}},
+	{{{0, 0, 203}, 0, {1276, -17}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{0, 144, 144}, 0, {1532, -17}, {0x00, 0x5A, 0x5A, 0xFF}}},
+	{{{-102, 124, 124}, 0, {1532, 154}, {0xC4, 0x4F, 0x4F, 0xFF}}},
+	{{{-102, 0, 176}, 0, {1276, 154}, {0xC4, 0x00, 0x70, 0xFF}}},
+	{{{-176, 0, 102}, 0, {1276, 325}, {0x96, 0x00, 0x45, 0xFF}}},
+	{{{-176, 72, 72}, 0, {1532, 325}, {0x96, 0x31, 0x31, 0xFF}}},
+	{{{-102, 176, 0}, 0, {1788, 154}, {0xC4, 0x70, 0x00, 0xFF}}},
+	{{{-176, 102, 0}, 0, {1788, 325}, {0x96, 0x45, 0x00, 0xFF}}},
+	{{{-176, 72, -72}, 0, {1532, 325}, {0x96, 0x31, 0xCF, 0xFF}}},
+	{{{-102, 124, -124}, 0, {1532, 154}, {0xC4, 0x4F, 0xB1, 0xFF}}},
+	{{{-176, 0, -102}, 0, {1276, 325}, {0x96, 0x00, 0xBB, 0xFF}}},
+	{{{-102, 0, -176}, 0, {1276, 154}, {0xC4, 0x00, 0x90, 0xFF}}},
+	{{{0, 0, -203}, 0, {1276, -17}, {0x00, 0x00, 0x81, 0xFF}}},
+	{{{0, 144, -144}, 0, {1532, -17}, {0x00, 0x5A, 0xA6, 0xFF}}},
+	{{{102, 124, -124}, 0, {1532, -187}, {0x3C, 0x4F, 0xB1, 0xFF}}},
+	{{{176, 72, -72}, 0, {1532, -358}, {0x6A, 0x31, 0xCF, 0xFF}}},
+	{{{0, -144, -144}, 0, {1020, -17}, {0x00, 0xA6, 0xA6, 0xFF}}},
+	{{{0, -203, 0}, 0, {764, -17}, {0x00, 0x81, 0x00, 0xFF}}},
+	{{{0, -144, 144}, 0, {1020, -17}, {0x00, 0xA6, 0x5A, 0xFF}}},
+	{{{-102, -124, 124}, 0, {1020, 154}, {0xC4, 0xB1, 0x4F, 0xFF}}},
+	{{{-176, -72, 72}, 0, {1020, 325}, {0x96, 0xCF, 0x31, 0xFF}}},
+	{{{-203, 0, 0}, 0, {1148, 495}, {0x81, 0x00, 0x00, 0xFF}}},
+	{{{-176, -102, 0}, 0, {764, 325}, {0x96, 0xBB, 0x00, 0xFF}}},
+	{{{-102, -176, 0}, 0, {764, 154}, {0xC4, 0x90, 0x00, 0xFF}}},
+	{{{-102, -124, -124}, 0, {1020, 154}, {0xC4, 0xB1, 0xB1, 0xFF}}},
+	{{{-176, -72, -72}, 0, {1020, 325}, {0x96, 0xCF, 0xCF, 0xFF}}},
+	{{{-203, 0, 0}, 0, {892, 495}, {0x81, 0x00, 0x00, 0xFF}}},
+	{{{-203, 0, 0}, 0, {1404, 495}, {0x81, 0x00, 0x00, 0xFF}}},
+	{{{176, 102, 0}, 0, {1788, -358}, {0x6A, 0x45, 0x00, 0xFF}}},
+	{{{203, 0, 0}, 0, {1660, -529}, {0x7F, 0x00, 0x00, 0xFF}}},
+	{{{-203, 0, 0}, 0, {1660, 495}, {0x81, 0x00, 0x00, 0xFF}}},
+	{{{176, 102, 0}, 0, {1788, -644}, {0x6A, 0x45, 0x00, 0xFF}}},
+	{{{176, 72, -72}, 0, {578, -644}, {0x6A, 0x31, 0xCF, 0xFF}}},
+	{{{102, 124, -124}, 0, {-288, -319}, {0x3C, 0x4F, 0xB1, 0xFF}}},
+	{{{102, 176, 0}, 0, {1788, -319}, {0x3C, 0x70, 0x00, 0xFF}}},
+	{{{0, 144, -144}, 0, {-605, 124}, {0x00, 0x5A, 0xA6, 0xFF}}},
+	{{{0, 203, 0}, 0, {1788, 124}, {0x00, 0x7F, 0x00, 0xFF}}},
+	{{{-102, 176, 0}, 0, {1788, 567}, {0xC4, 0x70, 0x00, 0xFF}}},
+	{{{-102, 124, -124}, 0, {-288, 567}, {0xC4, 0x4F, 0xB1, 0xFF}}},
+	{{{0, 144, 144}, 0, {-605, 124}, {0x00, 0x5A, 0x5A, 0xFF}}},
+	{{{-102, 124, 124}, 0, {-288, 567}, {0xC4, 0x4F, 0x4F, 0xFF}}},
+	{{{102, 124, 124}, 0, {-288, -319}, {0x3C, 0x4F, 0x4F, 0xFF}}},
+	{{{176, 72, 72}, 0, {578, -644}, {0x6A, 0x31, 0x31, 0xFF}}},
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0[] = {
+	gsSPVertex(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_vtx_0 + 0, 58, 0),
+	gsSP2Triangles(0, 1, 2, 0, 3, 0, 2, 0),
+	gsSP2Triangles(3, 2, 4, 0, 2, 5, 4, 0),
+	gsSP2Triangles(2, 6, 5, 0, 2, 7, 6, 0),
+	gsSP2Triangles(8, 6, 7, 0, 5, 6, 8, 0),
+	gsSP2Triangles(5, 8, 9, 0, 9, 8, 10, 0),
+	gsSP2Triangles(10, 8, 1, 0, 9, 10, 11, 0),
+	gsSP2Triangles(11, 10, 12, 0, 12, 10, 13, 0),
+	gsSP2Triangles(11, 12, 14, 0, 15, 11, 14, 0),
+	gsSP2Triangles(15, 14, 16, 0, 17, 15, 16, 0),
+	gsSP2Triangles(17, 18, 15, 0, 19, 18, 17, 0),
+	gsSP2Triangles(19, 17, 20, 0, 20, 17, 21, 0),
+	gsSP2Triangles(20, 21, 22, 0, 21, 23, 22, 0),
+	gsSP2Triangles(21, 24, 23, 0, 24, 25, 23, 0),
+	gsSP2Triangles(24, 26, 25, 0, 24, 27, 26, 0),
+	gsSP2Triangles(24, 28, 27, 0, 29, 27, 28, 0),
+	gsSP2Triangles(29, 3, 27, 0, 29, 0, 3, 0),
+	gsSP2Triangles(29, 30, 0, 0, 30, 13, 0, 0),
+	gsSP2Triangles(27, 3, 4, 0, 27, 4, 31, 0),
+	gsSP2Triangles(4, 32, 31, 0, 4, 5, 32, 0),
+	gsSP2Triangles(32, 5, 9, 0, 32, 9, 33, 0),
+	gsSP2Triangles(15, 33, 9, 0, 15, 9, 11, 0),
+	gsSP2Triangles(18, 33, 15, 0, 18, 34, 33, 0),
+	gsSP2Triangles(35, 34, 18, 0, 35, 18, 19, 0),
+	gsSP2Triangles(36, 35, 19, 0, 37, 34, 35, 0),
+	gsSP2Triangles(37, 38, 34, 0, 39, 38, 37, 0),
+	gsSP2Triangles(39, 37, 40, 0, 41, 40, 37, 0),
+	gsSP2Triangles(41, 37, 35, 0, 26, 39, 40, 0),
+	gsSP2Triangles(26, 31, 39, 0, 26, 27, 31, 0),
+	gsSP2Triangles(39, 31, 32, 0, 39, 32, 38, 0),
+	gsSP2Triangles(34, 38, 32, 0, 34, 32, 33, 0),
+	gsSP2Triangles(42, 23, 25, 0, 42, 19, 20, 0),
+	gsSP2Triangles(26, 40, 25, 0, 36, 25, 40, 0),
+	gsSP2Triangles(43, 44, 30, 0, 43, 12, 44, 0),
+	gsSP2Triangles(45, 22, 23, 0, 45, 20, 22, 0),
+	gsSP2Triangles(46, 47, 48, 0, 46, 48, 49, 0),
+	gsSP2Triangles(49, 48, 50, 0, 49, 50, 51, 0),
+	gsSP2Triangles(52, 51, 50, 0, 52, 50, 53, 0),
+	gsSP2Triangles(52, 54, 51, 0, 52, 55, 54, 0),
+	gsSP2Triangles(54, 49, 51, 0, 54, 56, 49, 0),
+	gsSP2Triangles(56, 46, 49, 0, 56, 57, 46, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_vtx_0[12] = {
+	{{{176, 104, 0}, 0, {1008, -247}, {0x5A, 0x5A, 0x00, 0xFF}}},
+	{{{176, 74, -72}, 0, {403, -247}, {0x56, 0x56, 0xDC, 0xFF}}},
+	{{{102, 127, -124}, 0, {-30, 402}, {0x39, 0x69, 0xD4, 0xFF}}},
+	{{{102, 178, 0}, 0, {1008, 402}, {0x3C, 0x70, 0x00, 0xFF}}},
+	{{{0, 146, -144}, 0, {-189, 1288}, {0x00, 0x75, 0xCF, 0xFF}}},
+	{{{0, 206, 0}, 0, {1008, 1288}, {0x00, 0x7F, 0x00, 0xFF}}},
+	{{{-102, 178, 0}, 0, {1008, 2175}, {0xDF, 0x7B, 0x00, 0xFF}}},
+	{{{-102, 127, -124}, 0, {-30, 2175}, {0xE1, 0x72, 0xD1, 0xFF}}},
+	{{{0, 146, 144}, 0, {-189, 1288}, {0x00, 0x75, 0x31, 0xFF}}},
+	{{{-102, 127, 124}, 0, {-30, 2175}, {0xE1, 0x72, 0x2F, 0xFF}}},
+	{{{102, 127, 124}, 0, {-30, 402}, {0x39, 0x69, 0x2C, 0xFF}}},
+	{{{176, 74, 72}, 0, {403, -247}, {0x56, 0x56, 0x24, 0xFF}}},
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0[] = {
+	gsSPVertex(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_vtx_0 + 0, 12, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(3, 2, 4, 0, 3, 4, 5, 0),
+	gsSP2Triangles(6, 5, 4, 0, 6, 4, 7, 0),
+	gsSP2Triangles(6, 8, 5, 0, 6, 9, 8, 0),
+	gsSP2Triangles(8, 3, 5, 0, 8, 10, 3, 0),
+	gsSP2Triangles(10, 0, 3, 0, 10, 11, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_vtx_0[9] = {
+	{{{0, 145, 144}, 0, {-139, 314}, {0x00, 0x75, 0x31, 0xFF}}},
+	{{{102, 126, 124}, 0, {16, -542}, {0x1F, 0x72, 0x2F, 0xFF}}},
+	{{{102, 178, 0}, 0, {1008, -542}, {0x21, 0x7B, 0x00, 0xFF}}},
+	{{{0, 205, 0}, 0, {1008, 314}, {0x00, 0x7F, 0x00, 0xFF}}},
+	{{{102, 126, -124}, 0, {16, -542}, {0x1F, 0x72, 0xD1, 0xFF}}},
+	{{{0, 145, -144}, 0, {-139, 314}, {0x00, 0x75, 0xCF, 0xFF}}},
+	{{{-102, 178, 0}, 0, {1008, 1170}, {0xDF, 0x7B, 0x00, 0xFF}}},
+	{{{-102, 126, -124}, 0, {16, 1170}, {0xE1, 0x72, 0xD1, 0xFF}}},
+	{{{-102, 126, 124}, 0, {16, 1170}, {0xE1, 0x72, 0x2F, 0xFF}}},
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_tri_0[] = {
+	gsSPVertex(kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_vtx_0 + 0, 9, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(3, 2, 4, 0, 3, 4, 5, 0),
+	gsSP2Triangles(6, 3, 5, 0, 6, 5, 7, 0),
+	gsSP2Triangles(6, 0, 3, 0, 6, 8, 0, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -3337,6 +3486,300 @@ Gfx kirby_metal_Right_Shoe_DL_mesh_layer_1[] = {
 	gsSPDisplayList(mat_kirby_metal_Metal),
 	gsSPDisplayList(kirby_metal_Right_Shoe_DL_mesh_layer_1_tri_0),
 	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Half__0[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Closed__1[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Normal__2[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Dead__3[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Shocked__4[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Intense_Closed__5[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Angry__6[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Evil__7[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Normal__001_8[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Half__001_9[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Closed__001_10[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Dead__001_11[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Shocked__001_12[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Intense_Closed__001_13[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Angry__001_14[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_mat_override_Eyes__Kirby__Evil__001_15[] = {
+	gsSPDisplayList(mat_kirby_metal_Metal),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Metal),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Normal_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Normal_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Half__0[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Half_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Half_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Closed__1[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Closed_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Closed_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Normal__2[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Normal_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Normal_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Dead__3[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Dead_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Dead_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Shocked__4[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Shocked_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Shocked_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Intense_Closed__5[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Intense_Closed_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Intense_Closed_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Angry__6[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Angry_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Angry_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Evil__7[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Evil_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Evil_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Normal__001_8[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Normal__001),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Normal__001),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Half__001_9[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Half__001),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Half__001),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Closed__001_10[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Closed__001),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Closed__001),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Dead__001_11[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Dead__001),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Dead__001),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Shocked__001_12[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Shocked__001),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Shocked__001),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Intense_Closed__001_13[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Intense_Closed__001),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Intense_Closed__001),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Angry__001_14[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Angry__001),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Angry__001),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_mat_override_Eyes__Kirby__Evil__001_15[] = {
+	gsSPDisplayList(mat_kirby_metal_Eyes__Kirby__Evil__001),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Head_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Eyes__Kirby__Evil__001),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5[] = {
+	gsSPDisplayList(mat_kirby_metal_Mouth__Kirby__Normal_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Mouth__Kirby__Normal_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_mat_override_Mouth__Kirby__Happy__0[] = {
+	gsSPDisplayList(mat_kirby_metal_Mouth__Kirby__Happy_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Mouth__Kirby__Happy_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_mat_override_Mouth__Kirby__Smile__1[] = {
+	gsSPDisplayList(mat_kirby_metal_Mouth__Kirby__Smile_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Mouth__Kirby__Smile_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_mat_override_Mouth__Kirby__Frown__2[] = {
+	gsSPDisplayList(mat_kirby_metal_Mouth__Kirby__Frown_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Mouth__Kirby__Frown_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_mat_override_Mouth__Kirby__Open__3[] = {
+	gsSPDisplayList(mat_kirby_metal_Mouth__Kirby__Open_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Mouth__Kirby__Open_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_mat_override_Mouth__Kirby__Evil__4[] = {
+	gsSPDisplayList(mat_kirby_metal_Mouth__Kirby__Evil_),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Mouth__Kirby__Evil_),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_mat_override_Mouth__Kirby__Smile__001_5[] = {
+	gsSPDisplayList(mat_kirby_metal_Mouth__Kirby__Smile__001),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Mouth__Kirby__Smile__001),
+	gsSPEndDisplayList(),
+};
+
+Gfx kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_mat_override_Mouth__Kirby__Frown__001_6[] = {
+	gsSPDisplayList(mat_kirby_metal_Mouth__Kirby__Frown__001),
+	gsSPDisplayList(kirby_metal_Metal_Ball_Switch_Option_Mouth_DL_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_kirby_metal_Mouth__Kirby__Frown__001),
 	gsSPEndDisplayList(),
 };
 

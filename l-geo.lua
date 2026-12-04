@@ -118,6 +118,17 @@ function kirbyAbilityHat_JJJ(node, matStackIndex)
 	end
 end
 
+function kirbyMetalBall_JJJ(node, matStackIndex)
+	local asSwitchNode = cast_graph_node(node)
+	local m = geo_get_mario_state()
+	asSwitchNode.selectedCase = 0
+
+	local currName = smlua_anim_util_get_current_animation_name(m.marioObj)
+	if currName == "KIRBY_METAL_ROLL" or currName == "KIRBY_METAL_ROLL_BACK" then
+		asSwitchNode.selectedCase = 1
+	end
+end
+
 function kirbyWingAbility_JJJ(node, matStackIndex)
 	local asNode = cast_graph_node(node)
 	local rotNode = cast_graph_node(node.next)

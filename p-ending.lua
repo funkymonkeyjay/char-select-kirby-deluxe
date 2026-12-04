@@ -15,7 +15,7 @@ hook_event(HOOK_UPDATE, function()
     end
 end)
 
-local TEX_CAKE = get_texture_info("kirby-cake-ending")
+local TEX_CAKE = get_texture_info("KirbyDX_CakeEnding")
 
 local function renderCakeEnding()
     local currChar = charSelect.character_get_current_number()

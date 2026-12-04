@@ -152,7 +152,7 @@ kirbyAbilityHooks = {
     },
     [KIRBY_COPY_ANGEL] = {
         model = E_MODEL_KIRBY_WING,
-        icon = get_texture_info("copy_wing"), 
+        icon = get_texture_info("KirbyDX_CopyWing"), 
         color = {r = 255, g = 96, b = 96}, 
         [HOOK_MARIO_UPDATE] = function (m)
             local p = gPlayerSyncTable[m.playerIndex]
@@ -226,7 +226,7 @@ kirbyAbilityHooks = {
                 return ACT_PLACING_DOWN
             end
             if incomingAction == ACT_DIVE or (incomingAction == ACT_JUMP_KICK and m.action ~= ACT_KIRBY_PUFF) then
-                m.forwardVel = 75
+                m.forwardVel = m.forwardVel < 75 and 75 or m.forwardVel
                 m.faceAngle.x, m.faceAngle.z = m.pos.y == m.floorHeight and 1800 or 0, 0
                 play_sound(SOUND_ACTION_FLYING_FAST, m.marioObj.header.gfx.cameraToObject)
                 set_mario_particle_flags(m, PARTICLE_DUST, 0)
@@ -237,7 +237,7 @@ kirbyAbilityHooks = {
     },
     [KIRBY_COPY_STEEL] = {
         model = E_MODEL_KIRBY_METAL,
-        icon = get_texture_info("copy_metal"), 
+        icon = get_texture_info("KirbyDX_CopyMetal"), 
         color = {r = 80, g = 255, b = 80}, 
         [HOOK_MARIO_UPDATE] = function (m)
             m.flags = m.flags | MARIO_METAL_CAP
@@ -256,7 +256,8 @@ kirbyAbilityHooks = {
                 end
                 gPlayerSyncTable[idx].kirbyScaleY = 1000; m.marioObj.header.gfx.scale.y = 1
                 m.marioBodyState.torsoAngle.x, m.marioBodyState.torsoAngle.y, m.marioBodyState.torsoAngle.z = 0, 0, 0
-                m.marioObj.header.gfx.animInfo.animAccel = ((math.abs(m.forwardVel) - 4) / 46) * 65536
+                m.marioObj.header.gfx.animInfo.animAccel = ((math.abs(m.forwardVel) - 4) / 46) * 111411.2
+                m.marioBodyState.eyeState = 10
                 if m.action ~= ACT_BUTT_SLIDE_AIR then
                     if (m.input & INPUT_A_DOWN) ~= 0 then
                         set_mario_action(m, ACT_JUMP, 0)
@@ -309,7 +310,7 @@ kirbyAbilityHooks = {
     },
     [KIRBY_COPY_GHOST] = {
         model = E_MODEL_KIRBY_GHOST,
-        icon = get_texture_info("copy_ghost"), 
+        icon = get_texture_info("KirbyDX_CopyGhost"), 
         color = {r = 128, g = 128, b = 255}, 
         [HOOK_MARIO_UPDATE] = function (m)
             m.capTimer = 0

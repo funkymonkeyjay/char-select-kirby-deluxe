@@ -261,6 +261,7 @@ function act_kirby_swim(m)
 		m.faceAngle.y = m.intendedYaw
 	end
 	m.faceAngle.y = approach_s16_symmetric(m.faceAngle.y, m.intendedYaw, 700)
+	m.faceAngle.z = 0
 
 	local forwardVel = m.forwardVel / 10
 	local angleX, angleZ = sins(m.faceAngle.y) * coss(m.faceAngle.x), coss(m.faceAngle.y) * coss(m.faceAngle.x)

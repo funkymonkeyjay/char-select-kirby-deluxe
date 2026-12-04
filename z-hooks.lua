@@ -908,7 +908,7 @@ if charSelect then
 	end)
 
 	local TEX_CIRCLE_TRANS = get_texture_info("texture_transition_circle_half")
-	local TEX_ABILITY_BASE = get_texture_info("CopyAbilityBase")
+	local TEX_ABILITY_BASE = get_texture_info("KirbyDX_CopyAbilityBase")
 
 	local abilityY, abilityIndex = 240, 0
 	hook_event(HOOK_ON_HUD_RENDER_BEHIND, function ()

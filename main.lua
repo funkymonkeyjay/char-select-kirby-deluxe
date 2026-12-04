@@ -4,6 +4,11 @@
 
 if incompatibilityCond then return 0 end
 
+-- Load Animations
+local animFiles = get_mod_files(get_active_mod(), "anims")
+for _, name in pairs(animFiles) do
+	require(string.gsub(name, ".lua", ""))
+end
 
 -- Kirby/General Sound Effects
 KIRBY_COPY_SOUND = audio_sample_load("SOUND_COPY.ogg")
@@ -21,8 +26,8 @@ DEDEDE_INHALE_SOUND = audio_sample_load("SOUND_INHALE_DDD.ogg")
 -- KIRBY --
 E_MODEL_KIRBY = smlua_model_util_get_id("kirby_geo")
 
-local TEX_GRAFFITI_KIRBY = get_texture_info("kirby-graffiti")
-local TEX_CUSTOM_LIFE_ICON = get_texture_info("kirby-icon") 
+local TEX_GRAFFITI_KIRBY = get_texture_info("KirbyDX_KirbyGraffiti")
+local TEX_CUSTOM_LIFE_ICON = get_texture_info("KirbyDX_Icon") 
 
 CHAR_SOUND_BOWSER_SWING = CHAR_SOUND_MAX + 1
 local VOICE_KIRBY_HERE_WE_GO =   audio_sample_load('VOICE_LETSAGO2.ogg')
@@ -208,20 +213,20 @@ KIRBY_PALETTES = {
 }
 
 local TEX_PIE = {
-	[1] = get_texture_info("Pie1"),
-	[2] = get_texture_info("Pie2"),
-	[3] = get_texture_info("Pie3"),
-	[4] = get_texture_info("Pie4"),
-	[5] = get_texture_info("Pie5"),
-	[6] = get_texture_info("Pie6"),
-	[7] = get_texture_info("Pie7"),
-	[8] = get_texture_info("Pie8"),
+	[1] = get_texture_info("KirbyDX_Pie1"),
+	[2] = get_texture_info("KirbyDX_Pie2"),
+	[3] = get_texture_info("KirbyDX_Pie3"),
+	[4] = get_texture_info("KirbyDX_Pie4"),
+	[5] = get_texture_info("KirbyDX_Pie5"),
+	[6] = get_texture_info("KirbyDX_Pie6"),
+	[7] = get_texture_info("KirbyDX_Pie7"),
+	[8] = get_texture_info("KirbyDX_Pie8"),
 }
 
 local KIRBY_HEALTHMETER = {
     label = {
-        left = get_texture_info("LeftHealth"),
-        right = get_texture_info("RightHealth"),
+        left = get_texture_info("KirbyDX_LeftHealth"),
+        right = get_texture_info("KirbyDX_RightHealth"),
     },
     pie = TEX_PIE
 }
@@ -260,7 +265,7 @@ charSelect.character_set_category(kirbyCharID, "Kirby", true)
 -- KING DEDEDE --
 E_MODEL_DEDEDE = smlua_model_util_get_id("dedede_geo")
 
-local TEX_GRAFFITI_DEDEDE = get_texture_info("dedede-graffiti")
+local TEX_GRAFFITI_DEDEDE = get_texture_info("KirbyDX_DededeGraffiti")
 --local TEX_CUSTOM_LIFE_ICON = get_texture_info("kirby-icon") 
 
 local DEDEDE_PALETTES = {
@@ -293,8 +298,8 @@ end
 
 local DEDEDE_HEALTHMETER = {
     label = {
-        left = get_texture_info("LeftHealthDDD"),
-        right = get_texture_info("RightHealthDDD"),
+        left = get_texture_info("KirbyDX_LeftHealthDDD"),
+        right = get_texture_info("KirbyDX_RightHealthDDD"),
     },
     pie = TEX_PIE
 }
@@ -343,7 +348,7 @@ charSelect.character_add_sequence_replacement(kirbyCharID, SEQ_EVENT_CUTSCENE_CR
 charSelect.character_add_sequence_replacement(dededeCharID, SEQ_EVENT_CUTSCENE_CREDITS, SEQ_KIRBY_CREDITS)
 
 -- OBJECT REPLACEMENTS
-local TEX_BUTTERFLY = get_texture_info("kirby-butterfly-tex")
+local TEX_BUTTERFLY = get_texture_info("KirbyDX_ButterflyTex")
 charSelect.character_add_texture_replacement(kirbyCharID, "butterfly_seg3_texture_030043A8", TEX_BUTTERFLY)
 charSelect.character_add_texture_replacement(dededeCharID, "butterfly_seg3_texture_030043A8", TEX_BUTTERFLY)
 
@@ -353,8 +358,8 @@ charSelect.character_add_model_replacement(kirbyCharID, id_bhvBreakableBoxSmall,
 charSelect.character_add_model_replacement(dededeCharID, id_bhvBreakableBox, E_MODEL_STAR_BLOCK)
 charSelect.character_add_model_replacement(dededeCharID, id_bhvBreakableBoxSmall, E_MODEL_STAR_BLOCK)
 
-local TEX_KIRBY_ONE_UP = get_texture_info("kirby-1up-tex")
-local TEX_DEDEDE_ONE_UP = get_texture_info("dedede-1up-tex")
+local TEX_KIRBY_ONE_UP = get_texture_info("KirbyDX_1upTex")
+local TEX_DEDEDE_ONE_UP = get_texture_info("KirbyDX_1upTexDDD")
 charSelect.character_add_texture_replacement(kirbyCharID, "mushroom_1up_seg3_texture_03029628", TEX_KIRBY_ONE_UP)
 charSelect.character_add_texture_replacement(dededeCharID, "mushroom_1up_seg3_texture_03029628", TEX_DEDEDE_ONE_UP)
 
@@ -410,10 +415,10 @@ if retroCharAPI then
 	local NES_DEDEDE_MAIN_FIRE = {r = 180, g = 30, b = 36}
 
 	function setup_retro_sprites()
-		retroCharAPI.add_cs_character_sprites(kirbyCharID, get_texture_info("small_kirby"), get_texture_info("big_kirby"), 16, 16, 3, 24, 24, 2)
+		retroCharAPI.add_cs_character_sprites(kirbyCharID, get_texture_info("KirbyDX_SmallKirby"), get_texture_info("KirbyDX_BigKirby"), 16, 16, 3, 24, 24, 2)
 		retroCharAPI.add_cs_character_palette(kirbyCharID, {NES_OUTLINE, NES_SHADE, NES_MAIN}, {NES_OUTLINE, NES_SHADE_FIRE, NES_MAIN_FIRE}, 1, 3)
 
-		retroCharAPI.add_cs_character_sprites(dededeCharID, get_texture_info("small_dedede"), get_texture_info("big_dedede"), 24, 24, 3, 32, 32, 3)
+		retroCharAPI.add_cs_character_sprites(dededeCharID, get_texture_info("KirbyDX_SmallDedede"), get_texture_info("KirbyDX_BigDedede"), 24, 24, 3, 32, 32, 3)
 		retroCharAPI.add_cs_character_palette(dededeCharID, {NES_OUTLINE, NES_DEDEDE_SHADE, NES_DEDEDE_MAIN}, {NES_OUTLINE, NES_DEDEDE_SHADE_FIRE, NES_DEDEDE_MAIN_FIRE}, 1, 3)
 	end
 	hook_event(HOOK_ON_MODS_LOADED, setup_retro_sprites)
