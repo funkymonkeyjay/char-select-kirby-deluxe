@@ -355,6 +355,10 @@ if charSelect then
 	function kirbyRemoveAbility(m)
 		-- TODO: Spawn Copy Ability Essence
 		gPlayerSyncTable[m.playerIndex].kirbyCopyAbility_JJJ = 0
+		if m.playerIndex == 0 then
+			charSelect.character_edit(kirbyCharID, nil, nil, nil, nil, E_MODEL_KIRBY)
+			charSelect.character_edit_costume(kirbyCharID, 2, nil, nil, nil, nil, E_MODEL_KIRBY)
+		end
 	end
 
 	local hasBowserSwingSound = false
