@@ -395,7 +395,8 @@ local MOD_NAME = "Kirby Deluxe!"
 charSelect.credit_add(MOD_NAME, "Nintendo/HAL Labs.", "Kirby (Franchise)")
 charSelect.credit_add(MOD_NAME, "Squishy6094", "Copy Ability System\n\"Star Updraft\" Obj.\nGordo Object\nIdeas + Assistance")
 for i = 1, 3 do charSelect.credit_add(MOD_NAME, "", "") end
-charSelect.credit_add(MOD_NAME, "pancakesSM64", "Masked/Credits M64")
+charSelect.credit_add(MOD_NAME, "pancakesSM64", "\"KDL Credits\" M64\n\"Masked Dedede\" M64\n\"Kirby Dance\" M64")
+for i = 1, 2 do charSelect.credit_add(MOD_NAME, "", "") end
 charSelect.credit_add(MOD_NAME, "WindowBreaker", "\"Jay Boy\" Render")
 charSelect.credit_add(MOD_NAME, "EmilyEmmi", "Footstep Sound Help")
 charSelect.credit_add(MOD_NAME, "Cooliokid 956", "Inhale Vortex Help")
