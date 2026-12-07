@@ -27,7 +27,7 @@ DEDEDE_INHALE_SOUND = audio_sample_load("SOUND_INHALE_DDD.ogg")
 E_MODEL_KIRBY = smlua_model_util_get_id("kirby_geo")
 
 local TEX_GRAFFITI_KIRBY = get_texture_info("KirbyDX_KirbyGraffiti")
-local TEX_CUSTOM_LIFE_ICON = get_texture_info("KirbyDX_Icon") 
+local TEX_KIRBY_LIFE_ICON = get_texture_info("KirbyDX_Icon") 
 
 CHAR_SOUND_BOWSER_SWING = CHAR_SOUND_MAX + 1
 local VOICE_KIRBY_HERE_WE_GO =   audio_sample_load('VOICE_LETSAGO2.ogg')
@@ -242,11 +242,11 @@ for i = 1, #KIRBY_PALETTES do
 	charSelect.character_add_palette_preset(E_MODEL_KIRBY, KIRBY_PALETTES[i], KIRBY_PALETTES[i].name)
 end
 
-kirbyCharID = charSelect.character_add("Kirby", "The fearless hero of Planet Popstar! His naïveté may lead him to act on sheer impulse, but this pink puffball will do whatever it takes to protect their friends from evil, hopefully he'll get a slice of cake afterward as a reward!", "@funkymonkeyjay", "FF79AA", E_MODEL_KIRBY, CT_MARIO, TEX_CUSTOM_LIFE_ICON)
+kirbyCharID = charSelect.character_add("Kirby", "The fearless hero of Planet Popstar! His naïveté may lead him to act on sheer impulse, but this pink puffball will do whatever it takes to protect their friends from evil, hopefully he'll get a slice of cake afterward as a reward!", "@funkymonkeyjay", "FF79AA", E_MODEL_KIRBY, CT_MARIO, TEX_KIRBY_LIFE_ICON)
 charSelect.character_add_health_meter(kirbyCharID, KIRBY_HEALTHMETER)
 
---kirbyRetroCosID = charSelect.character_add_costume(kirbyCharID, "Kirby (Classic)", "The one that started it all! Coming in like a warm spring breeze in the early 90s, this helper-turned-hero's got the agility and bravery to take on the nefarious King De-... Bowser?! ... Ah, forget it, you know what they say, can't go wrong with taking on the classics every once in a while!", "@funkymonkeyjay", "FF79AA", E_MODEL_KIRBY_RETRO, CT_MARIO, TEX_CUSTOM_LIFE_ICON)
-kirbyRetroCosID = charSelect.character_add_costume(kirbyCharID, "Kirby (Classic)", "The one that started it all! Coming in like a warm spring breeze in the early 90s, this helper-turned-hero's got the agility and bravery to take on the nefarious King De-... Bowser?! ... Ah, forget it, you know what they say, can't go wrong with taking on the classics every once in a while!", "@funkymonkeyjay", "FF79AA", E_MODEL_KIRBY, CT_MARIO, TEX_CUSTOM_LIFE_ICON)
+--kirbyRetroCosID = charSelect.character_add_costume(kirbyCharID, "Kirby (Classic)", "The one that started it all! Coming in like a warm spring breeze in the early 90s, this helper-turned-hero's got the agility and bravery to take on the nefarious King De-... Bowser?! ... Ah, forget it, you know what they say, can't go wrong with taking on the classics every once in a while!", "@funkymonkeyjay", "FF79AA", E_MODEL_KIRBY_RETRO, CT_MARIO, TEX_KIRBY_LIFE_ICON)
+kirbyRetroCosID = charSelect.character_add_costume(kirbyCharID, "Kirby (Classic)", "The one that started it all! Coming in like a warm spring breeze in the early 90s, this helper-turned-hero's got the agility and bravery to take on the nefarious King De-... Bowser?! ... Ah, forget it, you know what they say, can't go wrong with taking on the classics every once in a while!", "@funkymonkeyjay", "FF79AA", E_MODEL_KIRBY, CT_MARIO, TEX_KIRBY_LIFE_ICON)
 charSelect.character_add_costume_health_meter(kirbyCharID, kirbyRetroCosID, KIRBY_HEALTHMETER)
 
 charSelect.character_add_caps(E_MODEL_KIRBY, kirbyCaps)
@@ -266,7 +266,7 @@ charSelect.character_set_category(kirbyCharID, "Kirby", true)
 E_MODEL_DEDEDE = smlua_model_util_get_id("dedede_geo")
 
 local TEX_GRAFFITI_DEDEDE = get_texture_info("KirbyDX_DededeGraffiti")
---local TEX_CUSTOM_LIFE_ICON = get_texture_info("kirby-icon") 
+local TEX_DEDEDE_LIFE_ICON = get_texture_info("KirbyDX_IconDDD") 
 
 local DEDEDE_PALETTES = {
 	{
@@ -311,7 +311,7 @@ local dededeCaps = {
 	metalWing = smlua_model_util_get_id("dedede_cap_metal_geo")
 }
 
-dededeCharID = charSelect.character_add("King Dedede", "The self-proclaimed king of Dream Land! He may be a bit of an egocentric troublemaker with a gluttonous appetite, but really, his heart of gold can shine whenever the situation calls for it, such as protecting the Dream Land residents, especially his Waddle Dee servants from time-to-time. Therefore; one could make the argument that a slice of cake for ol' Triple-D may be well-earned!", "@funkymonkeyjay", "0089FF", E_MODEL_DEDEDE, CT_MARIO, TEX_CUSTOM_LIFE_ICON, 1.6)
+dededeCharID = charSelect.character_add("King Dedede", "The self-proclaimed king of Dream Land! He may be a bit of an egocentric troublemaker with a gluttonous appetite, but really, his heart of gold can shine whenever the situation calls for it, such as protecting the Dream Land residents, especially his Waddle Dee servants from time-to-time. Therefore; one could make the argument that a slice of cake for ol' Triple-D may be well-earned!", "@funkymonkeyjay", "0089FF", E_MODEL_DEDEDE, CT_MARIO, TEX_DEDEDE_LIFE_ICON, 1.6)
 charSelect.character_add_health_meter(dededeCharID, DEDEDE_HEALTHMETER)
 charSelect.character_set_nickname(dededeCharID, "Dedede")
 
@@ -350,7 +350,7 @@ charSelect.character_add_sequence_replacement(dededeCharID, SEQ_EVENT_CUTSCENE_C
 SEQ_KIRBY_DANCE = smlua_audio_utils_allocate_sequence()
 smlua_audio_utils_replace_sequence(SEQ_KIRBY_DANCE, 0x2A, 100, "mus_dance")
 
--- OBJECT REPLACEMENTS
+-- OBJECT/TEXTURE REPLACEMENTS
 local TEX_BUTTERFLY = get_texture_info("KirbyDX_ButterflyTex")
 charSelect.character_add_texture_replacement(kirbyCharID, "butterfly_seg3_texture_030043A8", TEX_BUTTERFLY)
 charSelect.character_add_texture_replacement(dededeCharID, "butterfly_seg3_texture_030043A8", TEX_BUTTERFLY)
@@ -365,6 +365,10 @@ local TEX_KIRBY_ONE_UP = get_texture_info("KirbyDX_1upTex")
 local TEX_DEDEDE_ONE_UP = get_texture_info("KirbyDX_1upTexDDD")
 charSelect.character_add_texture_replacement(kirbyCharID, "mushroom_1up_seg3_texture_03029628", TEX_KIRBY_ONE_UP)
 charSelect.character_add_texture_replacement(dededeCharID, "mushroom_1up_seg3_texture_03029628", TEX_DEDEDE_ONE_UP)
+
+local TEX_KIRBY_TRANSITION = get_texture_info("KirbyDX_Transition")
+charSelect.character_add_texture_replacement(kirbyCharID, "texture_transition_mario", TEX_KIRBY_TRANSITION)
+charSelect.character_add_texture_replacement(dededeCharID, "texture_transition_mario", TEX_KIRBY_TRANSITION)
 
 -- CONFIG
 gGlobalSyncTable.kirbyUnusualObjects = false

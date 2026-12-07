@@ -691,7 +691,9 @@ if charSelect then
 			local nearestCourseExitKey = obj_get_nearest_object_with_behavior_id(m.marioObj, id_bhvBowserKeyCourseExit)
 			if nearestCourseExitKey and (nearestCourseExitKey.oPosX == m.pos.x and nearestCourseExitKey.oPosY == m.pos.y and nearestCourseExitKey.oPosZ == m.pos.z) and m.marioObj.header.gfx.animInfo.animID == CHAR_ANIM_THROW_CATCH_KEY then
 				m.actionState = 2
-				m.area.camera.cutscene = 0
+				--m.area.camera.cutscene = 0
+				--start_cutscene(m.area.camera, CUTSCENE_EXIT_PAINTING_SUCC)
+				--set_cutscene_focus(m.marioObj)
 				obj_mark_for_deletion(nearestCourseExitKey)
 			end
 		

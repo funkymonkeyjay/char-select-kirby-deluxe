@@ -66,7 +66,7 @@ function dededeHammer_JJJ(node, matStackIndex)
 							or id == CHAR_ANIM_DEDEDE_GORDO or (id == CHAR_ANIM_DEDEDE_GORDO_FLIP and frame <= 17)
 							) and not (id == CHAR_ANIM_SIDESTEP_LEFT or id == CHAR_ANIM_SIDESTEP_RIGHT or (id == CHAR_ANIM_GROUND_POUND_LANDING and frame > 5)
 							or (m.prevAction == ACT_GROUND_POUND_LAND and id == CHAR_ANIM_STOP_SLIDE))
-							or id == CHAR_ANIM_KIRBY_DANCE_KEY
+							or (id == CHAR_ANIM_KIRBY_DANCE_KEY and (frame < 72 or frame > 104))
 
 	local isStoringHammer = m.action == ACT_KIRBY_JUMBO_STAR or (m.action & ACT_FLAG_METAL_WATER) ~= 0
 							or (m.action == ACT_KIRBY_POWERUP and frame < 12)
@@ -74,6 +74,7 @@ function dededeHammer_JJJ(node, matStackIndex)
 							or (hammerCond and (id == CHAR_ANIM_SKID_ON_GROUND
 							or id == CHAR_ANIM_TURNING_PART1 or (id == CHAR_ANIM_TURNING_PART2 and frame < 3) or (m.prevAction == ACT_GROUND_POUND_LAND and id == CHAR_ANIM_STOP_SLIDE)
 							or id == CHAR_ANIM_SIDESTEP_LEFT or id == CHAR_ANIM_SIDESTEP_RIGHT or (id == CHAR_ANIM_GROUND_POUND_LANDING and frame > 5)))
+							or (id == CHAR_ANIM_KIRBY_DANCE_KEY and (frame >= 72 and frame <= 104))
 							
 
 	if asSwitchNode.parameter == 1 then -- Hand

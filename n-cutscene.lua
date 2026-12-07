@@ -128,18 +128,18 @@ function act_kirby_dance_key(m)
 	if m.playerIndex == 0 then
 		local timerCond = m.actionTimer >= KIRBY_DANCE_ZOOM_IN
 		local distance = (timerCond and 300 or 700) + (dededeCond and 100 or 0)
-		local heightDist = (timerCond and 150 or 0) - (dededeCond and 100 or 0)
+		local heightDist = dededeCond and 100 or 50
 		gLakituState.focus.x = math.lerp(gLakituState.focus.x, m.pos.x, 0.5)
-		--gLakituState.focus.y = math.lerp(gLakituState.focus.y, m.pos.y + 125 - heightDist, 0.5)
-		gLakituState.focus.y = math.lerp(gLakituState.focus.y, m.pos.y + 75 + (dededeCond and 100 or 50), 0.5)
+		gLakituState.focus.y = math.lerp(gLakituState.focus.y, m.pos.y + 75 + heightDist, 0.5)
 		gLakituState.focus.z = math.lerp(gLakituState.focus.z, m.pos.z, 0.5)
 
 		gLakituState.pos.x = math.lerp(gLakituState.pos.x, m.pos.x + sins(m.faceAngle.y) * distance, 0.25)
-		--gLakituState.pos.y = math.lerp(gLakituState.pos.y, m.pos.y + 225 - heightDist, 0.25)
-		gLakituState.pos.y = math.lerp(gLakituState.pos.y, m.pos.y + (timerCond and 0 or 175) + (dededeCond and 100 or 50), 0.25)
+		gLakituState.pos.y = math.lerp(gLakituState.pos.y, m.pos.y + (timerCond and 0 or 175) + heightDist, 0.25)
 		gLakituState.pos.z = math.lerp(gLakituState.pos.z, m.pos.z + coss(m.faceAngle.y) * distance, 0.25)
 
-		set_override_fov(math.lerp(get_current_fov(), timerCond and 75 or 45, 0.25))
+		local lastBeatCond = m.actionTimer >= KIRBY_DANCE_ZOOM_IN - 11 and m.actionTimer < KIRBY_DANCE_ZOOM_IN
+		local fovValue = lastBeatCond and 60 or (timerCond and 75 or 45)
+		set_override_fov(math.lerp(get_current_fov(), fovValue, 0.125))
 
 		if m.actionTimer == KIRBY_DANCE_ZOOM_IN - 42 and not dededeCond then
 			spawn_sync_object(id_bhvCelebrationStar, E_MODEL_BOWSER_KEY, m.marioObj.oPosX, m.marioObj.oPosY, m.marioObj.oPosZ, function (o) o.parentObj = m.marioObj end)

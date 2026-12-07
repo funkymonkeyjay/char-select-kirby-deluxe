@@ -509,6 +509,7 @@ dededeAnims = {
 			end
 			return MARIO_MOUTH_NORMAL
 		end, 
+		[CHAR_ANIM_GRAB_BOWSER] = MARIO_MOUTH_HAPPY, 
 	},
 	eyes = {
 		[charSelect.CS_ANIM_MENU] = function (m, frame)
@@ -696,6 +697,7 @@ dededeAnims = {
 			end
 			return MARIO_EYES_BLINK
 		end, 
+		[CHAR_ANIM_GRAB_BOWSER] = MARIO_EYES_ANGRY, 
 	}, 
 	hands = {
 		[charSelect.CS_ANIM_MENU] = MARIO_HAND_PEACE_SIGN, 
