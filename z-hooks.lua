@@ -99,6 +99,9 @@ if charSelect then
 			play_kirby_sound(KIRBY_LAND_SOUND, m.pos, 0.125)
 		end
 
+		-- gCurrLevelNum == LEVEL_BOWSER_1 || gCurrLevelNum == LEVEL_BOWSER_2
+		local currLevel = gNetworkPlayers[m.playerIndex].currLevelNum
+		if incomingAction == ACT_STAR_DANCE_EXIT and (currLevel == LEVEL_BOWSER_1 or currLevel == LEVEL_BOWSER_2) then return ACT_KIRBY_DANCE_KEY end
 		if incomingAction == ACT_JUMBO_STAR_CUTSCENE then return ACT_KIRBY_JUMBO_STAR end
 		if (incomingAction == ACT_PULLING_DOOR or incomingAction == ACT_PUSHING_DOOR) and gPlayerSyncTable[idx].kirbyMouthCounter_JJJ < 0 then
 			return 1
@@ -661,17 +664,17 @@ if charSelect then
 	hook_event(HOOK_MARIO_UPDATE, function (m)
 		local idx = m.playerIndex
 		
+		local modelId = charSelect.character_get_current_number(idx)
 		if idx == 0 and not (m.action == ACT_CREDITS_CUTSCENE or m.action == ACT_END_WAVING_CUTSCENE) then
-			local currChar = charSelect.character_get_current_number()
-			if currChar == kirbyCharID then
+			if modelId == kirbyCharID then
 				if gPlayerSyncTable[0].hasAddedHatFromKirby_JJJ and (m.flags & MARIO_CAP_ON_HEAD) == 0 then
 					m.flags = MARIO_CAP_ON_HEAD | MARIO_NORMAL_CAP
 					m.cap = MARIO_CAP_ON_HEAD
 					gPlayerSyncTable[0].hasAddedHatFromKirby_JJJ = false
 				end
-			elseif currChar == dededeCharID then
+			elseif modelId == dededeCharID then
 				-- For removing sound effects in Dedede's exit land.
-				if currChar == dededeCharID and m.marioObj.header.gfx.animInfo.animID == CHAR_ANIM_TAKE_CAP_OFF_THEN_ON then
+				if m.marioObj.header.gfx.animInfo.animID == CHAR_ANIM_TAKE_CAP_OFF_THEN_ON then
 					m.actionState = 2
 				end
 			else
@@ -682,11 +685,17 @@ if charSelect then
 		if m.action == ACT_KIRBY_INHALE and m.actionTimer <= 1 then
 			spawn_sync_object(id_bhvKirbyInhale_JJJ, E_MODEL_KIRBY_VORTEX, m.pos.x, m.pos.y + 25, m.pos.z, function(o) o.parentObj = m.marioObj end)
 		end
-
-		local modelId = charSelect.character_get_current_number(idx)
-		if modelId == kirbyCharID or modelId == dededeCharID then -- TODO: Is it possible to know whether or not a player has movesets disabled based on their m.playerIndex?
-			--djui_chat_message_create(tostring(m.action) .. " " .. ACT_BUBBLED)
-			if m.health < 0x100 and m.action ~= ACT_KIRBY_DEATH and m.action ~= ACT_BUBBLED and m.healCounter <= 0 then
+		
+		if modelId == kirbyCharID or modelId == dededeCharID then
+			-- Same code from Splatidols 64, with minor tweaks.
+			local nearestCourseExitKey = obj_get_nearest_object_with_behavior_id(m.marioObj, id_bhvBowserKeyCourseExit)
+			if nearestCourseExitKey and (nearestCourseExitKey.oPosX == m.pos.x and nearestCourseExitKey.oPosY == m.pos.y and nearestCourseExitKey.oPosZ == m.pos.z) and m.marioObj.header.gfx.animInfo.animID == CHAR_ANIM_THROW_CATCH_KEY then
+				m.actionState = 2
+				m.area.camera.cutscene = 0
+				obj_mark_for_deletion(nearestCourseExitKey)
+			end
+		
+			if not isMovesetOff() and m.health < 0x100 and m.action ~= ACT_KIRBY_DEATH and m.action ~= ACT_BUBBLED and m.healCounter <= 0 then
 				return set_mario_action(m, ACT_KIRBY_DEATH, 0)
 			end
 		

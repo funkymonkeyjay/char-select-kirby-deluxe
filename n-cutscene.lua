@@ -97,15 +97,83 @@ function act_kirby_powerup(m)
 		disable_time_stop()
 	end
 end
-
 hook_mario_action(ACT_KIRBY_POWERUP, act_kirby_powerup)
 
--- GRAND STAR ENDING CUTSCENE
-ACT_KIRBY_JUMBO_STAR = allocate_mario_action(ACT_FLAG_AIR | ACT_FLAG_INTANGIBLE)
+-- KIRBY DANCE CUTSCENE FOR KEY GET
+ACT_KIRBY_DANCE_KEY = allocate_mario_action(ACT_FLAG_STATIONARY | ACT_FLAG_INTANGIBLE)
 
 local function SEQUENCE_ARGS(priority, seqId)
     return ((priority << 8) | seqId)
 end
+
+local KIRBY_DANCE_START_MUS =   72 -- frame where the dance starts
+local KIRBY_DANCE_END =         237 -- frame that initializes the warp exit (end of anim)
+local KIRBY_DANCE_ZOOM_IN =     229 -- frame that kirby does the pose on
+local KIRBY_DANCE_RESET_TIMER = 268 -- last frame of the action before being warped (check djui_chat_message_create)
+function act_kirby_dance_key(m)
+	set_character_animation(m, CHAR_ANIM_KIRBY_DANCE_KEY)
+
+	m.actionTimer = m.actionTimer + 1
+	if m.actionTimer == 1 and m.playerIndex == 0 then
+		camera_freeze()
+		disable_background_sound()
+		if (m.health >> 8) < 8 then
+			play_sound(SOUND_GENERAL_HEART_SPIN, m.marioObj.header.gfx.cameraToObject)
+			m.healCounter = 31
+		end
+	end
+	if m.actionTimer == KIRBY_DANCE_START_MUS then play_music(SEQ_PLAYER_ENV, SEQUENCE_ARGS(15, SEQ_KIRBY_DANCE), 0) end
+
+	local dededeCond = charSelect.character_get_current_number(m.playerIndex) == dededeCharID
+	if m.playerIndex == 0 then
+		local timerCond = m.actionTimer >= KIRBY_DANCE_ZOOM_IN
+		local distance = (timerCond and 300 or 700) + (dededeCond and 100 or 0)
+		local heightDist = (timerCond and 150 or 0) - (dededeCond and 100 or 0)
+		gLakituState.focus.x = math.lerp(gLakituState.focus.x, m.pos.x, 0.5)
+		--gLakituState.focus.y = math.lerp(gLakituState.focus.y, m.pos.y + 125 - heightDist, 0.5)
+		gLakituState.focus.y = math.lerp(gLakituState.focus.y, m.pos.y + 75 + (dededeCond and 100 or 50), 0.5)
+		gLakituState.focus.z = math.lerp(gLakituState.focus.z, m.pos.z, 0.5)
+
+		gLakituState.pos.x = math.lerp(gLakituState.pos.x, m.pos.x + sins(m.faceAngle.y) * distance, 0.25)
+		--gLakituState.pos.y = math.lerp(gLakituState.pos.y, m.pos.y + 225 - heightDist, 0.25)
+		gLakituState.pos.y = math.lerp(gLakituState.pos.y, m.pos.y + (timerCond and 0 or 175) + (dededeCond and 100 or 50), 0.25)
+		gLakituState.pos.z = math.lerp(gLakituState.pos.z, m.pos.z + coss(m.faceAngle.y) * distance, 0.25)
+
+		set_override_fov(math.lerp(get_current_fov(), timerCond and 75 or 45, 0.25))
+
+		if m.actionTimer == KIRBY_DANCE_ZOOM_IN - 42 and not dededeCond then
+			spawn_sync_object(id_bhvCelebrationStar, E_MODEL_BOWSER_KEY, m.marioObj.oPosX, m.marioObj.oPosY, m.marioObj.oPosZ, function (o) o.parentObj = m.marioObj end)
+		end
+	end
+
+	if m.actionTimer == KIRBY_DANCE_ZOOM_IN then
+		play_character_sound(m, CHAR_SOUND_HERE_WE_GO)
+		for i = 1, 10 do
+			spawn_non_sync_object(id_bhvBreakBoxTriangle, E_MODEL_CARTOON_STAR, m.pos.x, m.pos.y + 75, m.pos.z, function (o) 
+				o.oAnimState = 3
+				o.oPosY = o.oPosY + 50
+				o.oMoveAngleYaw = random_u16()
+				o.oFaceAngleYaw = o.oMoveAngleYaw
+				o.oFaceAnglePitch = random_u16()
+				o.oVelY = random_f32_around_zero(20)
+				o.oAngleVelPitch = 0x80 * (random_float() + 50)
+				o.oForwardVel = 15
+				obj_scale(o, 0.1)
+			end)
+		end
+	end
+
+	if m.actionTimer >= KIRBY_DANCE_END then
+		if m.actionTimer == KIRBY_DANCE_END then level_trigger_warp(m, WARP_OP_STAR_EXIT) end
+		if m.actionTimer == KIRBY_DANCE_RESET_TIMER and m.playerIndex == 0 then camera_unfreeze(); set_override_fov(0) end
+	end
+
+	stop_and_set_height_to_floor(m)
+end
+hook_mario_action(ACT_KIRBY_DANCE_KEY, act_kirby_dance_key)
+
+-- GRAND STAR ENDING CUTSCENE
+ACT_KIRBY_JUMBO_STAR = allocate_mario_action(ACT_FLAG_AIR | ACT_FLAG_INTANGIBLE)
 
 local function jumboStarCameraBeginning(m)
 	if m.playerIndex ~= 0 then return end
@@ -465,7 +533,6 @@ hook_event(HOOK_UPDATE, function()
 		nearestBowser.oHealth = 1
 	end
 	if (gMarioStates[0].controller.buttonPressed & Y_BUTTON) ~= 0 then
-		djui_chat_message_create("go to hell!")
 		level_trigger_warp(gMarioStates[0], WARP_OP_CREDITS_START)
 	end
 end)

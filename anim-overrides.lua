@@ -20,20 +20,21 @@ CHAR_ANIM_KIRBY_ABOVE_WATER_IDLE = CHAR_ANIM_MAX + 19933
 CHAR_ANIM_KIRBY_ABOVE_WATER_MOVE = CHAR_ANIM_MAX + 19934
 CHAR_ANIM_KIRBY_IN_WATER_MOVE =    CHAR_ANIM_MAX + 19935
 CHAR_ANIM_KIRBY_IN_WATER_FLUTTER = CHAR_ANIM_MAX + 19936
+CHAR_ANIM_KIRBY_DANCE_KEY =        CHAR_ANIM_MAX + 19937
 
-CHAR_ANIM_DEDEDE_SPIN =            CHAR_ANIM_MAX + 19937
-CHAR_ANIM_DEDEDE_FULL_IDLE =       CHAR_ANIM_MAX + 19938
-CHAR_ANIM_DEDEDE_FULL_MOVE_LEFT =  CHAR_ANIM_MAX + 19939
-CHAR_ANIM_DEDEDE_FULL_MOVE_RIGHT = CHAR_ANIM_MAX + 19940
-CHAR_ANIM_DEDEDE_HAMMER_AIR =      CHAR_ANIM_MAX + 19941
-CHAR_ANIM_DEDEDE_JUMP_START =      CHAR_ANIM_MAX + 19942
-CHAR_ANIM_DEDEDE_JUMP =            CHAR_ANIM_MAX + 19943
-CHAR_ANIM_DEDEDE_JUMP_LAND =       CHAR_ANIM_MAX + 19944
-CHAR_ANIM_DEDEDE_DIZZY =           CHAR_ANIM_MAX + 19945
-CHAR_ANIM_DEDEDE_HAMMER_UP =       CHAR_ANIM_MAX + 19946
-CHAR_ANIM_DEDEDE_HAMMER_DOWN =     CHAR_ANIM_MAX + 19947
-CHAR_ANIM_DEDEDE_GORDO =           CHAR_ANIM_MAX + 19948
-CHAR_ANIM_DEDEDE_GORDO_FLIP =      CHAR_ANIM_MAX + 19949
+CHAR_ANIM_DEDEDE_SPIN =            CHAR_ANIM_MAX + 19938
+CHAR_ANIM_DEDEDE_FULL_IDLE =       CHAR_ANIM_MAX + 19939
+CHAR_ANIM_DEDEDE_FULL_MOVE_LEFT =  CHAR_ANIM_MAX + 19940
+CHAR_ANIM_DEDEDE_FULL_MOVE_RIGHT = CHAR_ANIM_MAX + 19941
+CHAR_ANIM_DEDEDE_HAMMER_AIR =      CHAR_ANIM_MAX + 19942
+CHAR_ANIM_DEDEDE_JUMP_START =      CHAR_ANIM_MAX + 19943
+CHAR_ANIM_DEDEDE_JUMP =            CHAR_ANIM_MAX + 19944
+CHAR_ANIM_DEDEDE_JUMP_LAND =       CHAR_ANIM_MAX + 19945
+CHAR_ANIM_DEDEDE_DIZZY =           CHAR_ANIM_MAX + 19946
+CHAR_ANIM_DEDEDE_HAMMER_UP =       CHAR_ANIM_MAX + 19947
+CHAR_ANIM_DEDEDE_HAMMER_DOWN =     CHAR_ANIM_MAX + 19948
+CHAR_ANIM_DEDEDE_GORDO =           CHAR_ANIM_MAX + 19949
+CHAR_ANIM_DEDEDE_GORDO_FLIP =      CHAR_ANIM_MAX + 19950
 
 isMetalRoll = false
 
@@ -154,6 +155,14 @@ kirbyAnims = {
 		[CHAR_ANIM_CREDITS_LOWER_HAND] = MARIO_MOUTH_OPEN, 
 		[CHAR_ANIM_CREDITS_START_WALK_LOOK_UP] = function (m, frame) return frame > 20 and MARIO_MOUTH_HAPPY or MARIO_MOUTH_NORMAL end, 
 		[CHAR_ANIM_CREDITS_LOOK_BACK_THEN_RUN] = function (m, frame) return frame > 14 and MARIO_MOUTH_HAPPY or MARIO_MOUTH_OPEN end, 
+		[CHAR_ANIM_KIRBY_DANCE_KEY] = function (m, frame)
+			if (frame >= 7 and frame <= 60)   or (frame >= 81 and frame < 103)  or (frame > 114 and frame < 121)
+			or (frame >= 124 and frame < 133) or (frame >= 139 and frame < 147) or (frame >= 165 and frame < 175)
+			or (frame >= 180 and frame < 187) or (frame >= 216 and frame < 187) or frame >= 227 then
+				return MARIO_MOUTH_HAPPY
+			end
+			return MARIO_MOUTH_SMILE
+		end, 
 	}, 
 	eyes = {
 		[CHAR_ANIM_FINAL_BOWSER_RAISE_HAND_SPIN] = function (m, frame) if frame > 62 and frame < 99 then return MARIO_EYES_CLOSED_INTENSE end return MARIO_EYES_BLINK end, 
@@ -239,6 +248,12 @@ kirbyAnims = {
 		[CHAR_ANIM_CREDITS_LOOK_UP] = function (m, frame) if m.actionTimer >= 75 and m.actionArg == 8 then return MARIO_EYES_CLOSED_INTENSE end return MARIO_EYES_BLINK end, 
 		[CHAR_ANIM_CREDITS_START_WALK_LOOK_UP] = MARIO_EYES_CLOSED, 
 		[CHAR_ANIM_CREDITS_LOOK_BACK_THEN_RUN] = function (m, frame) return frame > 14 and MARIO_EYES_CLOSED_INTENSE or MARIO_EYES_SHOCKED end, 
+		[CHAR_ANIM_KIRBY_DANCE_KEY] = function (m, frame)
+			if (frame >= 91 and frame < 98) or (frame >= 154 and frame < 177) or (frame >= 206 and frame < 223) then
+				return MARIO_EYES_CLOSED_INTENSE
+			end 
+			return MARIO_EYES_BLINK
+		end, 
 	}, 
 	anims = {
 		[CHAR_ANIM_SINGLE_JUMP] = function (m, frame) return determineFatAnim(m, "JUMP") end, 
@@ -315,17 +330,9 @@ kirbyAnims = {
 		[CHAR_ANIM_CREDITS_RETURN_FROM_LOOK_UP] = "KIRBY_LAND", 
 		[CHAR_ANIM_CREDITS_START_WALK_LOOK_UP] = "KIRBY_ENDING_WALK1", 
 		[CHAR_ANIM_CREDITS_LOOK_BACK_THEN_RUN] = "KIRBY_ENDING_WALK2", 
+		[CHAR_ANIM_KIRBY_DANCE_KEY] = "KIRBY_DANCE_KEY", 
 	}, 
 }
-
-function action_value_to_string(action)
-    for k, v in pairs(_G) do
-        if v == action then
-            return k
-        end
-    end
-    return tostring(action)
-end
 
 dededeAnims = {
 	mouth = {
@@ -493,6 +500,15 @@ dededeAnims = {
 		[CHAR_ANIM_CREDITS_START_WALK_LOOK_UP] = MARIO_MOUTH_FROWN, 
 		[CHAR_ANIM_CREDITS_LOOK_BACK_THEN_RUN] = MARIO_MOUTH_FROWN, 
 		[CHAR_ANIM_RELEASE_BOWSER] = MARIO_MOUTH_FROWN, 
+		[CHAR_ANIM_KIRBY_DANCE_KEY] = function (m, frame)
+			if (frame >= 7 and frame < 82)    or (frame >= 87 and frame < 91)   or (frame >= 116 and frame < 125) or (frame >= 180 and frame < 188)
+			or (frame >= 199 and frame < 206) or (frame >= 216 and frame < 220) or frame >= 227 then
+				return MARIO_MOUTH_SMILE
+			elseif (frame >= 136 and frame < 146) or (frame >= 206 and frame < 216) then
+				return MARIO_MOUTH_HAPPY
+			end
+			return MARIO_MOUTH_NORMAL
+		end, 
 	},
 	eyes = {
 		[charSelect.CS_ANIM_MENU] = function (m, frame)
@@ -668,6 +684,18 @@ dededeAnims = {
 		[CHAR_ANIM_CREDITS_START_WALK_LOOK_UP] = function (m, frame) return frame >= 8 and MARIO_EYES_LOOK_RIGHT or MARIO_EYES_BLINK end, 
 		[CHAR_ANIM_CREDITS_LOOK_BACK_THEN_RUN] = MARIO_EYES_HALF_CLOSED, 
 		[CHAR_ANIM_RELEASE_BOWSER] = MARIO_EYES_CLOSED_INTENSE, 
+		[CHAR_ANIM_KIRBY_DANCE_KEY] = function (m, frame)
+			if frame >= 7 and frame < 60 then
+				return MARIO_EYES_ANGRY
+			elseif (frame >= 103 and frame < 107) or (frame >= 208 and frame < 214) then
+				return MARIO_EYES_CLOSED_INTENSE
+			elseif (frame >= 118 and frame < 122) or (frame >= 136 and frame < 143) then
+				return MARIO_EYES_LOOK_UP
+			elseif frame >= 226 then
+				return MARIO_EYES_LOOK_RIGHT
+			end
+			return MARIO_EYES_BLINK
+		end, 
 	}, 
 	hands = {
 		[charSelect.CS_ANIM_MENU] = MARIO_HAND_PEACE_SIGN, 
@@ -779,5 +807,6 @@ dededeAnims = {
 		[CHAR_ANIM_CREDITS_PEACE_SIGN] = "DEDEDE_ENDING_PEACE",
 		[CHAR_ANIM_CREDITS_START_WALK_LOOK_UP] = "DEDEDE_ENDING_WALK1", 
 		[CHAR_ANIM_CREDITS_LOOK_BACK_THEN_RUN] = "DEDEDE_ENDING_WALK2", 
+		[CHAR_ANIM_KIRBY_DANCE_KEY] = "DEDEDE_DANCE_KEY", 
 	},
 }

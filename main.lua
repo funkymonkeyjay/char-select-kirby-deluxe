@@ -347,6 +347,9 @@ smlua_audio_utils_replace_sequence(SEQ_KIRBY_CREDITS, 0x2A, 100, "mus_credits")
 charSelect.character_add_sequence_replacement(kirbyCharID, SEQ_EVENT_CUTSCENE_CREDITS, SEQ_KIRBY_CREDITS)
 charSelect.character_add_sequence_replacement(dededeCharID, SEQ_EVENT_CUTSCENE_CREDITS, SEQ_KIRBY_CREDITS)
 
+SEQ_KIRBY_DANCE = smlua_audio_utils_allocate_sequence()
+smlua_audio_utils_replace_sequence(SEQ_KIRBY_DANCE, 0x2A, 100, "mus_dance")
+
 -- OBJECT REPLACEMENTS
 local TEX_BUTTERFLY = get_texture_info("KirbyDX_ButterflyTex")
 charSelect.character_add_texture_replacement(kirbyCharID, "butterfly_seg3_texture_030043A8", TEX_BUTTERFLY)

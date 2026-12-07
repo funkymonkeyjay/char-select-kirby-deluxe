@@ -1,4 +1,4 @@
-if incompatibilityCond then return 0 end
+-- OLD KIRBY ANIMATIONS FROM THE PREVIOUS VERSIONS.
 
 smlua_anim_util_register_animation('KIRBY_JUMP', 257, 0, 0, 0, 23, { 
 	0, 170, 0, 0, 0, 0, 0, 0, 0, 
