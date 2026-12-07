@@ -263,7 +263,8 @@ charSelect.character_add_graffiti(kirbyCharID, TEX_GRAFFITI_KIRBY)
 charSelect.character_set_category(kirbyCharID, "Kirby", true)
 
 -- KING DEDEDE --
-E_MODEL_DEDEDE = smlua_model_util_get_id("dedede_geo")
+E_MODEL_DEDEDE =     smlua_model_util_get_id("dedede_geo")
+E_MODEL_DEDEDE_K64 = smlua_model_util_get_id("dedede_k64_geo")
 
 local TEX_GRAFFITI_DEDEDE = get_texture_info("KirbyDX_DededeGraffiti")
 local TEX_DEDEDE_LIFE_ICON = get_texture_info("KirbyDX_IconDDD") 
@@ -292,8 +293,8 @@ local DEDEDE_PALETTES = {
 }
 
 for i = 1, #DEDEDE_PALETTES do
-	charSelect.character_add_palette_preset(E_MODEL_DEDEDE, DEDEDE_PALETTES[i], DEDEDE_PALETTES[i].name)
-	--charSelect.character_add_palette_preset(E_MODEL_KIRBY_RETRO, KIRBY_PALETTES[i], KIRBY_PALETTES[i].name)
+	charSelect.character_add_palette_preset(E_MODEL_DEDEDE,     DEDEDE_PALETTES[i], DEDEDE_PALETTES[i].name)
+	charSelect.character_add_palette_preset(E_MODEL_DEDEDE_K64, DEDEDE_PALETTES[i], DEDEDE_PALETTES[i].name)
 end
 
 local DEDEDE_HEALTHMETER = {
@@ -315,9 +316,16 @@ dededeCharID = charSelect.character_add("King Dedede", "The self-proclaimed king
 charSelect.character_add_health_meter(dededeCharID, DEDEDE_HEALTHMETER)
 charSelect.character_set_nickname(dededeCharID, "Dedede")
 
+dededeK64CosID = charSelect.character_add_costume(dededeCharID, "Dedede (Kirby 64)", "The reluctant hero is here! After getting possessed for the 2nd time, the king takes initiative and leads the effort to stop the Dark Matter from taking ov- ... Huh? That's not how the story goes? Oh well.", "@funkymonkeyjay", "0089FF", E_MODEL_DEDEDE_K64, CT_MARIO, TEX_DEDEDE_LIFE_ICON, 1.6)
+charSelect.character_add_costume_health_meter(dededeCharID, dededeK64CosID, DEDEDE_HEALTHMETER)
+
 charSelect.character_add_caps(E_MODEL_DEDEDE, dededeCaps)
 charSelect.character_add_voice(E_MODEL_DEDEDE, DEDEDE_VOICETABLE)
 charSelect.character_add_animations(E_MODEL_DEDEDE, dededeAnims.anims, dededeAnims.eyes, dededeAnims.hands)
+
+charSelect.character_add_caps(E_MODEL_DEDEDE_K64, dededeCaps)
+charSelect.character_add_voice(E_MODEL_DEDEDE_K64, DEDEDE_VOICETABLE)
+charSelect.character_add_animations(E_MODEL_DEDEDE_K64, dededeAnims.anims, dededeAnims.eyes, dededeAnims.hands)
 
 charSelect.character_add_menu_instrumental(dededeCharID, KIRBY_MENU_THEME)
 charSelect.character_add_graffiti(dededeCharID, TEX_GRAFFITI_DEDEDE)

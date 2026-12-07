@@ -1,18 +1,6 @@
 -- working variables for physbones
 local physBoneMem
 
---[[
-local function init_physbone_memory()
-    physBoneMem = {}
-    setmetatable(physBoneMem, {
-        __call = function(t, o, i)
-            t[o] = t[o] or {}
-            t[o][i] = t[o][i] or { prevPos = gVec3fZero(), prevYaw = 0, prevPitch = 0, yaw = 0, pitch = 0 }
-            return t[o][i]
-        end
-    })
-end
-]]
 local function init_physbone_memory()
     physBoneMem = {}
     setmetatable(physBoneMem, {
@@ -26,13 +14,12 @@ local function init_physbone_memory()
                 pitch = 0,
                 yawVel = 0,
                 pitchVel = 0,
-                prevYaw = 0, 
-                prevPitch = 0,
             }
             return t[o][i]
         end
     })
 end
+
 local function clean_physbone_memory(o)
     physBoneMem[o] = nil
 end
@@ -55,11 +42,6 @@ if not _G.physBoneInit then
 
     _G.physBoneInit = true
 end
-
-local function clean_physbone_memory(o)
-    physBoneMem[o] = nil
-end
-hook_event(HOOK_ON_OBJECT_UNLOAD, clean_physbone_memory)
 
 -- initialize a physbone entry for a character model. fields left `nil` will use their default value.
 ---@param modelId ModelExtendedId|integer
@@ -146,16 +128,16 @@ function geo_physbone_chain(node, matStackIndex)
 
     local rootYaw, rootPitch = yaw_pitch(mtx)
 
-    local yawDiff = s16(rootYaw - mem.prevRootYaw) * mtx.m01
+    local yawDiff = s16(rootYaw - (mem.prevRootYaw or 0)) * mtx.m01
         - (vec3f_dot(posDelta, { x = mtx.m20, y = mtx.m21, z = mtx.m22 }) * 0x40)
-    local pitchDiff = s16(rootPitch - mem.prevRootPitch)
+    local pitchDiff = s16(rootPitch - (mem.prevRootPitch or 0))
         + (vec3f_dot(posDelta, { x = mtx.m00, y = mtx.m01, z = mtx.m02 }) * 0x40) + (posDelta.y * 0x10)
 
     local yaw = mem.yaw - yawDiff
     local pitch = mem.pitch - pitchDiff
-    yaw = clamp(approach_s16_symmetric(yaw, 0, abs(yaw) * data.pull), -data.yawLimit,
+    yaw = math.clamp(approach_s16_symmetric(yaw, 0, abs(yaw) * data.pull), -data.yawLimit,
         data.yawLimit)
-    pitch = clamp(approach_s16_symmetric(pitch, 0, abs(pitch) * data.pull), -data.pitchLimit,
+    pitch = math.clamp(approach_s16_symmetric(pitch, 0, abs(pitch) * data.pull), -data.pitchLimit,
         data.pitchLimit)
 
     mem.yaw = yaw
@@ -261,8 +243,8 @@ function geo_physbone_chain_spring(node, matStackIndex)
             mem.pitchVel = mem.pitchVel * 0.9
         end
 
-        yaw = clamp(yaw + mem.yawVel, -data.yawLimit, data.yawLimit)
-        pitch = clamp(pitch + mem.pitchVel, -data.pitchLimit, data.pitchLimit)
+        yaw = math.clamp(yaw + mem.yawVel, -data.yawLimit, data.yawLimit)
+        pitch = math.clamp(pitch + mem.pitchVel, -data.pitchLimit, data.pitchLimit)
 
         mem.yaw = yaw
         mem.pitch = pitch
