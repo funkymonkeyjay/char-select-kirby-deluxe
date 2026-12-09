@@ -357,7 +357,7 @@ if charSelect then
 	
 	function kirby_remove_ability(m)
 		-- TODO: Spawn Copy Ability Essence
-		if m.playerIndex ~= 0 then return end
+		--if m.playerIndex ~= 0 then return end
 		if gPlayerSyncTable[m.playerIndex].kirbyCopyAbility_JJJ ~= 0 then
 			gPlayerSyncTable[m.playerIndex].kirbyIsAbilityAction = false
 			if not (charSelect.is_menu_open() or m.action == ACT_KIRBY_HELLO) then
@@ -368,6 +368,7 @@ if charSelect then
 				end
 			end
 			play_kirby_sound(KIRBY_SOUND_REMOVE, m.pos, 0.75)
+			m.particleFlags = m.particleFlags | PARTICLE_SPARKLES
 			for i = 1, 10 do
 				spawn_non_sync_object(id_bhvBreakBoxTriangle, E_MODEL_SPARKLES, m.pos.x, m.pos.y, m.pos.z, function (o) 
 					o.oAnimState = 3
@@ -382,16 +383,15 @@ if charSelect then
 				end)
 			end
 			spawn_sync_object(id_bhvKirbyAbilityStar_JJJ, E_MODEL_ABILITY_STAR, m.pos.x, m.pos.y, m.pos.z, function (o)
-				o.parentObj = m.marioObj
+				o.oMoveAngleYaw = m.marioObj.oMoveAngleYaw
 				o.oBehParams = gPlayerSyncTable[m.playerIndex].kirbyCopyAbility_JJJ
 			end)
 		end
 		gPlayerSyncTable[m.playerIndex].kirbyCopyAbility_JJJ = 0
-
-		--if m.playerIndex == 0 then
+		if m.playerIndex == 0 then
 			charSelect.character_edit(kirbyCharID, nil, nil, nil, nil, E_MODEL_KIRBY)
 			charSelect.character_edit_costume(kirbyCharID, 2, nil, nil, nil, nil, E_MODEL_KIRBY)
-		--end
+		end
 	end
 
 	local hasBowserSwingSound = false
@@ -671,14 +671,14 @@ if charSelect then
 	local capList = {{id_bhvWingCap, kirbyCaps.wing, KIRBY_COPY_ANGEL}, {id_bhvMetalCap, kirbyCaps.metal, KIRBY_COPY_STEEL}, {id_bhvVanishCap, kirbyCaps.normal, KIRBY_COPY_GHOST}}
 	hook_event(HOOK_UPDATE, function ()
 		local m = gMarioStates[0]
-		if charSelect.character_get_current_number() ~= kirbyCharID or m.playerIndex ~= 0 then return end
 		for i = 1, #capList do
 			local currCap = capList[i]
 			local bID, mID, cID = currCap[1], currCap[2], currCap[3]
 			local o = obj_get_first_with_behavior_id(bID)
 			while o do
 				if not is_moveset_off() and obj_get_model_id_extended(o) == mID then
-					spawn_sync_object(id_bhvKirbyAbilityStar_JJJ, E_MODEL_ABILITY_STAR, o.oPosX, o.oPosY, o.oPosZ, function (o) o.parentObj = m.marioObj; o.oBehParams = cID end)
+					--spawn_sync_object(id_bhvKirbyAbilityStar_JJJ, E_MODEL_ABILITY_STAR, o.oPosX, o.oPosY, o.oPosZ, function (o) o.parentObj = m.marioObj; o.oBehParams = cID end)
+					spawn_sync_object(id_bhvKirbyAbilityStar_JJJ, E_MODEL_ABILITY_STAR, o.oPosX, o.oPosY, o.oPosZ, function (o) o.oMoveAngleYaw = m.marioObj.oMoveAngleYaw; o.oBehParams = cID end)
 					obj_mark_for_deletion(o)
 				end
 				o = obj_get_next_with_same_behavior_id(o)

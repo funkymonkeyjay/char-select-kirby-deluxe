@@ -226,12 +226,12 @@ Texture dedede_k64_Dedede_Obi_2_ia8[] = {
 	#include "actors/dedede_k64/Dedede_Obi_2.ia8.inc.c"
 };
 
-Texture dedede_k64_Dedede_Lips_ci4[] = {
-	#include "actors/dedede_k64/Dedede_Lips.ci4.inc.c"
+Texture dedede_k64_Dedede_Lips__Alt__ci4[] = {
+	#include "actors/dedede_k64/Dedede_Lips__Alt_.ci4.inc.c"
 };
 
-Texture dedede_k64_Dedede_Lips_pal_rgba16[] = {
-	#include "actors/dedede_k64/Dedede_Lips.rgba16.pal"
+Texture dedede_k64_Dedede_Lips__Alt__pal_rgba16[] = {
+	#include "actors/dedede_k64/Dedede_Lips__Alt_.rgba16.pal"
 };
 
 Texture dedede_k64_Dedede_Lips__Smile__ci8[] = {
@@ -5844,10 +5844,10 @@ Gfx mat_dedede_k64_Beak_Normal[] = {
 	gsDPSetAlphaDither(G_AD_NOISE),
 	gsDPSetTextureLUT(G_TT_RGBA16),
 	gsSPTexture(65535, 65535, 0, 0, 1),
-	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, dedede_k64_Dedede_Lips_pal_rgba16),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, dedede_k64_Dedede_Lips__Alt__pal_rgba16),
 	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
 	gsDPLoadTLUTCmd(5, 2),
-	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_16b, 1, dedede_k64_Dedede_Lips_ci4),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_16b, 1, dedede_k64_Dedede_Lips__Alt__ci4),
 	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_16b, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
 	gsDPLoadBlock(7, 0, 0, 127, 1024),
 	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_4b, 2, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 4, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),

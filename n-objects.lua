@@ -354,15 +354,9 @@ local function bhv_kirby_ability_star_init(o)
 
     cur_obj_scale(1.1875)
 
-    local m = get_mario_state_from_object(o.parentObj)
-    if m then
-        o.oMoveAngleYaw = m.marioObj.oMoveAngleYaw
-        smlua_anim_util_set_animation(o, "ANIM_KIRBY_CAP_LOOP")
-        obj_set_billboard(o)
-    else
-        obj_mark_for_deletion(o)
-    end
-
+    smlua_anim_util_set_animation(o, "ANIM_KIRBY_CAP_LOOP")
+    obj_set_billboard(o)
+    network_init_object(o, true, nil)
 end
 
 local function bhv_kirby_ability_star_loop(o)
