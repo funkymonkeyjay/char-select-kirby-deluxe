@@ -62,7 +62,7 @@ local function puffHazardSurface(m, type) -- Hacky bugfix for quicksand death on
 		return false
 	end
 	if type == HAZARD_TYPE_LAVA_FLOOR then
-		if (m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA) or (not isMovesetOff() and m.invincTimer > 0) then
+		if (m.action == ACT_KIRBY_HURT_BACKWARD or m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_LAVA) or (not is_moveset_off() and m.invincTimer > 0) then
 			return false
 		elseif m.invincTimer <= 0 then
 			m.hurtCounter = m.hurtCounter + 12

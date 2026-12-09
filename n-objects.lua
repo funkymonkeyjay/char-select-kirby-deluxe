@@ -216,11 +216,11 @@ local function bhv_kirby_star_loop(o)
                              and (o.oInteractionSubtype & INT_SUBTYPE_DELAY_INVINCIBILITY) == 0 then
                                 hasAttacked = 1
                                 determine_knockback_action_jjj(m, o)
-                                play_kirby_sound(KIRBY_HIT_SOUND, o.header.gfx.pos, 0.5)
+                                play_kirby_sound(KIRBY_SOUND_HIT, o.header.gfx.pos, 0.5)
                             end
                         end
                     elseif obj_has_behavior_id(oHit, id_bhvMrI) == 1 then
-                        play_kirby_sound(KIRBY_HIT_SOUND, o.header.gfx.pos, 0.5)
+                        play_kirby_sound(KIRBY_SOUND_HIT, o.header.gfx.pos, 0.5)
                         oHit.oAction = 3
                         hasAttacked = 1
                         break
@@ -236,7 +236,7 @@ local function bhv_kirby_star_loop(o)
                                     hasAttacked = 2
                                 end
                                 oHit.oInteractStatus = oHit.oInteractStatus | INT_STATUS_WAS_ATTACKED | INT_STATUS_INTERACTED | INT_STATUS_TOUCHED_BOB_OMB | ATTACK_PUNCH
-                                play_kirby_sound(KIRBY_HIT_SOUND, o.header.gfx.pos, 0.5)
+                                play_kirby_sound(KIRBY_SOUND_HIT, o.header.gfx.pos, 0.5)
                                 if hasAttacked > 1 then break end
                             end
                         end
@@ -252,7 +252,7 @@ local function bhv_kirby_star_loop(o)
     cur_obj_move_standard(78) -- Added so that the object can move on slopes
     
     if (o.oMoveFlags & OBJ_MOVE_HIT_WALL) ~= 0 or (o.oBehParams <= 1 and hasAttacked == 1) or hasAttacked >= 2 or ((pastX == o.oPosX) or (pastZ == o.oPosZ)) then -- Added failsafe for standstill star bullets.
-        play_kirby_sound(KIRBY_HIT_SOUND, o.header.gfx.pos, 1)
+        play_kirby_sound(KIRBY_SOUND_HIT, o.header.gfx.pos, 1)
         spawn_mist_particles()
         spawn_triangle_break_particles(10, 139, 0.2, 3)
         obj_mark_for_deletion(o)
@@ -327,6 +327,56 @@ local function bhv_kirby_air_loop(o)
 end
 
 id_bhvKirbyAir_JJJ = hook_behavior(nil, OBJ_LIST_PUSHABLE, true, bhv_kirby_air_init, bhv_kirby_air_loop, "bhvKirbyAir_JJJ")
+
+-- Ability Star
+local function bhv_kirby_ability_star_init(o)
+    o.oFlags = (OBJ_FLAG_COMPUTE_ANGLE_TO_MARIO | OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE)
+
+    o.oGravity = 1.2
+    o.oFriction = 0.999
+    o.oBuoyancy = 0.9
+    o.oOpacity = 255
+
+    local hitbox = get_temp_object_hitbox()
+    --hitbox.interactType = INTERACT_CAP
+    hitbox.downOffset = 0
+    hitbox.damageOrCoinValue = 0
+    hitbox.health = 0
+    hitbox.numLootCoins = 0
+    hitbox.radius = 80
+    hitbox.height = 80
+    hitbox.hurtboxRadius = 90
+    hitbox.hurtboxHeight = 90
+    obj_set_hitbox(o, hitbox)
+
+    o.oVelY = 30
+    o.oForwardVel = 10
+
+    cur_obj_scale(1.1875)
+
+    local m = get_mario_state_from_object(o.parentObj)
+    if m then
+        o.oMoveAngleYaw = m.marioObj.oMoveAngleYaw
+        smlua_anim_util_set_animation(o, "ANIM_KIRBY_CAP_LOOP")
+        obj_set_billboard(o)
+    else
+        obj_mark_for_deletion(o)
+    end
+
+end
+
+local function bhv_kirby_ability_star_loop(o)
+    local stepCase = object_step()
+    if (stepCase & 0x01) ~= 0 then
+        play_sound(SOUND_GENERAL_COIN_DROP, o.header.gfx.cameraToObject)
+        o.oVelY = 30
+    end
+
+    --if o.oTimer > 20 then cur_obj_become_tangible() end
+    if o.oTimer > 500 then obj_flicker_and_disappear(o, 500) end
+end
+
+id_bhvKirbyAbilityStar_JJJ = hook_behavior(nil, OBJ_LIST_LEVEL, false, bhv_kirby_ability_star_init, bhv_kirby_ability_star_loop, "bhvKirbyAbilityStar_JJJ")
 
 -- DEDEDE'S HAMMER COLLISION
 local function bhv_dedede_hammer_init(o)
@@ -405,11 +455,11 @@ local function bhv_dedede_hammer_loop(o)
                                      and p.kirbyCopyAbility_JJJ ~= KIRBY_COPY_GHOST and p.kirbyCopyAbility_JJJ ~= KIRBY_COPY_STEEL
                                      and (o.oInteractionSubtype & INT_SUBTYPE_DELAY_INVINCIBILITY) == 0 then
                                         determine_knockback_action_jjj(mOther, o, 3)
-                                        play_kirby_sound(KIRBY_HIT_SOUND, o.header.gfx.pos, 0.5)
+                                        play_kirby_sound(KIRBY_SOUND_HIT, o.header.gfx.pos, 0.5)
                                     end
                                 end
                             elseif obj_has_behavior_id(oHit, id_bhvWoodenPost) ~= 0 and oHit.oWoodenPostSpeedY == 0 and isNotSwinging then
-                                play_kirby_sound(KIRBY_HIT_SOUND, o.header.gfx.pos, 0.5)
+                                play_kirby_sound(KIRBY_SOUND_HIT, o.header.gfx.pos, 0.5)
                                 play_sound(SOUND_GENERAL_POUND_WOOD_POST, oHit.header.gfx.cameraToObject)
                                 oHit.oWoodenPostSpeedY = -190
                                 oHit.oWoodenPostMarioPounding = 1
@@ -428,7 +478,7 @@ local function bhv_dedede_hammer_loop(o)
                                 oHit.header.gfx.scale.z = 1.5
                             elseif obj_has_behavior_id(oHit, id_bhvMrI) == 1 then
                                 if oHit.oAction ~= 3 then
-                                    play_kirby_sound(KIRBY_HIT_SOUND, o.header.gfx.pos, 0.5)
+                                    play_kirby_sound(KIRBY_SOUND_HIT, o.header.gfx.pos, 0.5)
                                     oHit.oAction = 3
                                     --oHit.oDededeHitEnemy = 1
                                     break
@@ -447,7 +497,7 @@ local function bhv_dedede_hammer_loop(o)
                                         end
                                         local interactionStatus = (INT_STATUS_WAS_ATTACKED | INT_STATUS_INTERACTED | INT_STATUS_TOUCHED_BOB_OMB | ATTACK_PUNCH)
                                         if (oHit.oInteractStatus & interactionStatus) == 0 then
-                                            play_kirby_sound(KIRBY_HIT_SOUND, o.header.gfx.pos, 0.5)
+                                            play_kirby_sound(KIRBY_SOUND_HIT, o.header.gfx.pos, 0.5)
                                         end
                                         oHit.oInteractStatus = oHit.oInteractStatus | interactionStatus
                                     end

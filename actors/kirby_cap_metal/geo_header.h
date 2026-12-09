@@ -1,0 +1,15 @@
+extern const GeoLayout kirby_cap_metal_geo[];
+extern u8 kirby_cap_metal_Star_Rim_ia8[];
+extern u8 kirby_cap_metal_Ability_Star_Metal_ci8[];
+extern u8 kirby_cap_metal_Ability_Star_Metal_pal_rgba16[];
+extern Vtx kirby_cap_metal_Rim_DL_mesh_layer_5_vtx_0[3];
+extern Gfx kirby_cap_metal_Rim_DL_mesh_layer_5_tri_0[];
+extern Vtx kirby_cap_metal_Star_DL_mesh_layer_1_vtx_0[10];
+extern Gfx kirby_cap_metal_Star_DL_mesh_layer_1_tri_0[];
+extern Gfx mat_kirby_cap_metal_Star_Rim[];
+extern Gfx mat_revert_kirby_cap_metal_Star_Rim[];
+extern Gfx mat_kirby_cap_metal_Star__Metal_[];
+extern Gfx mat_revert_kirby_cap_metal_Star__Metal_[];
+extern Gfx kirby_cap_metal_Rim_DL_mesh_layer_5[];
+extern Gfx kirby_cap_metal_Star_DL_mesh_layer_1[];
+extern Gfx kirby_cap_metal_material_revert_render_settings[];

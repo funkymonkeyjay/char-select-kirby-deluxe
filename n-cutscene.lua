@@ -40,7 +40,7 @@ function act_kirby_powerup(m)
 		if charSelect.character_get_current_number(m.playerIndex) == dededeCharID and (m.flags & MARIO_METAL_CAP) ~= 0 then
 			play_character_sound(m, CHAR_SOUND_SO_LONGA_BOWSER)
 		end
-		play_kirby_sound(KIRBY_COPY_SOUND, m.pos, 1)
+		play_kirby_sound(KIRBY_SOUND_COPY, m.pos, 1)
 		m.particleFlags = m.particleFlags | PARTICLE_SPARKLES
 		for i = 1, 10 do
 			spawn_non_sync_object(id_bhvBreakBoxTriangle, E_MODEL_SPARKLES, m.pos.x, m.pos.y, m.pos.z, function (o) 
@@ -333,10 +333,10 @@ local function act_kirby_hurt(m, arg)
 
 	if m.actionTimer == 0 then
 		if (m.health >> 8) <= 4 then
-			kirbyRemoveAbility(m)
+			kirby_remove_ability(m)
 		end
 		queue_rumble_data_mario(m, 3, 40)
-		play_kirby_sound(KIRBY_HURT_SOUND, m.pos, 1)
+		play_kirby_sound(KIRBY_SOUND_HURT, m.pos, 1)
 		play_character_sound(m, arg == 2 and CHAR_SOUND_ON_FIRE or CHAR_SOUND_ATTACKED)
 		m.vel.y = 24
 		m.vel.x, m.vel.z = 0, 0
@@ -389,7 +389,7 @@ function act_kirby_death(m)
 	if m.actionTimer == 0 then
 		m.forwardVel = 0
 		queue_rumble_data_mario(m, 5, 80)
-		play_kirby_sound(KIRBY_HURT_SOUND, m.pos, 1)
+		play_kirby_sound(KIRBY_SOUND_HURT, m.pos, 1)
 		if m.playerIndex == 0 then
 			set_camera_shake_from_hit(SHAKE_ENV_BOWSER_JUMP)
 			camera_freeze()

@@ -47,7 +47,7 @@ if charSelect then
 		local currChar = charSelect.character_get_current_number(idx)
 		if (currChar == kirbyCharID or currChar == dededeCharID) then
 			local dededeMult = currChar == dededeCharID and 0.75 or 1
-			if incomingAction == ACT_JUMP or incomingAction == ACT_DOUBLE_JUMP or incomingAction == ACT_TRIPLE_JUMP or (incomingAction == ACT_WALL_KICK_AIR and isMovesetOff()) or
+			if incomingAction == ACT_JUMP or incomingAction == ACT_DOUBLE_JUMP or incomingAction == ACT_TRIPLE_JUMP or (incomingAction == ACT_WALL_KICK_AIR and is_moveset_off()) or
 			(((m.action == ACT_START_CROUCHING or m.action == ACT_CROUCHING or m.action == ACT_STOP_CROUCHING) and incomingAction == ACT_BACKFLIP) or
 			incomingAction == ACT_LONG_JUMP or (incomingAction == ACT_FORWARD_ROLLOUT and m.action ~= ACT_KIRBY_DODGE) or incomingAction == ACT_BACKWARD_ROLLOUT
 			 or incomingAction == ACT_DOUBLE_JUMP or incomingAction == ACT_TRIPLE_JUMP or incomingAction == ACT_SIDE_FLIP) then
@@ -61,7 +61,7 @@ if charSelect then
 		local idx = m.playerIndex
 		local floorObjectVel = (m.floor and m.floor.object and m.floor.object.oForwardVel) or 0
 
-		if m.action == ACT_KIRBY_INHALE then audio_sample_stop(KIRBY_INHALE_SOUND); audio_sample_stop(DEDEDE_INHALE_SOUND) end
+		if m.action == ACT_KIRBY_INHALE then audio_sample_stop(KIRBY_SOUND_INHALE); audio_sample_stop(DEDEDE_SOUND_INHALE) end
 
 		local currChar = charSelect.character_get_current_number(idx)
 		if currChar ~= dededeCharID then
@@ -96,7 +96,7 @@ if charSelect then
 		end
 
 		if incomingAction == ACT_START_CROUCHING or incomingAction == ACT_CROUCH_SLIDE then
-			play_kirby_sound(KIRBY_LAND_SOUND, m.pos, 0.125)
+			play_kirby_sound(KIRBY_SOUND_LAND, m.pos, 0.125)
 		end
 
 		-- gCurrLevelNum == LEVEL_BOWSER_1 || gCurrLevelNum == LEVEL_BOWSER_2
@@ -119,7 +119,7 @@ if charSelect then
 				return ACT_KIRBY_DEATH
 			end
 
-			if incomingAction == ACT_FORWARD_WATER_KB or incomingAction == ACT_BACKWARD_WATER_KB then play_kirby_sound(KIRBY_HURT_SOUND, m.pos, 1) end
+			if incomingAction == ACT_FORWARD_WATER_KB or incomingAction == ACT_BACKWARD_WATER_KB then play_kirby_sound(KIRBY_SOUND_HURT, m.pos, 1) end
 
 			if m.hurtCounter > 0 and not (incomingAction == ACT_BACKWARD_WATER_KB or incomingAction == ACT_FORWARD_WATER_KB or incomingAction == ACT_KIRBY_HURT_LAVA) then
 				if m.action == ACT_KIRBY_HURT_FORWARD or m.action == ACT_KIRBY_HURT_BACKWARD then return 1 end
@@ -153,7 +153,7 @@ if charSelect then
 			mario_set_forward_vel(m, 0.0)
 			if m.action == ACT_LONG_JUMP then
 				play_character_sound(m, CHAR_SOUND_UH)
-				play_kirby_sound(KIRBY_LAND_SOUND, m.pos, 1)
+				play_kirby_sound(KIRBY_SOUND_LAND, m.pos, 1)
 				mario_set_forward_vel(m, -20)
 				m.vel.y = 20
 				return ACT_FREEFALL
@@ -320,7 +320,7 @@ if charSelect then
 			m.actionArg = 1
 		end
 		if m.action == ACT_SLIDE_KICK then
-			play_kirby_sound(KIRBY_SLIDE_SOUND, m.pos, 1)
+			play_kirby_sound(KIRBY_SOUND_SLIDE, m.pos, 1)
 			set_mario_action(m, ACT_KIRBY_SLIDE, 0)
 			m.vel.y = 0
 			if m.forwardVel < 64 then m.forwardVel = 64 end
@@ -336,7 +336,7 @@ if charSelect then
 	charSelect.character_hook_moveset(kirbyCharID, HOOK_ON_SET_MARIO_ACTION, kirbyActions)
 	charSelect.character_hook_moveset(dededeCharID, HOOK_ON_SET_MARIO_ACTION, kirbyActions)
 	
-	local function checkFlags(m)
+	local function check_flags(m)
 		local prohibitedFlags = {
 			ACT_FLAG_SWIMMING, 
 			ACT_FLAG_METAL_WATER, 
@@ -355,13 +355,43 @@ if charSelect then
 		return true
 	end
 	
-	function kirbyRemoveAbility(m)
+	function kirby_remove_ability(m)
 		-- TODO: Spawn Copy Ability Essence
+		if m.playerIndex ~= 0 then return end
+		if gPlayerSyncTable[m.playerIndex].kirbyCopyAbility_JJJ ~= 0 then
+			gPlayerSyncTable[m.playerIndex].kirbyIsAbilityAction = false
+			if not (charSelect.is_menu_open() or m.action == ACT_KIRBY_HELLO) then
+				if m.pos.y == m.floorHeight then
+					drop_and_set_mario_action(m, m.intendedMag > 0 and ACT_WALKING or ACT_IDLE, 0)
+				else
+					drop_and_set_mario_action(m, ACT_FREEFALL, 0)
+				end
+			end
+			play_kirby_sound(KIRBY_SOUND_REMOVE, m.pos, 0.75)
+			for i = 1, 10 do
+				spawn_non_sync_object(id_bhvBreakBoxTriangle, E_MODEL_SPARKLES, m.pos.x, m.pos.y, m.pos.z, function (o) 
+					o.oAnimState = 3
+					o.oPosY = o.oPosY + 50
+					o.oMoveAngleYaw = random_u16()
+					o.oFaceAngleYaw = o.oMoveAngleYaw
+					o.oFaceAnglePitch = random_u16()
+					o.oVelY = random_f32_around_zero(20)
+					o.oAngleVelPitch = 0x80 * (random_float() + 50)
+					o.oForwardVel = 10
+					obj_scale(o, 0.75)
+				end)
+			end
+			spawn_sync_object(id_bhvKirbyAbilityStar_JJJ, E_MODEL_ABILITY_STAR, m.pos.x, m.pos.y, m.pos.z, function (o)
+				o.parentObj = m.marioObj
+				o.oBehParams = gPlayerSyncTable[m.playerIndex].kirbyCopyAbility_JJJ
+			end)
+		end
 		gPlayerSyncTable[m.playerIndex].kirbyCopyAbility_JJJ = 0
-		if m.playerIndex == 0 then
+
+		--if m.playerIndex == 0 then
 			charSelect.character_edit(kirbyCharID, nil, nil, nil, nil, E_MODEL_KIRBY)
 			charSelect.character_edit_costume(kirbyCharID, 2, nil, nil, nil, nil, E_MODEL_KIRBY)
-		end
+		--end
 	end
 
 	local hasBowserSwingSound = false
@@ -404,15 +434,17 @@ if charSelect then
 				m.capTimer = 1
 			end
 			
-			if checkFlags(m) and (m.controller.buttonPressed & L_TRIG) ~= 0 and m.action ~= ACT_KIRBY_HELLO and m.pos.y == m.floorHeight and m.forwardVel == 0 then
-				set_mario_action(m, ACT_KIRBY_HELLO, currChar == dededeCharID and 1 or 0)
-			end
+			if check_flags(m) then
+				if (m.controller.buttonPressed & L_TRIG) ~= 0 and m.action ~= ACT_KIRBY_HELLO and m.pos.y == m.floorHeight and m.forwardVel == 0 then
+					set_mario_action(m, ACT_KIRBY_HELLO, currChar == dededeCharID and 1 or 0)
+				end
 
-			if (m.controller.buttonPressed & X_BUTTON) ~= 0 and gPlayerSyncTable[0].kirbyCopyAbility_JJJ ~= 0 then -- Alternative/Traditional way of getting rid of a copy ability.
-				kirbyRemoveAbility(m)
+				if (m.controller.buttonPressed & X_BUTTON) ~= 0 and gPlayerSyncTable[0].kirbyCopyAbility_JJJ ~= 0 then -- Alternative/Traditional way of getting rid of a copy ability.
+					kirby_remove_ability(m)
+				end
 			end
 		elseif not (m.heldObj or m.action == ACT_DEDEDE_GORDO or m.action == ACT_DEDEDE_HAMMER_FLIP or m.action == ACT_DEDEDE_HAMMER_UP
-		or m.action == ACT_DEDEDE_HAMMER_DOWN or m.action == ACT_GROUND_POUND) and checkFlags(m) then
+		or m.action == ACT_DEDEDE_HAMMER_DOWN or m.action == ACT_GROUND_POUND) and check_flags(m) then
 			if (m.controller.buttonPressed & L_TRIG) ~= 0 then
 				if m.pos.y ~= m.floorHeight
 				 and m.action ~= ACT_DEDEDE_HAMMER_AIR and m.action ~= ACT_KIRBY_PUFF
@@ -601,7 +633,7 @@ if charSelect then
 	hook_event(HOOK_ON_PLAY_SOUND, function (soundBits, pos)
 		local currCharLocal = charSelect.character_get_current_number()
 		if (currCharLocal == kirbyCharID or currCharLocal == dededeCharID) and soundBits == SOUND_GENERAL_COLLECT_1UP then
-			play_kirby_sound(KIRBY_1UP_SOUND, gGlobalSoundSource, 6)
+			play_kirby_sound(KIRBY_SOUND_1UP, gGlobalSoundSource, 6)
 			return NO_SOUND
 		end
 		for i = 0, MAX_PLAYERS - 1 do
@@ -615,14 +647,14 @@ if charSelect then
 				elseif soundBits == SOUND_ACTION_TERRAIN_STEP or soundBits == SOUND_ACTION_TERRAIN_STEP + m.terrainSoundAddend
 					   or soundBits == SOUND_ACTION_TERRAIN_STEP_TIPTOE or soundBits == SOUND_ACTION_TERRAIN_STEP_TIPTOE + m.terrainSoundAddend
 					   or (currChar == dededeCharID and (soundBits == SOUND_ACTION_METAL_STEP or soundBits == SOUND_ACTION_METAL_STEP_TIPTOE or soundBits == SOUND_ACTION_METAL_STEP_WATER)) then
-					play_kirby_sound(currChar == dededeCharID and KIRBY_LAND_SOUND or KIRBY_STEP_SOUND, m.pos, currChar == dededeCharID and 0.375 or 1)
+					play_kirby_sound(currChar == dededeCharID and KIRBY_SOUND_LAND or KIRBY_SOUND_STEP, m.pos, currChar == dededeCharID and 0.375 or 1)
 					return NO_SOUND
 				elseif currChar == dededeCharID and soundBits == SOUND_ACTION_METAL_HEAVY_LANDING then
 					return SOUND_ACTION_TERRAIN_HEAVY_LANDING + m.terrainSoundAddend
 				elseif soundBits == SOUND_ACTION_TERRAIN_LANDING or soundBits == SOUND_ACTION_TERRAIN_LANDING + m.terrainSoundAddend
 					   or soundBits == SOUND_ACTION_TERRAIN_BODY_HIT_GROUND or soundBits == SOUND_ACTION_TERRAIN_BODY_HIT_GROUND + m.terrainSoundAddend
 					   or (currChar == dededeCharID and (soundBits == SOUND_ACTION_METAL_LANDING or soundBits == SOUND_ACTION_METAL_LAND_WATER)) then
-					play_kirby_sound(KIRBY_LAND_SOUND, m.pos, 1)
+					play_kirby_sound(KIRBY_SOUND_LAND, m.pos, 1)
 					return NO_SOUND
 				elseif soundBits == SOUND_ACTION_TERRAIN_JUMP or soundBits == SOUND_ACTION_TERRAIN_JUMP + m.terrainSoundAddend
 					   or soundBits == SOUND_ACTION_METAL_JUMP or soundBits == SOUND_ACTION_METAL_JUMP_WATER then
@@ -632,53 +664,71 @@ if charSelect then
 		end
 	end)
 	
-	--[[
-	charSelect.character_hook_moveset(kirbyCharID, HOOK_CHARACTER_SOUND, function (m, sound)
-		if sound == CHAR_SOUND_HERE_WE_GO and not (m.action == ACT_STAR_DANCE_EXIT or m.action == ACT_STAR_DANCE_NO_EXIT or m.action == ACT_STAR_DANCE_WATER) then
-			if m.action == ACT_HOLDING_BOWSER then
-				return CHAR_SOUND_SO_LONGA_BOWSER
-			else
-				return 0
-			end
-		end
-	end)
-	]]
-
 	charSelect.character_hook_moveset(kirbyCharID, HOOK_ON_INTERACT, function(m) local idx = m.playerIndex; gPlayerSyncTable[idx].kirbyFallTimer_JJJ = 0 end)
 	charSelect.character_hook_moveset(dededeCharID, HOOK_ON_INTERACT, function(m) local idx = m.playerIndex; gPlayerSyncTable[idx].kirbyFallTimer_JJJ = 0 end)
 	
+	-- I sure do hope there'll be a hook someday for when an object sparwns that takes into consideration its ideal loading position.
+	local capList = {{id_bhvWingCap, kirbyCaps.wing, KIRBY_COPY_ANGEL}, {id_bhvMetalCap, kirbyCaps.metal, KIRBY_COPY_STEEL}, {id_bhvVanishCap, kirbyCaps.normal, KIRBY_COPY_GHOST}}
+	hook_event(HOOK_UPDATE, function ()
+		local m = gMarioStates[0]
+		if charSelect.character_get_current_number() ~= kirbyCharID or m.playerIndex ~= 0 then return end
+		for i = 1, #capList do
+			local currCap = capList[i]
+			local bID, mID, cID = currCap[1], currCap[2], currCap[3]
+			local o = obj_get_first_with_behavior_id(bID)
+			while o do
+				if not is_moveset_off() and obj_get_model_id_extended(o) == mID then
+					spawn_sync_object(id_bhvKirbyAbilityStar_JJJ, E_MODEL_ABILITY_STAR, o.oPosX, o.oPosY, o.oPosZ, function (o) o.parentObj = m.marioObj; o.oBehParams = cID end)
+					obj_mark_for_deletion(o)
+				end
+				o = obj_get_next_with_same_behavior_id(o)
+			end
+		end
+	end)
+
 	hook_event(HOOK_OBJECT_SET_MODEL, function (o, model, extendedModel, charNum) 
 		local m = gMarioStates[0]
 		local currChar = charSelect.character_get_current_number()
 		if currChar == kirbyCharID then
-			if obj_has_behavior_id(o, id_bhvNormalCap) ~= 0 and m.character.capModelId == model then
-				obj_mark_for_deletion(o) -- DELETE NORMAL CAP!
-				return
-			elseif obj_has_behavior_id(o, id_bhvWingCap) ~= 0 or obj_has_behavior_id(o, id_bhvMetalCap) ~= 0 or obj_has_behavior_id(o, id_bhvVanishCap) ~= 0 then
-				smlua_anim_util_set_animation(o, "ANIM_KIRBY_CAP_LOOP")
-				obj_set_billboard(o)
+			local mC = m.character
+			local model = obj_get_model_id_extended(o)
+			local isNormalCap = obj_has_behavior_id(o, id_bhvNormalCap) ~= 0
+			local isWingCap = obj_has_behavior_id(o, id_bhvWingCap) ~= 0
+			local isMetalCap = obj_has_behavior_id(o, id_bhvMetalCap) ~= 0
+			local isVanishCap = obj_has_behavior_id(o, id_bhvVanishCap) ~= 0
+			if is_moveset_off() then
+				if isNormalCap and mC.capModelId == model then
+					obj_mark_for_deletion(o) -- DELETE NORMAL CAP!
+					return
+				elseif isWingCap or isMetalCap or isVanishCap then
+					smlua_anim_util_set_animation(o, "ANIM_KIRBY_CAP_LOOP")
+					obj_set_billboard(o)
+				end
 			end
 		end
 	end)
 
 	hook_event(HOOK_MARIO_UPDATE, function (m)
 		local idx = m.playerIndex
-		
+
 		local modelId = charSelect.character_get_current_number(idx)
-		if idx == 0 and not (m.action == ACT_CREDITS_CUTSCENE or m.action == ACT_END_WAVING_CUTSCENE) then
-			if modelId == kirbyCharID then
-				if gPlayerSyncTable[0].hasAddedHatFromKirby_JJJ and (m.flags & MARIO_CAP_ON_HEAD) == 0 then
-					m.flags = MARIO_CAP_ON_HEAD | MARIO_NORMAL_CAP
-					m.cap = MARIO_CAP_ON_HEAD
-					gPlayerSyncTable[0].hasAddedHatFromKirby_JJJ = false
+		if idx == 0 then
+			if is_moveset_off() and gPlayerSyncTable[0].kirbyCopyAbility_JJJ ~= 0 then kirby_remove_ability(m) end
+			if not (m.action == ACT_CREDITS_CUTSCENE or m.action == ACT_END_WAVING_CUTSCENE) then
+				if modelId == kirbyCharID then
+					if gPlayerSyncTable[0].hasAddedHatFromKirby_JJJ and (m.flags & MARIO_CAP_ON_HEAD) == 0 then
+						m.flags = MARIO_CAP_ON_HEAD | MARIO_NORMAL_CAP
+						m.cap = MARIO_CAP_ON_HEAD
+						gPlayerSyncTable[0].hasAddedHatFromKirby_JJJ = false
+					end
+				elseif modelId == dededeCharID then
+					-- For removing sound effects in Dedede's exit land.
+					if m.marioObj.header.gfx.animInfo.animID == CHAR_ANIM_TAKE_CAP_OFF_THEN_ON then
+						m.actionState = 2
+					end
+				else
+					gPlayerSyncTable[0].hasAddedHatFromKirby_JJJ = true
 				end
-			elseif modelId == dededeCharID then
-				-- For removing sound effects in Dedede's exit land.
-				if m.marioObj.header.gfx.animInfo.animID == CHAR_ANIM_TAKE_CAP_OFF_THEN_ON then
-					m.actionState = 2
-				end
-			else
-				gPlayerSyncTable[0].hasAddedHatFromKirby_JJJ = true
 			end
 		end
 
@@ -697,7 +747,7 @@ if charSelect then
 				obj_mark_for_deletion(nearestCourseExitKey)
 			end
 		
-			if not isMovesetOff() and m.health < 0x100 and m.action ~= ACT_KIRBY_DEATH and m.action ~= ACT_BUBBLED and m.healCounter <= 0 then
+			if not is_moveset_off() and m.health < 0x100 and m.action ~= ACT_KIRBY_DEATH and m.action ~= ACT_BUBBLED and m.healCounter <= 0 then
 				return set_mario_action(m, ACT_KIRBY_DEATH, 0)
 			end
 		
@@ -826,8 +876,8 @@ if charSelect then
 		
 		local oUpdated = false
 		
-		if currChar == kirbyCharID then
-			if not isMovesetOff() and get_mario_cap_flag(o) ~= 0 and (obj_has_behavior_id(o, id_bhvWingCap) ~= 0 or obj_has_behavior_id(o, id_bhvMetalCap) ~= 0 or obj_has_behavior_id(o, id_bhvVanishCap) ~= 0) then
+		if currChar == kirbyCharID and not is_moveset_off() then
+			if get_mario_cap_flag(o) ~= 0 then
 				if obj_has_behavior_id(o, id_bhvWingCap) ~= 0 then
 					p.kirbyCopyAbility_JJJ = KIRBY_COPY_ANGEL
 					--m.flags = m.flags | MARIO_WING_CAP
@@ -841,16 +891,14 @@ if charSelect then
 				obj_mark_for_deletion(o)
 				return false
 			end
-		
-			if (obj_has_behavior_id(o,id_bhvKlepto) ~= 0) and (m.cap == SAVE_FLAG_CAP_ON_KLEPTO) then
-				m.cap = MARIO_CAP_ON_HEAD
-				o.oAnimState = KLEPTO_ANIM_STATE_HOLDING_NOTHING
-				o.oAction = KLEPTO_ACT_WAIT_FOR_MARIO
-				oUpdated = true
-			end
-		elseif currChar == dededeCharID then
+		elseif (currChar == kirbyCharID and is_moveset_off()) or currChar == dededeCharID then
 			local capFlag = get_mario_cap_flag(o)
-			if not isMovesetOff() and capFlag ~= 0 and m.action ~= ACT_GETTING_BLOWN and (capFlag ~= MARIO_NORMAL_CAP or gBehaviorValues.MultipleCapCollection == 0) then
+			--if (currChar ~= dededeCharID or not is_moveset_off()) and capFlag ~= 0 and m.action ~= ACT_GETTING_BLOWN and (capFlag ~= MARIO_NORMAL_CAP or gBehaviorValues.MultipleCapCollection == 0) then
+			if capFlag ~= 0 and m.action ~= ACT_GETTING_BLOWN and (capFlag ~= MARIO_NORMAL_CAP or gBehaviorValues.MultipleCapCollection == 0) then
+				if is_moveset_off() then
+					play_sound(SOUND_MENU_STAR_SOUND, m.marioObj.header.gfx.cameraToObject)
+       				play_character_sound(m, CHAR_SOUND_HERE_WE_GO)
+				end
 				local capMusic, capTime = 0, 0
 				m.interactObj = o
         		o.oInteractStatus = INT_STATUS_INTERACTED
@@ -875,6 +923,17 @@ if charSelect then
 				drop_and_set_mario_action(m, ACT_PUTTING_ON_CAP, 0)
 				--obj_mark_for_deletion(o)
 				return false
+			--elseif is_moveset_off() and currChar == kirbyCharID then
+				--djui_chat_message_create("s")
+			end
+		end
+
+		if currChar == kirbyCharID then
+			if (obj_has_behavior_id(o,id_bhvKlepto) ~= 0) and (m.cap == SAVE_FLAG_CAP_ON_KLEPTO) then
+				m.cap = MARIO_CAP_ON_HEAD
+				o.oAnimState = KLEPTO_ANIM_STATE_HOLDING_NOTHING
+				o.oAction = KLEPTO_ACT_WAIT_FOR_MARIO
+				oUpdated = true
 			end
 		end
 		
@@ -914,19 +973,34 @@ if charSelect then
 			camera_unfreeze()
 			p.hasKirbyDied = false
 		end
-		audio_sample_stop(KIRBY_INHALE_SOUND) -- Added to prevent the inhale sound from playing outside a level forever.
-		audio_sample_stop(DEDEDE_INHALE_SOUND)
+		audio_sample_stop(KIRBY_SOUND_INHALE) -- Added to prevent the inhale sound from playing outside a level forever.
+		audio_sample_stop(DEDEDE_SOUND_INHALE)
 	end)
 
 	local TEX_CIRCLE_TRANS = get_texture_info("texture_transition_circle_half")
 	local TEX_ABILITY_BASE = get_texture_info("KirbyDX_CopyAbilityBase")
 
 	local abilityY, abilityIndex = 240, 0
+	local oPos, abilityStarPos = gVec3fZero(), gVec3fZero()
 	hook_event(HOOK_ON_HUD_RENDER_BEHIND, function ()
 		local currChar = charSelect.character_get_current_number()
 		local m = gMarioStates[0]
 
 		djui_hud_set_resolution(RESOLUTION_N64)
+		local o = obj_get_first_with_behavior_id(id_bhvKirbyAbilityStar_JJJ)
+		while o do
+			local kH = kirbyAbilityHooks[o.oBehParams]
+			if kH and kH.icon then
+				oPos = {x = o.oPosX, y = o.oPosY + 55, z = o.oPosZ}
+				local size = math.max((1460/-o.header.gfx.cameraToObject.z) * 0.5, 0)
+				local alpha = math.min(math.ceil(size * 255), 255)
+				djui_hud_world_pos_to_screen_pos(oPos, abilityStarPos)
+				djui_hud_set_color(kH.color and kH.color.r or 255, kH.color and kH.color.g or 255, kH.color and kH.color.b or 255, alpha)
+				djui_hud_render_texture(kH.icon, abilityStarPos.x - (16 * size), abilityStarPos.y - (16 * size), size, size)
+			end
+			o = obj_get_next_with_same_behavior_id(o)
+		end
+
 		if m.action == ACT_KIRBY_DEATH and is_transition_playing() then
 			if not mario_can_bubble(m) then
 				local START_TIMER, END_TIMER = 28, 43

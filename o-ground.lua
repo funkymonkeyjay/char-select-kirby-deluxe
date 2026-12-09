@@ -15,7 +15,7 @@ function act_kirby_hello(m)
 		set_mario_animation(m, CHAR_ANIM_KIRBY_HELLO)
         mario_set_forward_vel(m, 0.0)
 		--gPlayerSyncTable[m.playerIndex].kirbyCopyAbility_JJJ = 0
-		kirbyRemoveAbility(m) -- Function that removes all abilities and spawns an ability essence object
+		kirby_remove_ability(m) -- Function that removes all abilities and spawns an ability essence object
     elseif m.input & (INPUT_NONZERO_ANALOG | INPUT_A_PRESSED | INPUT_B_PRESSED | INPUT_Z_PRESSED) ~= 0 or is_anim_at_end(m) ~= 0 then
 		return set_mario_action(m, ACT_IDLE, 0)
     end
@@ -201,6 +201,7 @@ local allowedBehaviors = {
 		local ray = collision_find_surface_on_ray(mO.oPosX, mO.oPosY + mO.hitboxHeight*0.5, mO.oPosZ, o.oPosX - mO.oPosX, (o.oPosY + o.hitboxHeight*0.5) - (mO.oPosY + mO.hitboxHeight*0.5), o.oPosZ - mO.oPosZ, 3)
 		return ray.surface == nil
 	end, deleteOnDetect = false}, 
+	{id = id_bhvKirbyAbilityStar_JJJ, canRotate = false, canEat = true,                                                   allowSuckFunc = true,                                                                            deleteOnDetect = false, ability = -1}, 
 }
 
 _G.kirbyDeluxe.hook_inhale_behavior = function (id, canRotate, canEat, allowSuckFunc, deleteOnDetect, onEatFunc, onEatStart, timer, isNPC, ability) -- Allows the modder to hook a custom behavior for Kirby to inhale.
@@ -347,7 +348,7 @@ function act_being_inhaled(m)
 			m.marioObj.header.gfx.node.flags = m.marioObj.header.gfx.node.flags & ~GRAPH_RENDER_ACTIVE
 			
 			mOther.vel.y, mOther.forwardVel = 7, 0
-			play_kirby_sound(KIRBY_OBJECT_SOUND, mOther.pos, 1)
+			play_kirby_sound(KIRBY_SOUND_OBJECT, mOther.pos, 1)
 			
 			gPlayerSyncTable[mOther.playerIndex].kirbyMouthCounter_JJJ = -1
 		end
@@ -477,11 +478,11 @@ hook_event(HOOK_MARIO_UPDATE, function (m)
 								o.oInteractStatus = 0
 								
 								m.vel.y, m.forwardVel = 7, 0
-								play_kirby_sound(KIRBY_OBJECT_SOUND, m.pos, 1)
+								play_kirby_sound(KIRBY_SOUND_OBJECT, m.pos, 1)
 								if gPlayerSyncTable[idx].kirbyMouthCounter_JJJ >= 0 then
 									if currentBehavior.ability and currChar == kirbyCharID then
 										-- "math.random" added to replicate the "Mix" roulette, too lazy to implement the actual roulette itself.
-										gPlayerSyncTable[idx].kirbyToAbility = gPlayerSyncTable[idx].kirbyToAbility ~= 0 and math.random(1, #kirbyAbilityHooks) or currentBehavior.ability
+										gPlayerSyncTable[idx].kirbyToAbility = gPlayerSyncTable[idx].kirbyToAbility ~= 0 and math.random(1, #kirbyAbilityHooks) or (currentBehavior.ability ~= -1 and currentBehavior.ability or o.oBehParams)
 									end
 									gPlayerSyncTable[idx].kirbyMouthCounter_JJJ = gPlayerSyncTable[idx].kirbyMouthCounter_JJJ + 1 + (math.floor(o.oKirbySuckTimer / 15))
 								end
@@ -535,7 +536,7 @@ function act_kirby_inhale(m)
 	
 	if m.actionTimer == 0 and m.playerIndex == 0 then
 		local currChar = charSelect.character_get_current_number(m.playerIndex)
-		play_kirby_sound(currChar == dededeCharID and DEDEDE_INHALE_SOUND or KIRBY_INHALE_SOUND, m.pos, 1)
+		play_kirby_sound(currChar == dededeCharID and DEDEDE_SOUND_INHALE or KIRBY_SOUND_INHALE, m.pos, 1)
 	end
 	
 	m.actionTimer = m.actionTimer + 1
@@ -551,7 +552,7 @@ function act_kirby_inhale(m)
     end
 	
 	if letGoButtonCond then
-		if kirbyIsTired then play_kirby_sound(KIRBY_LAND_SOUND, m.pos, 1) end
+		if kirbyIsTired then play_kirby_sound(KIRBY_SOUND_LAND, m.pos, 1) end
 		if m.pos.y == m.floorHeight then
 			return set_mario_action(m, ACT_IDLE, 0)
 		else

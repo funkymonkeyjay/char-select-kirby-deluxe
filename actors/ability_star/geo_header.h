@@ -1,0 +1,14 @@
+extern const GeoLayout ability_star_geo[];
+extern u8 ability_star_Star_Rim_ia8[];
+extern u8 ability_star_Ability_Star_ci8[];
+extern u8 ability_star_Ability_Star_pal_rgba16[];
+extern Vtx ability_star_Rim_DL_mesh_layer_5_vtx_0[3];
+extern Gfx ability_star_Rim_DL_mesh_layer_5_tri_0[];
+extern Vtx ability_star_Star_DL_mesh_layer_1_vtx_0[10];
+extern Gfx ability_star_Star_DL_mesh_layer_1_tri_0[];
+extern Gfx mat_ability_star_Rim[];
+extern Gfx mat_revert_ability_star_Rim[];
+extern Gfx mat_ability_star_Star__Vanish_[];
+extern Gfx mat_revert_ability_star_Star__Vanish_[];
+extern Gfx ability_star_Rim_DL_mesh_layer_5[];
+extern Gfx ability_star_Star_DL_mesh_layer_1[];

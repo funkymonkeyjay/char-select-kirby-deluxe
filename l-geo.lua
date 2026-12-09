@@ -21,7 +21,7 @@ function kirbyWing_JJJ(node, matStackIndex)
 	local bodyState = geo_get_body_state()
 	local m = geo_get_mario_state()
 	
-	if not (leftWing and rightWing and ringWing and bodyState and m) or (not isMovesetOff() and m.action == ACT_END_PEACH_CUTSCENE) then return end
+	if not (leftWing and rightWing and ringWing and bodyState and m) or (not is_moveset_off() and m.action == ACT_END_PEACH_CUTSCENE) then return end
 
 	if bodyState.capState & 2 ~= 0 then
 		leftWing.flags = leftWing.flags | GRAPH_RENDER_ACTIVE
@@ -59,7 +59,8 @@ function dededeHammer_JJJ(node, matStackIndex)
 							or m.action == ACT_DEDEDE_HAMMER_SPIN or (m.action == ACT_DEDEDE_DIZZY and frame <= 46) or m.action == ACT_DEDEDE_HAMMER_AIR
 							or id == CHAR_ANIM_GROUND_POUND or id == CHAR_ANIM_TRIPLE_JUMP_GROUND_POUND
 							or id == CHAR_ANIM_START_GROUND_POUND or (id == CHAR_ANIM_GROUND_POUND_LANDING and frame <= 5)
-							or (m.action == ACT_KIRBY_POWERUP and frame >= 12 and frame <= 33)
+							--or (m.action == ACT_KIRBY_POWERUP and frame >= 12 and frame <= 33)
+							or (id == MARIO_ANIM_PUT_CAP_ON and frame >= 12 and frame <= 33)
 							or ((id == CHAR_ANIM_TAKE_CAP_OFF_THEN_ON or id == CHAR_ANIM_MISSING_CAP) and frame >= 12 and frame < 65)
 							or (id == CHAR_ANIM_START_CROUCHING or id == CHAR_ANIM_CROUCHING or id == CHAR_ANIM_STOP_CROUCHING
 							or id == CHAR_ANIM_CROUCH_FROM_FAST_LONGJUMP or id == CHAR_ANIM_CROUCH_FROM_SLOW_LONGJUMP)
@@ -69,7 +70,8 @@ function dededeHammer_JJJ(node, matStackIndex)
 							or (id == CHAR_ANIM_KIRBY_DANCE_KEY and (frame < 72 or frame > 104))
 
 	local isStoringHammer = m.action == ACT_KIRBY_JUMBO_STAR or (m.action & ACT_FLAG_METAL_WATER) ~= 0
-							or (m.action == ACT_KIRBY_POWERUP and frame < 12)
+							--or (m.action == ACT_KIRBY_POWERUP and frame < 12)
+							or (id == MARIO_ANIM_PUT_CAP_ON and frame < 12)
 							or ((id == CHAR_ANIM_TAKE_CAP_OFF_THEN_ON or id == CHAR_ANIM_MISSING_CAP) and frame < 12)
 							or (hammerCond and (id == CHAR_ANIM_SKID_ON_GROUND
 							or id == CHAR_ANIM_TURNING_PART1 or (id == CHAR_ANIM_TURNING_PART2 and frame < 3) or (m.prevAction == ACT_GROUND_POUND_LAND and id == CHAR_ANIM_STOP_SLIDE)
@@ -94,7 +96,7 @@ function dededePartner_JJJ(node, matStackIndex)
 	local bodyState = geo_get_body_state()
 
 	local m = geo_get_mario_state()
-	if (not isMovesetOff() and m.action == ACT_END_PEACH_CUTSCENE) or m.action == ACT_TELEPORT_FADE_IN or m.action == ACT_TELEPORT_FADE_OUT then
+	if (not is_moveset_off() and m.action == ACT_END_PEACH_CUTSCENE) or m.action == ACT_TELEPORT_FADE_IN or m.action == ACT_TELEPORT_FADE_OUT then
 		asSwitchNode.selectedCase = 2
 		return
 	end
@@ -164,7 +166,7 @@ function kirbyWater_JJJ(node, matStackIndex)
 
 	asSwitchNode.selectedCase = 0
 	local trueWaterLevel = m.waterLevel - 100
-	if not isMovesetOff() and (m.action & ACT_GROUP_MASK) == ACT_GROUP_SUBMERGED
+	if not is_moveset_off() and (m.action & ACT_GROUP_MASK) == ACT_GROUP_SUBMERGED
 	 and ((asSwitchNode.parameter == 0 and m.pos.y >= trueWaterLevel) or
 	      (asSwitchNode.parameter == 1 and m.pos.y <  trueWaterLevel)) then
 		asSwitchNode.selectedCase = 1

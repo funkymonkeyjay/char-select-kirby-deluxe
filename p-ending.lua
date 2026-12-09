@@ -6,7 +6,8 @@ hook_event(HOOK_UPDATE, function()
     local currChar = charSelect.character_get_current_number(0)
 
     if currLevel == LEVEL_ENDING and (currChar == kirbyCharID or currChar == dededeCharID) then
-        if not sKirbyEndCond then
+        local mObj = obj_get_first_with_behavior_id(id_bhvMario) -- Check to see if the Cake Ending screen was replaced by an actual level (Star Road)
+        if not (sKirbyEndCond or mObj) then
             seq_player_fade_out(SEQ_PLAYER_LEVEL, 2500)
             sKirbyEndCond = true
         end
@@ -23,7 +24,8 @@ local function renderCakeEnding()
         local x = djui_hud_get_screen_width() / 2 - TEX_CAKE.width / 2
         local y = djui_hud_get_screen_height() / 2 - TEX_CAKE.height / 2
 
-        if gNetworkPlayers[0].currLevelNum ~= LEVEL_ENDING then
+        local mObj = obj_get_first_with_behavior_id(id_bhvMario)
+        if gNetworkPlayers[0].currLevelNum ~= LEVEL_ENDING or mObj then
             return
         else
             djui_hud_set_color(255, 255, 255, 255)

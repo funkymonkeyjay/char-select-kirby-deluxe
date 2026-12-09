@@ -132,7 +132,7 @@ hook_behavior(id_bhvTreeLeaf, OBJ_LIST_UNIMPORTANT, false, nil, function (o) -- 
                     if oHit.oHeldState == HELD_FREE and obj_check_hitbox_overlap(o, oHit) then
                         if (oHit.oInteractType == INTERACT_BREAKABLE or obj_is_attackable(oHit)) and obj_has_behavior_id(oHit, id_bhvBowser) == 0 then
                             oHit.oInteractStatus = oHit.oInteractStatus | INT_STATUS_WAS_ATTACKED | INT_STATUS_INTERACTED | INT_STATUS_TOUCHED_BOB_OMB | ATTACK_PUNCH
-                            play_kirby_sound(KIRBY_HIT_SOUND, o.header.gfx.pos, 0.5)
+                            play_kirby_sound(KIRBY_SOUND_HIT, o.header.gfx.pos, 0.5)
                             hasAttacked = 1
                         end
                     end
@@ -396,9 +396,9 @@ charSelect.hook_on_character_change(function (currChar, prevChar)
     
     p.dededeIsHammer_JJJ = false
     if currChar == kirbyCharID or currChar == dededeCharID then
-        if currChar == kirbyCharID and p.kirbyCopyAbility_JJJ ~= 0 and not isMovesetOff() then
+        if currChar == kirbyCharID and p.kirbyCopyAbility_JJJ ~= 0 and not is_moveset_off() then
             m.flags = m.flags & ~(MARIO_WING_CAP | MARIO_METAL_CAP | MARIO_VANISH_CAP)
-            kirbyRemoveAbility(m)
+            kirby_remove_ability(m)
         end
         p.kirbyToAbility = 0
         m.marioBodyState.punchState = 0 -- Reset punchState for local player.

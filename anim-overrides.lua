@@ -278,8 +278,8 @@ kirbyAnims = {
 		[CHAR_ANIM_KIRBY_PUFF_FALL] = "KIRBY_PUFF_IDLE", 
 		[CHAR_ANIM_KIRBY_PUFF_RISE] = "KIRBY_PUFF_UP", 
 		[CHAR_ANIM_AIR_KICK] = "KIRBY_PUFF_OUT", 
-		[CHAR_ANIM_RUNNING] = function (m, frame) if (m.flags & MARIO_METAL_CAP) ~= 0 and not isMovesetOff() then return determineFatAnim(m, "WALK") else return determineFatAnim(m, "RUN") end end, 
-		[CHAR_ANIM_RUNNING_UNUSED] = function (m, frame) if (m.flags & MARIO_METAL_CAP) ~= 0 and not isMovesetOff() then return determineFatAnim(m, "WALK") else return determineFatAnim(m, "RUN") end end, 
+		[CHAR_ANIM_RUNNING] = function (m, frame) if (m.flags & MARIO_METAL_CAP) ~= 0 and not is_moveset_off() then return determineFatAnim(m, "WALK") else return determineFatAnim(m, "RUN") end end, 
+		[CHAR_ANIM_RUNNING_UNUSED] = function (m, frame) if (m.flags & MARIO_METAL_CAP) ~= 0 and not is_moveset_off() then return determineFatAnim(m, "WALK") else return determineFatAnim(m, "RUN") end end, 
 		[CHAR_ANIM_SLIDE_KICK] = "KIRBY_SLIDE_KICK", 
 		[CHAR_ANIM_FIRST_PERSON] = function (m, frame) return determineFatAnim(m, "IDLE") end, 
 		[CHAR_ANIM_PUT_CAP_ON] = "KIRBY_POWER_UP", 
@@ -307,18 +307,18 @@ kirbyAnims = {
 		[CHAR_ANIM_CREDITS_WAVING] = "KIRBY_CREDITS_WAVE", 
 		[CHAR_ANIM_WALK_PANTING] = "KIRBY_WEAK", 
 		[CHAR_ANIM_SLIDE] = function (m, frame) if gPlayerSyncTable[m.playerIndex].kirbyIsAbilityAction then return m.forwardVel > 0 and "KIRBY_METAL_ROLL" or "KIRBY_METAL_ROLL_BACK" end end, 
-		[CHAR_ANIM_FLY_FROM_CANNON] = function (m, frame) return m.prevAction ~= ACT_SHOT_FROM_CANNON and "KIRBY_WING_FLY_START" or nil end, 
-		[CHAR_ANIM_FORWARD_SPINNING_FLIP] = function (m, frame) return m.prevAction ~= ACT_SHOT_FROM_CANNON and "KIRBY_WING_FLY_START" or nil end, 
+		[CHAR_ANIM_FLY_FROM_CANNON] = function (m, frame) return (not is_moveset_off() and m.prevAction ~= ACT_SHOT_FROM_CANNON) and "KIRBY_WING_FLY_START" or nil end, 
+		[CHAR_ANIM_FORWARD_SPINNING_FLIP] = function (m, frame) return (not is_moveset_off() and m.prevAction ~= ACT_SHOT_FROM_CANNON) and "KIRBY_WING_FLY_START" or nil end, 
 		[CHAR_ANIM_KIRBY_ABOVE_WATER_IDLE] = "KIRBY_ABOVE_WATER_IDLE", 
 		[CHAR_ANIM_KIRBY_ABOVE_WATER_MOVE] = "KIRBY_ABOVE_WATER_MOVE", 
 		[CHAR_ANIM_KIRBY_IN_WATER_MOVE] = "KIRBY_IN_WATER_MOVE", 
 		[CHAR_ANIM_KIRBY_IN_WATER_FLUTTER] = "KIRBY_IN_WATER_FLUTTER", 
-		[CHAR_ANIM_WATER_ACTION_END] = function (m, frame) return not isMovesetOff() and "KIRBY_IN_WATER_FRAME" or nil end, 
-		[CHAR_ANIM_WATER_ACTION_END_WITH_OBJ] = function (m, frame) return not isMovesetOff() and "KIRBY_IN_WATER_FRAME" or nil end, 
-		[CHAR_ANIM_FLUTTERKICK] = function (m, frame) return not isMovesetOff() and "KIRBY_IN_WATER_FRAME" or nil end, 
-		[CHAR_ANIM_FLUTTERKICK_WITH_OBJ] = function (m, frame) return not isMovesetOff() and "KIRBY_IN_WATER_FRAME" or nil end, 
-		[CHAR_ANIM_WATER_FORWARD_KB] = function (m, frame) return not isMovesetOff() and "KIRBY_WATER_FORWARD_KB" or nil end, 
-   		[CHAR_ANIM_BACKWARDS_WATER_KB] = function (m, frame) return not isMovesetOff() and "KIRBY_WATER_BACKWARD_KB" or nil end, 
+		[CHAR_ANIM_WATER_ACTION_END] = function (m, frame) return not is_moveset_off() and "KIRBY_IN_WATER_FRAME" or nil end, 
+		[CHAR_ANIM_WATER_ACTION_END_WITH_OBJ] = function (m, frame) return not is_moveset_off() and "KIRBY_IN_WATER_FRAME" or nil end, 
+		[CHAR_ANIM_FLUTTERKICK] = function (m, frame) return not is_moveset_off() and "KIRBY_IN_WATER_FRAME" or nil end, 
+		[CHAR_ANIM_FLUTTERKICK_WITH_OBJ] = function (m, frame) return not is_moveset_off() and "KIRBY_IN_WATER_FRAME" or nil end, 
+		[CHAR_ANIM_WATER_FORWARD_KB] = function (m, frame) return not is_moveset_off() and "KIRBY_WATER_FORWARD_KB" or nil end, 
+   		[CHAR_ANIM_BACKWARDS_WATER_KB] = function (m, frame) return not is_moveset_off() and "KIRBY_WATER_BACKWARD_KB" or nil end, 
 		[CHAR_ANIM_CREDITS_LOOK_UP] = "KIRBY_ENDING_CAP_HOLD",
 		[CHAR_ANIM_CREDITS_TAKE_OFF_CAP] = function (m, frame)
 			if frame == 15 then set_mario_particle_flags(m, PARTICLE_SPARKLES, 0) end
@@ -353,7 +353,7 @@ dededeAnims = {
 		[CHAR_ANIM_TIPTOE] = MARIO_MOUTH_FROWN, 
 		[CHAR_ANIM_AIRBORNE_ON_STOMACH] = MARIO_MOUTH_FROWN, 
 		[CHAR_ANIM_PUT_CAP_ON] = function (m, frame)
-			if (m.flags & MARIO_METAL_CAP) ~= 0 and not isMovesetOff() then return ((frame > 23 and frame < 32) and MARIO_MOUTH_OPEN) or MARIO_MOUTH_FROWN end
+			if (m.flags & MARIO_METAL_CAP) ~= 0 and not is_moveset_off() then return ((frame > 23 and frame < 32) and MARIO_MOUTH_OPEN) or MARIO_MOUTH_FROWN end
 			return ((frame > 19 and frame < 32) and MARIO_MOUTH_SMILE) or MARIO_MOUTH_HAPPY
 		end, 
 		[CHAR_ANIM_TAKE_CAP_OFF_THEN_ON] = function (m, frame) if frame > 22 and frame < 40 then return MARIO_MOUTH_HAPPY elseif frame >= 40 and frame < 65 then return MARIO_MOUTH_SMILE end return MARIO_MOUTH_NORMAL end, 
@@ -391,7 +391,7 @@ dededeAnims = {
 		[CHAR_ANIM_DEDEDE_DIZZY] = MARIO_MOUTH_FROWN, 
 		[CHAR_ANIM_START_GROUND_POUND] = function (m, frame) return frame >= 7 and MARIO_MOUTH_SMILE or MARIO_MOUTH_NORMAL end, 
 		[CHAR_ANIM_TRIPLE_JUMP_GROUND_POUND] = function (m, frame) return frame >= 7 and MARIO_MOUTH_SMILE or MARIO_MOUTH_NORMAL end, 
-		[CHAR_ANIM_GROUND_POUND] = function (m, frame) if isMovesetOff() then return MARIO_MOUTH_SMILE else return frame >= 17 and MARIO_MOUTH_SMILE or MARIO_MOUTH_NORMAL end end, 
+		[CHAR_ANIM_GROUND_POUND] = function (m, frame) if is_moveset_off() then return MARIO_MOUTH_SMILE else return frame >= 17 and MARIO_MOUTH_SMILE or MARIO_MOUTH_NORMAL end end, 
 		[CHAR_ANIM_DEDEDE_HAMMER_UP] = MARIO_MOUTH_HAPPY, 
 		[CHAR_ANIM_DEDEDE_HAMMER_DOWN] = function (m, frame) return frame < 11 and MARIO_MOUTH_SMILE or MARIO_MOUTH_NORMAL end, 
 		[CHAR_ANIM_DEDEDE_GORDO] = function (m, frame) return m.actionTimer >= 4.5 * 30 and MARIO_MOUTH_FROWN or MARIO_MOUTH_HAPPY end, 
@@ -539,16 +539,16 @@ dededeAnims = {
 		[CHAR_ANIM_CROUCHING] = MARIO_EYES_HALF_CLOSED, 
 		[CHAR_ANIM_STOP_CROUCHING] = MARIO_EYES_HALF_CLOSED, 
 		[CHAR_ANIM_PUT_CAP_ON] = function (m, frame)
-			if (m.flags & MARIO_METAL_CAP) ~= 0 and not isMovesetOff() then return ((frame > 12 and frame <= 22) and MARIO_EYES_CLOSED_INTENSE) or (frame > 22 and MARIO_EYES_ANGRY) or MARIO_EYES_BLINK end
+			if (m.flags & MARIO_METAL_CAP) ~= 0 and not is_moveset_off() then return ((frame > 12 and frame <= 22) and MARIO_EYES_CLOSED_INTENSE) or (frame > 22 and MARIO_EYES_ANGRY) or MARIO_EYES_BLINK end
 			return ((frame > 12 and frame <= 22) and MARIO_EYES_CLOSED_INTENSE) or ((frame > 22 and frame < 32) and MARIO_EYES_LOOK_RIGHT) or MARIO_EYES_BLINK
 		end, 
 		[CHAR_ANIM_TAKE_CAP_OFF_THEN_ON] = function (m, frame)
-			if frame == 22 or frame == 31 then audio_sample_play(KIRBY_LAND_SOUND, m.pos, 1) end
+			if frame == 22 or frame == 31 then audio_sample_play(KIRBY_SOUND_LAND, m.pos, 1) end
 			if frame == 47 then local dededeLaugh = charSelect.character_get_voice(m)[CHAR_SOUND_TWIRL_BOUNCE]; audio_sample_play(dededeLaugh, m.marioObj.header.gfx.cameraToObject, 1) end
 			if frame > 12 and frame < 36 then return MARIO_EYES_ANGRY elseif frame >= 36 and frame < 62 then return MARIO_EYES_CLOSED_INTENSE end return MARIO_EYES_BLINK
 		end, 
 		[CHAR_ANIM_MISSING_CAP] = function (m, frame)
-			if frame == 22 or frame == 31 then audio_sample_play(KIRBY_LAND_SOUND, m.pos, 1) end
+			if frame == 22 or frame == 31 then audio_sample_play(KIRBY_SOUND_LAND, m.pos, 1) end
 			if frame == 47 then local dededeLaugh = charSelect.character_get_voice(m)[CHAR_SOUND_TWIRL_BOUNCE]; audio_sample_play(dededeLaugh, m.marioObj.header.gfx.cameraToObject, 1) end
 			if frame > 12 and frame < 36 then return MARIO_EYES_ANGRY elseif frame >= 36 and frame < 62 then return MARIO_EYES_CLOSED_INTENSE end return MARIO_EYES_BLINK
 		end, 
@@ -753,7 +753,7 @@ dededeAnims = {
 		[CHAR_ANIM_START_CROUCHING] = function (m, frame) if m.action == ACT_CROUCHING then set_mario_animation(m, CHAR_ANIM_CROUCHING) end return "DEDEDE_CROUCH" end, 
 		[CHAR_ANIM_CROUCHING] = "DEDEDE_CROUCH_ANIM", 
 		[CHAR_ANIM_STOP_CROUCHING] = "DEDEDE_CROUCH", 
-		[CHAR_ANIM_PUT_CAP_ON] = function (m, frame) if (m.flags & MARIO_METAL_CAP) ~= 0 and not isMovesetOff() then return "DEDEDE_POWER_UP_MASK" end return "DEDEDE_POWER_UP" end, 
+		[CHAR_ANIM_PUT_CAP_ON] = function (m, frame) if (m.flags & MARIO_METAL_CAP) ~= 0 and not is_moveset_off() then return "DEDEDE_POWER_UP_MASK" end return "DEDEDE_POWER_UP" end, 
 		[CHAR_ANIM_AIRBORNE_ON_STOMACH] = function (m, frame) if m.action == ACT_VERTICAL_WIND then return "DEDEDE_LONG_FALL" end end, 
 		[CHAR_ANIM_MISSING_CAP] = "DEDEDE_EXIT_LAND", 
 		[CHAR_ANIM_TAKE_CAP_OFF_THEN_ON] = "DEDEDE_EXIT_LAND", 
@@ -772,7 +772,7 @@ dededeAnims = {
 		[CHAR_ANIM_STAR_DANCE] = "DEDEDE_CELEBRATION", 
 		[CHAR_ANIM_START_GROUND_POUND] = "DEDEDE_START_GROUND_POUND", 
 		[CHAR_ANIM_TRIPLE_JUMP_GROUND_POUND] = "DEDEDE_START_GROUND_POUND", 
-		[CHAR_ANIM_GROUND_POUND] = function (m, frame) return isMovesetOff() and "DEDEDE_START_GROUND_POUND" or "DEDEDE_GROUND_POUND_EXT" end, 
+		[CHAR_ANIM_GROUND_POUND] = function (m, frame) return is_moveset_off() and "DEDEDE_START_GROUND_POUND" or "DEDEDE_GROUND_POUND_EXT" end, 
 		[CHAR_ANIM_GROUND_POUND_LANDING] = "DEDEDE_GROUND_POUND_LAND", 
 		[CHAR_ANIM_DEDEDE_JUMP_START] = "DEDEDE_SUPER_JUMP_START", 
 		[CHAR_ANIM_DEDEDE_JUMP] = "DEDEDE_SUPER_JUMP", 
@@ -795,12 +795,12 @@ dededeAnims = {
 		[CHAR_ANIM_KIRBY_ABOVE_WATER_MOVE] = "DEDEDE_ABOVE_WATER_MOVE", 
 		[CHAR_ANIM_KIRBY_IN_WATER_MOVE] = "DEDEDE_IN_WATER_MOVE", 
 		[CHAR_ANIM_KIRBY_IN_WATER_FLUTTER] = "DEDEDE_IN_WATER_FLUTTER", 
-		[CHAR_ANIM_WATER_ACTION_END] = function (m, frame) return not isMovesetOff() and "DEDEDE_IN_WATER_FRAME" or nil end, 
-		[CHAR_ANIM_WATER_ACTION_END_WITH_OBJ] = function (m, frame) return not isMovesetOff() and "DEDEDE_IN_WATER_FRAME" or nil end, 
-		[CHAR_ANIM_FLUTTERKICK] = function (m, frame) return not isMovesetOff() and "DEDEDE_IN_WATER_FRAME" or nil end, 
-		[CHAR_ANIM_FLUTTERKICK_WITH_OBJ] = function (m, frame) return not isMovesetOff() and "DEDEDE_IN_WATER_FRAME" or nil end, 
-		[CHAR_ANIM_WATER_FORWARD_KB] = function (m, frame) return not isMovesetOff() and "DEDEDE_WATER_FORWARD_KB" or nil end, 
-   		[CHAR_ANIM_BACKWARDS_WATER_KB] = function (m, frame) return not isMovesetOff() and "DEDEDE_WATER_BACKWARD_KB" or nil end, 
+		[CHAR_ANIM_WATER_ACTION_END] = function (m, frame) return not is_moveset_off() and "DEDEDE_IN_WATER_FRAME" or nil end, 
+		[CHAR_ANIM_WATER_ACTION_END_WITH_OBJ] = function (m, frame) return not is_moveset_off() and "DEDEDE_IN_WATER_FRAME" or nil end, 
+		[CHAR_ANIM_FLUTTERKICK] = function (m, frame) return not is_moveset_off() and "DEDEDE_IN_WATER_FRAME" or nil end, 
+		[CHAR_ANIM_FLUTTERKICK_WITH_OBJ] = function (m, frame) return not is_moveset_off() and "DEDEDE_IN_WATER_FRAME" or nil end, 
+		[CHAR_ANIM_WATER_FORWARD_KB] = function (m, frame) return not is_moveset_off() and "DEDEDE_WATER_FORWARD_KB" or nil end, 
+   		[CHAR_ANIM_BACKWARDS_WATER_KB] = function (m, frame) return not is_moveset_off() and "DEDEDE_WATER_BACKWARD_KB" or nil end, 
 		[CHAR_ANIM_CREDITS_RAISE_HAND] = "DEDEDE_ENDING_LOOK", 
 		[CHAR_ANIM_CREDITS_LOWER_HAND] = "DEDEDE_ENDING_LOOK_END", 
 		[CHAR_ANIM_CREDITS_RETURN_FROM_LOOK_UP] = "DEDEDE_LAND", 

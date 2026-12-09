@@ -11,17 +11,18 @@ for _, name in pairs(animFiles) do
 end
 
 -- Kirby/General Sound Effects
-KIRBY_COPY_SOUND = audio_sample_load("SOUND_COPY.ogg")
-KIRBY_OBJECT_SOUND = audio_sample_load("SOUND_OBJECT.ogg")
-KIRBY_LAND_SOUND = audio_sample_load("SOUND_LAND.ogg")
-KIRBY_STEP_SOUND = audio_sample_load("SOUND_STEP.ogg")
-KIRBY_HIT_SOUND = audio_sample_load("SOUND_HITENEMY.ogg")
-KIRBY_INHALE_SOUND = audio_sample_load("SOUND_INHALE.ogg")
-KIRBY_SLIDE_SOUND = audio_sample_load("SOUND_SLIDE_KICK.ogg")
-KIRBY_HURT_SOUND = audio_sample_load("SOUND_HURT.ogg")
-KIRBY_1UP_SOUND = audio_sample_load("SOUND_1UP.ogg")
+KIRBY_SOUND_COPY =   audio_sample_load("SOUND_COPY.ogg")
+KIRBY_SOUND_OBJECT = audio_sample_load("SOUND_OBJECT.ogg")
+KIRBY_SOUND_LAND =   audio_sample_load("SOUND_LAND.ogg")
+KIRBY_SOUND_STEP =   audio_sample_load("SOUND_STEP.ogg")
+KIRBY_SOUND_HIT =    audio_sample_load("SOUND_HITENEMY.ogg")
+KIRBY_SOUND_INHALE = audio_sample_load("SOUND_INHALE.ogg")
+KIRBY_SOUND_SLIDE =  audio_sample_load("SOUND_SLIDE_KICK.ogg")
+KIRBY_SOUND_HURT =   audio_sample_load("SOUND_HURT.ogg")
+KIRBY_SOUND_1UP =    audio_sample_load("SOUND_1UP.ogg")
+KIRBY_SOUND_REMOVE = audio_sample_load("SOUND_REMOVE.ogg")
 
-DEDEDE_INHALE_SOUND = audio_sample_load("SOUND_INHALE_DDD.ogg")
+DEDEDE_SOUND_INHALE = audio_sample_load("SOUND_INHALE_DDD.ogg")
 
 -- KIRBY --
 E_MODEL_KIRBY = smlua_model_util_get_id("kirby_geo")
@@ -60,7 +61,7 @@ KIRBY_VOICETABLE = {
 	[CHAR_SOUND_OKEY_DOKEY] =         'VOICE_LETSAGO2.ogg', 
 	[CHAR_SOUND_HELLO] =              {'VOICE_LETSAGO4.ogg', 'VOICE_LETSAGO.ogg', 'VOICE_LETSAGO3.ogg', 'VOICE_LETSAGO2.ogg'}, 
 	[CHAR_SOUND_LETS_A_GO] =          'VOICE_LETSAGO2.ogg', 
-	[CHAR_SOUND_YAHOO_WAHA_YIPPEE] =  function (m) return isMovesetOff() and VOICE_KIRBY_YAHOO or nil end, 
+	[CHAR_SOUND_YAHOO_WAHA_YIPPEE] =  function (m) return is_moveset_off() and VOICE_KIRBY_YAHOO or nil end, 
 	[CHAR_SOUND_UH] =                 'VOICE_LEDGE.ogg', 
 	[CHAR_SOUND_UH2] =                'VOICE_ATTACK.ogg', 
 	[CHAR_SOUND_OOOF] =               'VOICE_HURT2.ogg', 
@@ -231,6 +232,7 @@ local KIRBY_HEALTHMETER = {
     pie = TEX_PIE
 }
 
+E_MODEL_ABILITY_STAR = smlua_model_util_get_id("ability_star_geo")
 kirbyCaps = {
 	normal = smlua_model_util_get_id("kirby_cap_geo"),
 	wing = smlua_model_util_get_id("kirby_cap_wing_geo"),
@@ -446,7 +448,7 @@ kirbyDeluxe.addAnimToMouth = function (index, func_or_index) kirbyAnims.mouth[in
 --kirbyDeluxe.addAnimToMouth(CHAR_ANIM_A_POSE, 4)
 
 -- MISC. FUNCTIONS
-function getPlayerCount()
+function get_player_count()
 	local count = 0
 	local mObj = obj_get_first(OBJ_LIST_PLAYER)
     while mObj do
@@ -459,10 +461,9 @@ function getPlayerCount()
 	return count
 end
 
-function isMovesetOff() -- Global function to check if movesets are off or restricted.
-	if charSelect.are_movesets_restricted() then return true end
-	if charSelect.get_options_status(charSelect.optionTableRef.localMoveset) == 0 then return true end
-	return false
+function is_moveset_off() -- Global function to check if movesets are off or restricted.
+	return charSelect.are_movesets_restricted() or charSelect.get_options_status(charSelect.optionTableRef.localMoveset) == 0
+	--return charSelect.get_options_status(charSelect.optionTableRef.localMoveset) == 0
 end
 
 function play_kirby_sound(m, pos, vol)
