@@ -336,7 +336,7 @@ if charSelect then
 	charSelect.character_hook_moveset(kirbyCharID, HOOK_ON_SET_MARIO_ACTION, kirbyActions)
 	charSelect.character_hook_moveset(dededeCharID, HOOK_ON_SET_MARIO_ACTION, kirbyActions)
 	
-	local function check_flags(m)
+	local function check_flags(m, allowedFlags)
 		local prohibitedFlags = {
 			ACT_FLAG_SWIMMING, 
 			ACT_FLAG_METAL_WATER, 
@@ -348,9 +348,17 @@ if charSelect then
 			ACT_FLAG_HANGING, 
 		}
 		for i = 1, #prohibitedFlags do
+			if allowedFlags then
+				for j = 1, #allowedFlags do
+					if prohibitedFlags[i] == allowedFlags[j] then
+						goto continue
+					end
+				end
+			end
 			if (m.action & prohibitedFlags[i]) ~= 0 then
 				return false
 			end
+			::continue::
 		end
 		return true
 	end
@@ -398,23 +406,23 @@ if charSelect then
 	local prevPowerup = 0
 	local function kirbyPostUpdate(m)
 		local idx = m.playerIndex
-		
-		if m.playerIndex ~= 0 then return end
-
-		gPlayerSyncTable[idx].kirbySlideTimer = gPlayerSyncTable[idx].kirbySlideTimer - 1
-		if gPlayerSyncTable[idx].kirbySlideTimer < 0 then
-			gPlayerSyncTable[idx].kirbySlideTimer = 0
-			gPlayerSyncTable[idx].kirbySlideCount = 0
-		end
-
 		local currChar = charSelect.character_get_current_number(idx)
-		if currChar ~= dededeCharID then
+
+		if m.playerIndex == 0 then
+			gPlayerSyncTable[idx].kirbySlideTimer = gPlayerSyncTable[idx].kirbySlideTimer - 1
+			if gPlayerSyncTable[idx].kirbySlideTimer < 0 then
+				gPlayerSyncTable[idx].kirbySlideTimer = 0
+				gPlayerSyncTable[idx].kirbySlideCount = 0
+			end
+		end
+		
+		if currChar == kirbyCharID then
 			-- Debug Api
 			--if m.controller.buttonPressed & D_JPAD ~= 0 then
 				--gPlayerSyncTable[0].kirbyCopyAbility_JJJ = 4
 			--end
 
-			if prevPowerup ~= gPlayerSyncTable[0].kirbyCopyAbility_JJJ then
+			if m.playerIndex == 0 and prevPowerup ~= gPlayerSyncTable[0].kirbyCopyAbility_JJJ then
 				if gPlayerSyncTable[0].kirbyCopyAbility_JJJ ~= 0 then
 					set_mario_action(m, ACT_PUTTING_ON_CAP, 0)
 					charSelect.character_edit(kirbyCharID, nil, nil, nil, nil, kirbyAbilityHooks[gPlayerSyncTable[0].kirbyCopyAbility_JJJ].model)
@@ -423,7 +431,7 @@ if charSelect then
 				prevPowerup = gPlayerSyncTable[0].kirbyCopyAbility_JJJ
 			end
 
-			if not charSelect.is_menu_open() then
+			if m.marioObj.header.gfx.animInfo.animID ~= charSelect.CS_ANIM_MENU then
 				m.capTimer = 0
 				m.flags = m.flags & ~(MARIO_WING_CAP | MARIO_METAL_CAP | MARIO_VANISH_CAP)
 				local hR = call_kirby_copy_hook(idx, HOOK_MARIO_UPDATE, m)
@@ -434,17 +442,17 @@ if charSelect then
 				m.capTimer = 1
 			end
 			
-			if check_flags(m) then
-				if (m.controller.buttonPressed & L_TRIG) ~= 0 and m.action ~= ACT_KIRBY_HELLO and m.pos.y == m.floorHeight and m.forwardVel == 0 then
+			if m.playerIndex == 0 then
+				if check_flags(m) and (m.controller.buttonPressed & L_TRIG) ~= 0 and m.action ~= ACT_KIRBY_HELLO and m.pos.y == m.floorHeight and m.forwardVel == 0 then
 					set_mario_action(m, ACT_KIRBY_HELLO, currChar == dededeCharID and 1 or 0)
 				end
 
-				if (m.controller.buttonPressed & X_BUTTON) ~= 0 and gPlayerSyncTable[0].kirbyCopyAbility_JJJ ~= 0 then -- Alternative/Traditional way of getting rid of a copy ability.
+				if check_flags(m, {ACT_FLAG_INVULNERABLE, ACT_FLAG_METAL_WATER}) and (m.controller.buttonPressed & X_BUTTON) ~= 0 and gPlayerSyncTable[0].kirbyCopyAbility_JJJ ~= 0 then -- Alternative/Traditional way of getting rid of a copy ability.
 					kirby_remove_ability(m)
 				end
 			end
-		elseif not (m.heldObj or m.action == ACT_DEDEDE_GORDO or m.action == ACT_DEDEDE_HAMMER_FLIP or m.action == ACT_DEDEDE_HAMMER_UP
-		or m.action == ACT_DEDEDE_HAMMER_DOWN or m.action == ACT_GROUND_POUND) and check_flags(m) then
+		elseif currChar == dededeCharID and not (m.heldObj or m.action == ACT_DEDEDE_GORDO or m.action == ACT_DEDEDE_HAMMER_FLIP or m.action == ACT_DEDEDE_HAMMER_UP
+		or m.action == ACT_DEDEDE_HAMMER_DOWN or m.action == ACT_GROUND_POUND) and check_flags(m) and m.playerIndex == 0 then
 			if (m.controller.buttonPressed & L_TRIG) ~= 0 then
 				if m.pos.y ~= m.floorHeight
 				 and m.action ~= ACT_DEDEDE_HAMMER_AIR and m.action ~= ACT_KIRBY_PUFF
@@ -467,6 +475,8 @@ if charSelect then
 				gPlayerSyncTable[0].dededeIsHammer_JJJ = false
 			end
 		end
+
+		if m.playerIndex ~= 0 then return end
 
 		if currChar == dededeCharID and (m.action & ACT_FLAG_SWIMMING) ~= 0 and gPlayerSyncTable[0].dededeIsHammer_JJJ then
 			gPlayerSyncTable[0].dededeIsHammer_JJJ = false
@@ -670,19 +680,24 @@ if charSelect then
 	-- I sure do hope there'll be a hook someday for when an object sparwns that takes into consideration its ideal loading position.
 	local capList = {{id_bhvWingCap, kirbyCaps.wing, KIRBY_COPY_ANGEL}, {id_bhvMetalCap, kirbyCaps.metal, KIRBY_COPY_STEEL}, {id_bhvVanishCap, kirbyCaps.normal, KIRBY_COPY_GHOST}}
 	hook_event(HOOK_UPDATE, function ()
-		local m = gMarioStates[0]
-		for i = 1, #capList do
-			local currCap = capList[i]
-			local bID, mID, cID = currCap[1], currCap[2], currCap[3]
-			local o = obj_get_first_with_behavior_id(bID)
-			while o do
-				if not is_moveset_off() and obj_get_model_id_extended(o) == mID then
-					--spawn_sync_object(id_bhvKirbyAbilityStar_JJJ, E_MODEL_ABILITY_STAR, o.oPosX, o.oPosY, o.oPosZ, function (o) o.parentObj = m.marioObj; o.oBehParams = cID end)
-					spawn_sync_object(id_bhvKirbyAbilityStar_JJJ, E_MODEL_ABILITY_STAR, o.oPosX, o.oPosY, o.oPosZ, function (o) o.oMoveAngleYaw = m.marioObj.oMoveAngleYaw; o.oBehParams = cID end)
-					obj_mark_for_deletion(o)
+		local oBox = obj_get_first_with_behavior_id(id_bhvExclamationBox)
+		while oBox do
+			local m = nearest_mario_state_to_object(oBox)
+			for i = 1, #capList do
+				local currCap = capList[i]
+				local bID, mID, cID = currCap[1], currCap[2], currCap[3]
+				local o = obj_get_first_with_behavior_id(bID)
+				while o do
+					if not is_moveset_off() and obj_get_model_id_extended(o) == mID then
+						if m.playerIndex == 0 then
+							spawn_sync_object(id_bhvKirbyAbilityStar_JJJ, E_MODEL_ABILITY_STAR, o.oPosX, o.oPosY, o.oPosZ, function (o) o.oMoveAngleYaw = m.marioObj.oMoveAngleYaw; o.oBehParams = cID end)
+						end
+						obj_mark_for_deletion(o)
+					end
+					o = obj_get_next_with_same_behavior_id(o)
 				end
-				o = obj_get_next_with_same_behavior_id(o)
 			end
+			oBox = obj_get_next_with_same_behavior_id(oBox)
 		end
 	end)
 

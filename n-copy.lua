@@ -155,9 +155,11 @@ kirbyAbilityHooks = {
         icon = get_texture_info("KirbyDX_CopyWing"), 
         color = {r = 255, g = 96, b = 96}, 
         [HOOK_MARIO_UPDATE] = function (m)
-            local p = gPlayerSyncTable[m.playerIndex]
+            local idx = m.playerIndex
+            --if idx ~= 0 then return end
+            local p = gPlayerSyncTable[idx]
             m.flags = m.flags | MARIO_WING_CAP
-            if m.action == ACT_FREEFALL and p.kirbyIsAbilityAction then
+            if m.action == ACT_FREEFALL and p.kirbyIsAbilityAction and idx == 0 then
                 m.forwardVel = math.min(m.forwardVel, 12)
             elseif m.action == ACT_PLACING_DOWN and p.kirbyIsAbilityAction then
                 smlua_anim_util_set_animation(m.marioObj, "KIRBY_WING_LEAF")
@@ -178,7 +180,7 @@ kirbyAbilityHooks = {
                         end)
                     end
                 end
-            elseif m.action == ACT_GROUND_POUND and m.prevAction == ACT_FLYING and p.kirbyIsAbilityAction then
+            elseif m.action == ACT_GROUND_POUND and m.prevAction == ACT_FLYING and p.kirbyIsAbilityAction and idx == 0 then
                 set_mario_particle_flags(m, PARTICLE_DUST, 0)
                 if m.actionState ~= 1 then
                     m.vel.y = 96
@@ -195,7 +197,7 @@ kirbyAbilityHooks = {
                 end
             elseif smlua_anim_util_get_current_animation_name(m.marioObj) == "KIRBY_WING_FLY_START" then
                 set_mario_particle_flags(m, PARTICLE_SPARKLES, 0)
-            else
+            elseif idx == 0 then
                 p.kirbyIsAbilityAction = false
             end
         end,
@@ -242,20 +244,20 @@ kirbyAbilityHooks = {
         [HOOK_MARIO_UPDATE] = function (m)
             m.flags = m.flags | MARIO_METAL_CAP
 
+            local idx = m.playerIndex
+            local p = gPlayerSyncTable[idx]
+
             if m.action == ACT_WALKING then
                 m.marioObj.header.gfx.animInfo.animAccel = m.marioObj.header.gfx.animInfo.animAccel * 0.625
             end
 
-            local idx = m.playerIndex
-            if idx ~= 0 then return end
-
-            if gPlayerSyncTable[0].kirbyIsAbilityAction and (m.action == ACT_BUTT_SLIDE_AIR or m.action == ACT_BUTT_SLIDE or m.action == ACT_BUTT_SLIDE_STOP) then
+            if p.kirbyIsAbilityAction and (m.action == ACT_BUTT_SLIDE_AIR or m.action == ACT_BUTT_SLIDE or m.action == ACT_BUTT_SLIDE_STOP) then
                 if m.action == ACT_BUTT_SLIDE then
                     m.slideVelX = m.slideVelX * 1.05
                     m.slideVelZ = m.slideVelZ * 1.05
                 end
-                gPlayerSyncTable[idx].kirbyScaleY = 1000; m.marioObj.header.gfx.scale.y = 1
-                m.marioBodyState.torsoAngle.x, m.marioBodyState.torsoAngle.y, m.marioBodyState.torsoAngle.z = 0, 0, 0
+                p.kirbyScaleY = 1000; m.marioObj.header.gfx.scale.y = 1
+                --m.marioBodyState.torsoAngle.x, m.marioBodyState.torsoAngle.y, m.marioBodyState.torsoAngle.z = 0, 0, 0
                 m.marioObj.header.gfx.animInfo.animAccel = ((math.abs(m.forwardVel) - 4) / 46) * 111411.2
                 m.marioBodyState.eyeState = 10
                 if m.action ~= ACT_BUTT_SLIDE_AIR then
@@ -270,8 +272,8 @@ kirbyAbilityHooks = {
                         set_mario_action(m, ACT_BUTT_SLIDE_AIR, 0)
                     end
                 end
-            else
-                gPlayerSyncTable[0].kirbyIsAbilityAction = false
+            elseif idx == 0 then
+                p.kirbyIsAbilityAction = false
             end
         end,
         [HOOK_BEFORE_SET_MARIO_ACTION] = function (m, incomingAction)
