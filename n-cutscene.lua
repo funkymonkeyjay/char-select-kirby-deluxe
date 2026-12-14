@@ -340,18 +340,20 @@ local function act_kirby_hurt(m, arg)
 		play_character_sound(m, arg == 2 and CHAR_SOUND_ON_FIRE or CHAR_SOUND_ATTACKED)
 		m.vel.y = 24
 		m.vel.x, m.vel.z = 0, 0
-		m.actionTimer = 1
 	end
 
 	m.forwardVel = -32 * (arg == 1 and -1 or 1)
-	m.vel.x = sins(m.faceAngle.y) * m.forwardVel
-	m.vel.z = coss(m.faceAngle.y) * m.forwardVel
 
 	local stepCase = perform_air_step(m, 0)
-	if stepCase == AIR_STEP_LANDED then
+	if stepCase == AIR_STEP_LANDED then -- ISSUE: hurting on a slope above lava can cause Kirby/Dedede's action timer to reset, causing them to bounce again.
 		m.invincTimer = 60
 		return set_mario_action(m, m.intendedMag > 0 and ACT_WALKING or ACT_STOMACH_SLIDE_STOP, 0)
+	elseif stepCase == AIR_STEP_HIT_WALL or stepCase == AIR_STEP_HIT_LAVA_WALL or m.wall ~= nil then
+		m.forwardVel = 0
 	end
+	
+	m.vel.x = sins(m.faceAngle.y) * m.forwardVel
+	m.vel.z = coss(m.faceAngle.y) * m.forwardVel
 
 	m.actionTimer = m.actionTimer + 1
 	if m.actionTimer > 45 then

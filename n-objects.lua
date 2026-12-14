@@ -2,7 +2,7 @@
 
 if incompatibilityCond or not charSelect then return 0 end
 
-define_custom_obj_fields({oHasKirbySucked = 's32', oKirbySuckPlayer = 's32', oDededeHitEnemy = 's32', oKirbySuckTimer = 's32'})
+define_custom_obj_fields({oHasKirbySucked = 'u32', oKirbySuckPlayer = 'u32', oDededeHitEnemy = 'u32', oKirbySuckTimer = 'u32'})
 
 E_MODEL_KIRBY_STAR = smlua_model_util_get_id("kirby_star_geo")
 E_MODEL_KIRBY_AIR = smlua_model_util_get_id("kirby_air_geo")
@@ -410,7 +410,7 @@ local function bhv_dedede_hammer_loop(o)
         o.oPosY = m.pos.y
         o.oPosZ = m.pos.z + coss(m.marioObj.header.gfx.angle.y) * 200
     else
-        if o.oTimer > 5 then -- TODO: assign to correct time, ends at the amount of frames the hammer is on the ground for in the animation, could also add pound stars here.
+        if o.oTimer > 5 then
             obj_mark_for_deletion(o)
             return
         end

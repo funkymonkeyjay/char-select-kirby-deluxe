@@ -3,6 +3,11 @@ if incompatibilityCond then return 0 end
 -- KIRBY VARS --
 for i = 0, (MAX_PLAYERS - 1) do
 	local p = gPlayerSyncTable[i]
+	p.kirbyCopyAbility_JJJ = 0
+	p.kirbyToAbility = 0
+
+	p.kirbyIsAbilityAction = false
+
 	p.hasAddedHatFromKirby_JJJ = false
 	
 	p.kirbyFallTimer_JJJ = 0
@@ -102,7 +107,7 @@ if charSelect then
 		-- gCurrLevelNum == LEVEL_BOWSER_1 || gCurrLevelNum == LEVEL_BOWSER_2
 		local currLevel = gNetworkPlayers[m.playerIndex].currLevelNum
 		if incomingAction == ACT_STAR_DANCE_EXIT and (currLevel == LEVEL_BOWSER_1 or currLevel == LEVEL_BOWSER_2) then return ACT_KIRBY_DANCE_KEY end
-		if incomingAction == ACT_JUMBO_STAR_CUTSCENE then return ACT_KIRBY_JUMBO_STAR end
+		if incomingAction == ACT_JUMBO_STAR_CUTSCENE then gPlayerSyncTable[idx].kirbySplineFrame = 0; return ACT_KIRBY_JUMBO_STAR end
 		if (incomingAction == ACT_PULLING_DOOR or incomingAction == ACT_PUSHING_DOOR) and gPlayerSyncTable[idx].kirbyMouthCounter_JJJ < 0 then
 			return 1
 		end
@@ -366,8 +371,9 @@ if charSelect then
 	function kirby_remove_ability(m)
 		-- TODO: Spawn Copy Ability Essence
 		--if m.playerIndex ~= 0 then return end
-		if gPlayerSyncTable[m.playerIndex].kirbyCopyAbility_JJJ ~= 0 then
-			gPlayerSyncTable[m.playerIndex].kirbyIsAbilityAction = false
+		local p = gPlayerSyncTable[m.playerIndex]
+		if p.kirbyCopyAbility_JJJ and p.kirbyCopyAbility_JJJ ~= 0 then
+			p.kirbyIsAbilityAction = false
 			if not (charSelect.is_menu_open() or m.action == ACT_KIRBY_HELLO) then
 				if m.pos.y == m.floorHeight then
 					drop_and_set_mario_action(m, m.intendedMag > 0 and ACT_WALKING or ACT_IDLE, 0)
@@ -392,10 +398,10 @@ if charSelect then
 			end
 			spawn_sync_object(id_bhvKirbyAbilityStar_JJJ, E_MODEL_ABILITY_STAR, m.pos.x, m.pos.y, m.pos.z, function (o)
 				o.oMoveAngleYaw = m.marioObj.oMoveAngleYaw
-				o.oBehParams = gPlayerSyncTable[m.playerIndex].kirbyCopyAbility_JJJ
+				o.oBehParams = p.kirbyCopyAbility_JJJ
 			end)
 		end
-		gPlayerSyncTable[m.playerIndex].kirbyCopyAbility_JJJ = 0
+		p.kirbyCopyAbility_JJJ = 0
 		if m.playerIndex == 0 then
 			charSelect.character_edit(kirbyCharID, nil, nil, nil, nil, E_MODEL_KIRBY)
 			charSelect.character_edit_costume(kirbyCharID, 2, nil, nil, nil, nil, E_MODEL_KIRBY)

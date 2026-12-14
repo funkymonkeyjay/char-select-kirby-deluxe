@@ -1,7 +1,7 @@
-gPlayerSyncTable[0].kirbyCopyAbility_JJJ = 0
-gPlayerSyncTable[0].kirbyToAbility = 0
+--gPlayerSyncTable[0].kirbyCopyAbility_JJJ = 0
+--gPlayerSyncTable[0].kirbyToAbility = 0
 
-gPlayerSyncTable[0].kirbyIsAbilityAction = false
+--gPlayerSyncTable[0].kirbyIsAbilityAction = false
 
 ACT_KIRBY_GHOST = allocate_mario_action(ACT_FLAG_INVULNERABLE | ACT_FLAG_SWIMMING_OR_FLYING | ACT_FLAG_METAL_WATER)
 ACT_KIRBY_GHOST_DASH = allocate_mario_action(ACT_FLAG_INVULNERABLE | ACT_FLAG_SWIMMING_OR_FLYING | ACT_FLAG_ATTACKING | ACT_FLAG_METAL_WATER)
@@ -120,7 +120,7 @@ local UvScroll = require("/lib/uv-scroll") -- Library made by @djoslin, used to 
 UvScroll.hook_scrolling_function("kirby_ghost_Torso_mesh_layer_5_tri_0", function(input_vtx, original_uv, current_uv) local speed = 50; current_uv[1] = current_uv[1] + speed end)
 
 local E_MODEL_FEATHER_PROYECTILE = smlua_model_util_get_id("wing_proyectile_geo")
-hook_behavior(id_bhvTreeLeaf, OBJ_LIST_UNIMPORTANT, false, nil, function (o) -- Allows for enemy collision!
+id_bhvTreeLeaf = hook_behavior(id_bhvTreeLeaf, OBJ_LIST_UNIMPORTANT, false, nil, function (o) -- Allows for enemy collision!
     if o.oBehParams == 1 then
         o.oFaceAnglePitch = degrees_to_sm64(90) - (o.oVelY * 160)
         o.oFaceAngleRoll = 0
@@ -144,7 +144,7 @@ hook_behavior(id_bhvTreeLeaf, OBJ_LIST_UNIMPORTANT, false, nil, function (o) -- 
             obj_mark_for_deletion(o)
         end
     end
-end)
+end, "bhvTreeLeaf")
 
 kirbyAbilityHooks = {
     [KIRBY_COPY_NONE] = {
@@ -332,7 +332,7 @@ kirbyAbilityHooks = {
             end
 		end,
         [HOOK_ALLOW_INTERACT] = function (m, o, intType)
-            if (m.action == ACT_KIRBY_GHOST) then
+            if m.action == ACT_KIRBY_GHOST and m.pos.y > m.waterLevel then
                 if obj_has_behavior_id(o, id_bhvDoorWarp) ~= 0 then
                     set_mario_action(m, ACT_DECELERATING, 0)
                     interact_warp_door(m, 0, o)

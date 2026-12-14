@@ -11,16 +11,18 @@ for _, name in pairs(animFiles) do
 end
 
 -- Kirby/General Sound Effects
-KIRBY_SOUND_COPY =   audio_sample_load("SOUND_COPY.ogg")
-KIRBY_SOUND_OBJECT = audio_sample_load("SOUND_OBJECT.ogg")
-KIRBY_SOUND_LAND =   audio_sample_load("SOUND_LAND.ogg")
-KIRBY_SOUND_STEP =   audio_sample_load("SOUND_STEP.ogg")
-KIRBY_SOUND_HIT =    audio_sample_load("SOUND_HITENEMY.ogg")
-KIRBY_SOUND_INHALE = audio_sample_load("SOUND_INHALE.ogg")
-KIRBY_SOUND_SLIDE =  audio_sample_load("SOUND_SLIDE_KICK.ogg")
-KIRBY_SOUND_HURT =   audio_sample_load("SOUND_HURT.ogg")
-KIRBY_SOUND_1UP =    audio_sample_load("SOUND_1UP.ogg")
-KIRBY_SOUND_REMOVE = audio_sample_load("SOUND_REMOVE.ogg")
+KIRBY_SOUND_COPY =        audio_sample_load("SOUND_COPY.ogg")
+KIRBY_SOUND_OBJECT =      audio_sample_load("SOUND_OBJECT.ogg")
+KIRBY_SOUND_LAND =        audio_sample_load("SOUND_LAND.ogg")
+KIRBY_SOUND_STEP =        audio_sample_load("SOUND_STEP.ogg")
+KIRBY_SOUND_HIT =         audio_sample_load("SOUND_HITENEMY.ogg")
+KIRBY_SOUND_BOSS_HIT =    audio_sample_load("SOUND_HITBOSS.ogg")
+KIRBY_SOUND_BOSS_DEFEAT = audio_sample_load("SOUND_DEFEATBOSS.ogg")
+KIRBY_SOUND_INHALE =      audio_sample_load("SOUND_INHALE.ogg")
+KIRBY_SOUND_SLIDE =       audio_sample_load("SOUND_SLIDE_KICK.ogg")
+KIRBY_SOUND_HURT =        audio_sample_load("SOUND_HURT.ogg")
+KIRBY_SOUND_1UP =         audio_sample_load("SOUND_1UP.ogg")
+KIRBY_SOUND_REMOVE =      audio_sample_load("SOUND_REMOVE.ogg")
 
 DEDEDE_SOUND_INHALE = audio_sample_load("SOUND_INHALE_DDD.ogg")
 
@@ -444,7 +446,7 @@ end
 
 -- SIMPLE API HOOK
 _G.kirbyDeluxe = {}
-kirbyDeluxe.addAnimToMouth = function (index, func_or_index) kirbyAnims.mouth[index] = func_or_index end
+_G.kirbyDeluxe.add_anim_to_mouth = function (index, func_or_index) kirbyAnims.mouth[index] = func_or_index end
 --kirbyDeluxe.addAnimToMouth(CHAR_ANIM_A_POSE, 4)
 
 -- MISC. FUNCTIONS
