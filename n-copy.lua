@@ -119,6 +119,25 @@ init_physbone_chain(E_MODEL_KIRBY_WING, 1)
 local UvScroll = require("/lib/uv-scroll") -- Library made by @djoslin, used to give Ghost Kirby's lower "bedsheet" torso a sort of animation.
 UvScroll.hook_scrolling_function("kirby_ghost_Torso_mesh_layer_5_tri_0", function(input_vtx, original_uv, current_uv) local speed = 50; current_uv[1] = current_uv[1] + speed end)
 
+-- API Function to prevent certain objects (mainly boss objects) from getting hit with projectiles the same way normal objects do.
+local noHitObjects = {
+    id_bhvBowser, id_bhvEyerokHand, id_bhvWigglerHead, id_bhvWigglerBody
+}
+
+_G.kirbyDeluxe.add_no_hit_object = function (id)
+    return table.insert(noHitObjects, id)
+end
+
+function is_no_hit_object(o)
+    for i = 1, #noHitObjects do
+        local oIDCheck = noHitObjects[i]
+        if obj_has_behavior_id(o, oIDCheck) ~= 0 then
+            return true
+        end
+    end
+    return false
+end
+
 local E_MODEL_FEATHER_PROYECTILE = smlua_model_util_get_id("wing_proyectile_geo")
 id_bhvTreeLeaf = hook_behavior(id_bhvTreeLeaf, OBJ_LIST_UNIMPORTANT, false, nil, function (o) -- Allows for enemy collision!
     if o.oBehParams == 1 then
@@ -130,7 +149,8 @@ id_bhvTreeLeaf = hook_behavior(id_bhvTreeLeaf, OBJ_LIST_UNIMPORTANT, false, nil,
             while oHit do
                 if o ~= oHit then
                     if oHit.oHeldState == HELD_FREE and obj_check_hitbox_overlap(o, oHit) then
-                        if (oHit.oInteractType == INTERACT_BREAKABLE or obj_is_attackable(oHit)) and obj_has_behavior_id(oHit, id_bhvBowser) == 0 then
+                        --if (oHit.oInteractType == INTERACT_BREAKABLE or obj_is_attackable(oHit)) and obj_has_behavior_id(oHit, id_bhvBowser) == 0 and obj_has_behavior_id(oHit, id_bhvEyerokHand) == 0 then
+                        if (oHit.oInteractType == INTERACT_BREAKABLE or obj_is_attackable(oHit)) and not is_no_hit_object(oHit) then
                             oHit.oInteractStatus = oHit.oInteractStatus | INT_STATUS_WAS_ATTACKED | INT_STATUS_INTERACTED | INT_STATUS_TOUCHED_BOB_OMB | ATTACK_PUNCH
                             play_kirby_sound(KIRBY_SOUND_HIT, o.header.gfx.pos, 0.5)
                             hasAttacked = 1

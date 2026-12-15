@@ -328,7 +328,20 @@ local function act_kirby_hurt(m, arg)
 	set_mario_animation(m, arg == 1 and MARIO_ANIM_FORWARD_SPINNING or MARIO_ANIM_BACKWARD_SPINNING)
 
 	if arg == 2 then
-		set_mario_particle_flags(m, PARTICLE_FIRE, 0)
+		if (m.area.terrainType & TERRAIN_MASK) ~= TERRAIN_SNOW and (m.flags & MARIO_METAL_CAP) == 0 and m.vel.y > 0 then
+			set_mario_particle_flags(m, PARTICLE_FIRE, 0)
+		elseif (m.area.terrainType & TERRAIN_MASK) == TERRAIN_SNOW then
+			local charDist = charSelect.character_get_current_number(m.playerIndex) == kirbyCharID and 48 or 150
+			if m.actionTimer % 3 == 0 then
+				for i = 0, 3 do
+					spawn_non_sync_object(id_bhvWhitePuff1, E_MODEL_WHITE_PARTICLE_SMALL, m.pos.x, m.pos.y + charDist, m.pos.z, function(o)
+						o.oVelY = 12 + 12 * random_float()
+						o.oForwardVel = 12 + 12 * random_float()
+						o.oMoveAngleYaw = random_u16()
+					end)
+				end
+			end
+		end
 	end
 
 	if m.actionTimer == 0 then
@@ -342,12 +355,12 @@ local function act_kirby_hurt(m, arg)
 		m.vel.x, m.vel.z = 0, 0
 	end
 
+	m.invincTimer = 60
 	m.forwardVel = -32 * (arg == 1 and -1 or 1)
 
 	local stepCase = perform_air_step(m, 0)
-	if stepCase == AIR_STEP_LANDED then -- ISSUE: hurting on a slope above lava can cause Kirby/Dedede's action timer to reset, causing them to bounce again.
-		m.invincTimer = 60
-		return set_mario_action(m, m.intendedMag > 0 and ACT_WALKING or ACT_STOMACH_SLIDE_STOP, 0)
+	if stepCase == AIR_STEP_LANDED then
+		set_mario_action(m, m.intendedMag > 0 and ACT_WALKING or ACT_STOMACH_SLIDE_STOP, 0) -- Reminder... when dealing with air steps, never return a set_mario_action.
 	elseif stepCase == AIR_STEP_HIT_WALL or stepCase == AIR_STEP_HIT_LAVA_WALL or m.wall ~= nil then
 		m.forwardVel = 0
 	end
@@ -357,7 +370,7 @@ local function act_kirby_hurt(m, arg)
 
 	m.actionTimer = m.actionTimer + 1
 	if m.actionTimer > 45 then
-		return set_mario_action(m, ACT_FREEFALL, 0)
+		set_mario_action(m, ACT_FREEFALL, 0)
 	end
 end
 
@@ -530,10 +543,10 @@ id_bhvGrandWarpStar = hook_behavior(nil, OBJ_LIST_DEFAULT, true, grand_warp_star
 -- DEBUG
 
 hook_event(HOOK_UPDATE, function()
-	local nearestBowser = obj_get_nearest_object_with_behavior_id(o, id_bhvBowser)
-	if nearestBowser then
-		nearestBowser.oHealth = 1
-	end
+	--local nearestBowser = obj_get_nearest_object_with_behavior_id(o, id_bhvBowser)
+	--if nearestBowser then
+		--nearestBowser.oHealth = 1
+	--end
 	if (gMarioStates[0].controller.buttonPressed & Y_BUTTON) ~= 0 then
 		level_trigger_warp(gMarioStates[0], WARP_OP_CREDITS_START)
 	end

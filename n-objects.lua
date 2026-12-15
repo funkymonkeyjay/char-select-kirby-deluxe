@@ -227,7 +227,7 @@ local function bhv_kirby_star_loop(o)
                     else
                         if oHit.oHeldState == HELD_FREE and oHit.oIntangibleTimer >= 0 then
                             if (oHit.oInteractType == INTERACT_BREAKABLE or oHit.oInteractType == INTERACT_BULLY or oHit.oInteractType == INTERACT_SPINY_WALKING or obj_is_attackable(oHit))
-                                and obj_has_behavior_id(oHit, id_bhvBowser) == 0 then
+                                and not is_no_hit_object(oHit) then
                                 hasAttacked = 1
                                 if oHit.oInteractType == INTERACT_BULLY then
                                     oHit.oFaceAngleYaw = o.oMoveAngleYaw
@@ -301,7 +301,7 @@ local function bhv_kirby_air_loop(o)
         while oHit do
             if o ~= oHit then
                 if oHit.oHeldState == HELD_FREE and obj_check_hitbox_overlap(o, oHit) then
-                    if (oHit.oInteractType == INTERACT_BREAKABLE or obj_is_attackable(oHit)) and obj_has_behavior_id(oHit, id_bhvBowser) == 0 then
+                    if (oHit.oInteractType == INTERACT_BREAKABLE or obj_is_attackable(oHit)) and not is_no_hit_object(oHit) then
                         oHit.oInteractStatus = oHit.oInteractStatus | INT_STATUS_WAS_ATTACKED | INT_STATUS_INTERACTED | INT_STATUS_TOUCHED_BOB_OMB | ATTACK_PUNCH
                         hasAttacked = 1
                     end
@@ -483,7 +483,7 @@ local function bhv_dedede_hammer_loop(o)
                                 --end
                                 if oHit.oHeldState == HELD_FREE and oHit.oIntangibleTimer >= 0 then
                                     if (oHit.oInteractType == INTERACT_BREAKABLE or oHit.oInteractType == INTERACT_BULLY or oHit.oInteractType == INTERACT_SPINY_WALKING or obj_is_attackable(oHit))
-                                        and obj_has_behavior_id(oHit, id_bhvBowser) == 0 then
+                                        and not is_no_hit_object(oHit) then
                                         if oHit.oInteractType == INTERACT_BULLY then
                                             oHit.oFaceAngleYaw = o.oMoveAngleYaw
                                             oHit.oMoveAngleYaw = oHit.oFaceAngleYaw
@@ -541,7 +541,7 @@ function bhv_dedede_shock_wave_loop(o)
                 local distanceToObject = lateral_dist_between_objects(o, oHit)
                 local distY = o.oPosY - oHit.oPosY
                 if (shockLow < distanceToObject and distanceToObject < shockHigh) and math.abs(distY) <= 100 and (oHit.header.gfx.node.flags & GRAPH_RENDER_INVISIBLE) == 0 then
-                    if (oHit.oInteractType == INTERACT_BREAKABLE or obj_is_attackable(oHit)) and obj_has_behavior_id(oHit, id_bhvBowser) == 0 then
+                    if (oHit.oInteractType == INTERACT_BREAKABLE or obj_is_attackable(oHit)) and not is_no_hit_object(oHit) then
                         oHit.oInteractStatus = oHit.oInteractStatus | INT_STATUS_WAS_ATTACKED | INT_STATUS_INTERACTED | INT_STATUS_TOUCHED_BOB_OMB | ATTACK_PUNCH
                     end
                 end
@@ -613,7 +613,7 @@ local function bhv_dedede_bouncing_fireball_flame_loop(o)
                 while oHit and list ~= OBJ_LIST_PLAYER do
                     if o ~= oHit then
                         if oHit.oHeldState == HELD_FREE and obj_check_hitbox_overlap(o, oHit) then
-                            if (oHit.oInteractType == INTERACT_BREAKABLE or obj_is_attackable(oHit)) and obj_has_behavior_id(oHit, id_bhvBowser) == 0 then
+                            if (oHit.oInteractType == INTERACT_BREAKABLE or obj_is_attackable(oHit)) and not is_no_hit_object(oHit) then
                                 oHit.oInteractStatus = oHit.oInteractStatus | INT_STATUS_WAS_ATTACKED | INT_STATUS_INTERACTED | INT_STATUS_TOUCHED_BOB_OMB | ATTACK_PUNCH
                                 play_sound(SOUND_GENERAL_FLAME_OUT, oHit.header.gfx.cameraToObject)
                             end

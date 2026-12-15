@@ -684,6 +684,7 @@ if charSelect then
 	charSelect.character_hook_moveset(dededeCharID, HOOK_ON_INTERACT, function(m) local idx = m.playerIndex; gPlayerSyncTable[idx].kirbyFallTimer_JJJ = 0 end)
 	
 	-- I sure do hope there'll be a hook someday for when an object sparwns that takes into consideration its ideal loading position.
+	--[[
 	local capList = {{id_bhvWingCap, kirbyCaps.wing, KIRBY_COPY_ANGEL}, {id_bhvMetalCap, kirbyCaps.metal, KIRBY_COPY_STEEL}, {id_bhvVanishCap, kirbyCaps.normal, KIRBY_COPY_GHOST}}
 	hook_event(HOOK_UPDATE, function ()
 		local oBox = obj_get_first_with_behavior_id(id_bhvExclamationBox)
@@ -704,6 +705,34 @@ if charSelect then
 				end
 			end
 			oBox = obj_get_next_with_same_behavior_id(oBox)
+		end
+	end)
+	]]
+
+	-- Special thanks to Coolio for suggesting this change!
+	local capObj, copyID, capID = nil, 0, 0
+	hook_event(HOOK_ON_OBJECT_LOAD, function (o)
+		local isWingCap = obj_has_behavior_id(o, id_bhvWingCap) ~= 0
+		local isMetalCap = obj_has_behavior_id(o, id_bhvMetalCap) ~= 0
+		local isVanishCap = obj_has_behavior_id(o, id_bhvVanishCap) ~= 0
+		if capObj and obj_has_behavior_id(o, id_bhvWhitePuffExplosion) ~= 0 then
+			local m = gMarioStates[network_local_index_from_global(capObj.globalPlayerIndex)]
+			if not is_moveset_off() and obj_get_model_id_extended(capObj) == capID then
+				if m.playerIndex == 0 then
+					spawn_sync_object(id_bhvKirbyAbilityStar_JJJ, E_MODEL_ABILITY_STAR, capObj.oPosX, capObj.oPosY, capObj.oPosZ, function (o) o.oMoveAngleYaw = capObj.oMoveAngleYaw; o.oBehParams = copyID end)
+				end
+				obj_mark_for_deletion(capObj)
+			end
+			capObj, copyID, capID = nil, 0, 0
+		elseif isWingCap or isMetalCap or isVanishCap then
+			capObj = o
+			if isWingCap then
+				copyID, capID = KIRBY_COPY_ANGEL, kirbyCaps.wing
+			elseif isMetalCap then
+				copyID, capID = KIRBY_COPY_STEEL, kirbyCaps.metal
+			else
+				copyID, capID = KIRBY_COPY_GHOST, kirbyCaps.normal
+			end
 		end
 	end)
 
