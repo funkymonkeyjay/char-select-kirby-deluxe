@@ -106,7 +106,7 @@ if charSelect then
 
 		-- gCurrLevelNum == LEVEL_BOWSER_1 || gCurrLevelNum == LEVEL_BOWSER_2
 		local currLevel = gNetworkPlayers[m.playerIndex].currLevelNum
-		if incomingAction == ACT_STAR_DANCE_EXIT and (currLevel == LEVEL_BOWSER_1 or currLevel == LEVEL_BOWSER_2) then return ACT_KIRBY_DANCE_KEY end
+		if (incomingAction == ACT_STAR_DANCE_EXIT or incomingAction == ACT_STAR_DANCE_WATER) and (currLevel == LEVEL_BOWSER_1 or currLevel == LEVEL_BOWSER_2) then return ACT_KIRBY_DANCE_KEY end
 		if incomingAction == ACT_JUMBO_STAR_CUTSCENE then gPlayerSyncTable[idx].kirbySplineFrame = 0; return ACT_KIRBY_JUMBO_STAR end
 		if (incomingAction == ACT_PULLING_DOOR or incomingAction == ACT_PUSHING_DOOR) and gPlayerSyncTable[idx].kirbyMouthCounter_JJJ < 0 then
 			return 1
@@ -791,9 +791,6 @@ if charSelect then
 			local nearestCourseExitKey = obj_get_nearest_object_with_behavior_id(m.marioObj, id_bhvBowserKeyCourseExit)
 			if nearestCourseExitKey and (nearestCourseExitKey.oPosX == m.pos.x and nearestCourseExitKey.oPosY == m.pos.y and nearestCourseExitKey.oPosZ == m.pos.z) and m.marioObj.header.gfx.animInfo.animID == CHAR_ANIM_THROW_CATCH_KEY then
 				m.actionState = 2
-				m.area.camera.cutscene = 0
-				--start_cutscene(m.area.camera, CUTSCENE_EXIT_PAINTING_SUCC)
-				--set_cutscene_focus(m.marioObj)
 				obj_mark_for_deletion(nearestCourseExitKey)
 			end
 		
@@ -886,8 +883,13 @@ if charSelect then
 
 		-- Piece of code I found on "Coop Central" by "@.kristy.", originally from Sonic Rebooted which, before that, was from Pasta Castle.
 		if m.action == ACT_KIRBY_INHALE or m.action == ACT_DEDEDE_DIVE_SLIDE then
+			local facingDYaw = m.faceAngle.y - o.oMoveAngleYaw
+            local bowserHoldCond = facingDYaw >= -0x5555 and facingDYaw <= 0x5555
+
 			if (intType & (INTERACT_GRABBABLE) ~= 0) and o.oInteractionSubtype & (INT_SUBTYPE_NOT_GRABBABLE) == 0
-			 and not (obj_has_behavior_id(o, id_bhvBobomb) ~= 0 or (obj_has_behavior_id(o, id_bhvUkiki) ~= 0 and o.oBehParams2ndByte == UKIKI_CAP)) then
+			 and not (obj_has_behavior_id(o, id_bhvBobomb) ~= 0
+			 or (obj_has_behavior_id(o, id_bhvBowser) ~= 0 and not bowserHoldCond)
+			 or (obj_has_behavior_id(o, id_bhvUkiki) ~= 0 and o.oBehParams2ndByte == UKIKI_CAP)) then
 				m.interactObj = o
 				m.input = m.input | INPUT_INTERACT_OBJ_GRABBABLE
 				if o.oSyncID ~= 0 then

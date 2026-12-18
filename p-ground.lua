@@ -203,6 +203,8 @@ local allowedBehaviors = {
 	end, deleteOnDetect = false}, 
 	{id = id_bhvKirbyAbilityStar_JJJ, canRotate = false, canEat = true,                                                   allowSuckFunc = true,                                                                            deleteOnDetect = false, ability = -1}, 
 	{id = id_bhvKirbyDropStar_JJJ,    canRotate = false, canEat = true,                                                   allowSuckFunc = true,                                                                            deleteOnDetect = false}, 
+	{id = id_bhvButterfly,            canRotate = false, canEat = true,                                                   allowSuckFunc = true,                                                                            deleteOnDetect = false, isNPC = true, ability = KIRBY_COPY_GHOST}, 
+	{id = id_bhvTripletButterfly,     canRotate = false, canEat = true,                                                   allowSuckFunc = true,                                                                            deleteOnDetect = false, isNPC = true, ability = KIRBY_COPY_GHOST}, 
 }
 
 _G.kirbyDeluxe.hook_inhale_behavior = function (id, canRotate, canEat, allowSuckFunc, deleteOnDetect, onEatFunc, onEatStart, timer, isNPC, ability) -- Allows the modder to hook a custom behavior for Kirby to inhale.

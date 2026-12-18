@@ -23,6 +23,7 @@ KIRBY_SOUND_SLIDE =       audio_sample_load("SOUND_SLIDE_KICK.ogg")
 KIRBY_SOUND_HURT =        audio_sample_load("SOUND_HURT.ogg")
 KIRBY_SOUND_1UP =         audio_sample_load("SOUND_1UP.ogg")
 KIRBY_SOUND_REMOVE =      audio_sample_load("SOUND_REMOVE.ogg")
+KIRBY_SOUND_DOOR =        audio_sample_load("SOUND_DOOR.ogg")
 
 DEDEDE_SOUND_INHALE = audio_sample_load("SOUND_INHALE_DDD.ogg")
 
@@ -38,7 +39,7 @@ local VOICE_KIRBY_BOWSER =       audio_sample_load('VOICE_BOWSER.ogg')
 local VOICE_KIRBY_BOWSER_THROW = audio_sample_load('VOICE_BOWSER_THROW.ogg')
 local VOICE_KIRBY_YAHOO =        audio_sample_load('VOICE_LETSAGO3.ogg')
 
-local function checkBowserThrow(m, origReturn)
+local function check_bowser_throw(m, origReturn)
 	if m.playerIndex == 0 and m.action == ACT_HOLDING_BOWSER and gNetworkPlayers[0].currLevelNum == LEVEL_BOWSER_3 then
 		local nearestBowser = cur_obj_nearest_object_with_behavior(get_behavior_from_id(id_bhvBowser))
 		if nearestBowser.oHealth == 1 then
@@ -78,8 +79,8 @@ KIRBY_VOICETABLE = {
 	[CHAR_SOUND_GROUND_POUND_WAH] =   'VOICE_ATTACK.ogg', 
 	[CHAR_SOUND_WAH2] =               'VOICE_BIG_THROW.ogg', 
 	[CHAR_SOUND_HRMM] =               'VOICE_LIFT.ogg', 
-	[CHAR_SOUND_HERE_WE_GO] =         function (m) return checkBowserThrow(m, m.action == ACT_HOLDING_BOWSER and VOICE_KIRBY_BOWSER or VOICE_KIRBY_HERE_WE_GO) end, 
-	[CHAR_SOUND_SO_LONGA_BOWSER] =    function (m) return checkBowserThrow(m, VOICE_KIRBY_BOWSER) end, 
+	[CHAR_SOUND_HERE_WE_GO] =         function (m) return check_bowser_throw(m, m.action == ACT_HOLDING_BOWSER and VOICE_KIRBY_BOWSER or VOICE_KIRBY_HERE_WE_GO) end, 
+	[CHAR_SOUND_SO_LONGA_BOWSER] =    function (m) return check_bowser_throw(m, VOICE_KIRBY_BOWSER) end, 
 	[CHAR_SOUND_ATTACKED] =     {'VOICE_HURT.ogg', 'VOICE_HURT3.ogg', 'VOICE_HURT2.ogg'}, 
 	[CHAR_SOUND_PANTING] =      'VOICE_PANT.ogg', 
 	[CHAR_SOUND_ON_FIRE] =      'VOICE_BURNING.ogg', 
@@ -449,6 +450,15 @@ _G.kirbyDeluxe = {}
 _G.kirbyDeluxe.add_anim_to_mouth = function (index, func_or_index) kirbyAnims.mouth[index] = func_or_index end
 --kirbyDeluxe.addAnimToMouth(CHAR_ANIM_A_POSE, 4)
 
+-- DOOR TRANSITION SOUND
+hook_event(HOOK_ON_SCREEN_TRANSITION, function (type)
+	local currChar = charSelect.character_get_current_number()
+	if not (currChar == kirbyCharID or currChar == dededeCharID) then return end
+	if type == WARP_TRANSITION_FADE_INTO_CIRCLE then
+		play_kirby_sound(KIRBY_SOUND_DOOR, gGlobalSoundSource, 2)
+	end
+end)
+
 -- MISC. FUNCTIONS
 function get_player_count()
 	local count = 0
@@ -468,7 +478,7 @@ function is_moveset_off() -- Global function to check if movesets are off or res
 	--return charSelect.get_options_status(charSelect.optionTableRef.localMoveset) == 0
 end
 
-function play_kirby_sound(m, pos, vol)
+function play_kirby_sound(modAudio, pos, vol)
 	if is_game_paused() or charSelect.is_menu_open() then return end
-	return audio_sample_play(m, pos, vol or 1)
+	return audio_sample_play(modAudio, pos, vol or 1)
 end

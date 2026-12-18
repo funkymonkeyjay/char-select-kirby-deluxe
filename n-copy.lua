@@ -3,13 +3,15 @@
 
 --gPlayerSyncTable[0].kirbyIsAbilityAction = false
 
-ACT_KIRBY_GHOST = allocate_mario_action(ACT_FLAG_INVULNERABLE | ACT_FLAG_SWIMMING_OR_FLYING | ACT_FLAG_METAL_WATER)
-ACT_KIRBY_GHOST_DASH = allocate_mario_action(ACT_FLAG_INVULNERABLE | ACT_FLAG_SWIMMING_OR_FLYING | ACT_FLAG_ATTACKING | ACT_FLAG_METAL_WATER)
+ACT_KIRBY_GHOST = allocate_mario_action(ACT_FLAG_SWIMMING_OR_FLYING | ACT_FLAG_METAL_WATER)
+ACT_KIRBY_GHOST_DASH = allocate_mario_action(ACT_FLAG_SWIMMING_OR_FLYING | ACT_FLAG_ATTACKING | ACT_FLAG_METAL_WATER)
 
 hook_event(HOOK_ALLOW_FORCE_WATER_ACTION, function(m, isWater) if m.action == ACT_KIRBY_GHOST or m.action == ACT_KIRBY_GHOST_DASH then return false end end)
 
 local toApplyVel = 0
 function act_kirby_ghost(m)
+    local isNotInCutscene = m.area.camera.cutscene == 0
+    
 	local p = gPlayerSyncTable[m.playerIndex]
     if p.kirbyCopyAbility_JJJ ~= KIRBY_COPY_GHOST then
         m.vel.y = 0
@@ -23,10 +25,12 @@ function act_kirby_ghost(m)
     end
 
     local verticalDir = 0
-    if (m.controller.buttonDown & A_BUTTON) ~= 0 and m.pos.y < gPlayerSyncTable[m.playerIndex].kirbyPuffCeiling_JJJ then
-        verticalDir = 24
-    elseif (m.controller.buttonDown & Z_TRIG) ~= 0 then
-        verticalDir = -24
+    if isNotInCutscene then
+        if (m.controller.buttonDown & A_BUTTON) ~= 0 and m.pos.y < gPlayerSyncTable[m.playerIndex].kirbyPuffCeiling_JJJ then
+            verticalDir = 24
+        elseif (m.controller.buttonDown & Z_TRIG) ~= 0 then
+            verticalDir = -24
+        end
     end
     toApplyVel = math.lerp(toApplyVel, verticalDir, 0.1)
     m.vel.y = toApplyVel
@@ -40,7 +44,7 @@ function act_kirby_ghost(m)
 
     local toSpeed = m.intendedMag/32 * 32
 
-    if (m.controller.buttonPressed & B_BUTTON) ~= 0 then
+    if (m.controller.buttonPressed & B_BUTTON) ~= 0 and isNotInCutscene then
         return set_mario_action(m, ACT_KIRBY_GHOST_DASH, 0)
     end
 
@@ -344,11 +348,13 @@ kirbyAbilityHooks = {
             end
         end,
         [HOOK_BEFORE_SET_MARIO_ACTION] = function (m, incomingAction)
-            if incomingAction ~= ACT_KIRBY_GHOST and incomingAction ~= ACT_KIRBY_HELLO and (incomingAction & ACT_FLAG_INTANGIBLE) == 0 and not (incomingAction == ACT_DECELERATING or incomingAction == ACT_KIRBY_GHOST_DASH) then
-                --if incomingAction == ACT_STAR_DANCE_EXIT or incomingAction == ACT_STAR_DANCE_NO_EXIT then
-                    --return ACT_STAR_DANCE_WATER
-                --end
-                return set_mario_action(m, ACT_KIRBY_GHOST, 0)
+            local currLevel = gNetworkPlayers[m.playerIndex].currLevelNum
+		    if incomingAction == ACT_STAR_DANCE_EXIT and (currLevel == LEVEL_BOWSER_1 or currLevel == LEVEL_BOWSER_2) then return ACT_KIRBY_DANCE_KEY end
+
+            if incomingAction ~= ACT_KIRBY_GHOST_DASH and incomingAction ~= ACT_KIRBY_HELLO and incomingAction ~= ACT_READING_NPC_DIALOG
+            and incomingAction ~= ACT_READING_AUTOMATIC_DIALOG and incomingAction ~= ACT_READING_SIGN and incomingAction ~= ACT_DECELERATING and (incomingAction & ACT_FLAG_INTANGIBLE) == 0 then
+                --return set_mario_action(m, ACT_KIRBY_GHOST, 0)
+                return ACT_KIRBY_GHOST
             end
 		end,
         [HOOK_ALLOW_INTERACT] = function (m, o, intType)

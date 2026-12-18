@@ -117,7 +117,7 @@ function act_kirby_dance_key(m)
 	if m.actionTimer == 1 and m.playerIndex == 0 then
 		camera_freeze()
 		disable_background_sound()
-		if (m.health >> 8) < 8 then
+		if m.health ~= 0x880 then
 			play_sound(SOUND_GENERAL_HEART_SPIN, m.marioObj.header.gfx.cameraToObject)
 			m.healCounter = 31
 		end
@@ -542,6 +542,7 @@ id_bhvGrandWarpStar = hook_behavior(nil, OBJ_LIST_DEFAULT, true, grand_warp_star
 
 -- DEBUG
 
+--[[
 hook_event(HOOK_UPDATE, function()
 	--local nearestBowser = obj_get_nearest_object_with_behavior_id(o, id_bhvBowser)
 	--if nearestBowser then
@@ -551,3 +552,4 @@ hook_event(HOOK_UPDATE, function()
 		level_trigger_warp(gMarioStates[0], WARP_OP_CREDITS_START)
 	end
 end)
+]]
