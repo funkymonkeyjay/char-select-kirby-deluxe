@@ -57,8 +57,8 @@ local function puffHazardSurface(m, type) -- Hacky bugfix for quicksand death on
 	local currChar = charSelect.character_get_current_number(m.playerIndex)
 	if not (currChar == kirbyCharID or currChar == dededeCharID) then return end
 	if (type == HAZARD_TYPE_QUICKSAND or type == SURFACE_INSTANT_QUICKSAND or type == SURFACE_DEEP_QUICKSAND)
-	and (m.action & ACT_FLAG_CUSTOM_ACTION) ~= 0 and (m.action & (ACT_FLAG_AIR | ACT_FLAG_SWIMMING_OR_FLYING | ACT_FLAG_ALLOW_VERTICAL_WIND_ACTION | ACT_FLAG_CONTROL_JUMP_HEIGHT)) ~= 0
-	and m.pos.y ~= m.floorHeight then
+	and (((m.action & ACT_FLAG_CUSTOM_ACTION) ~= 0 and (m.action & (ACT_FLAG_AIR | ACT_FLAG_SWIMMING_OR_FLYING | ACT_FLAG_ALLOW_VERTICAL_WIND_ACTION | ACT_FLAG_CONTROL_JUMP_HEIGHT)) ~= 0
+	and m.pos.y ~= m.floorHeight) or (m.action & (ACT_FLAG_RIDING_SHELL | ACT_FLAG_CUSTOM_ACTION)) ~= 0) then
 		return false
 	end
 	if type == HAZARD_TYPE_LAVA_FLOOR then

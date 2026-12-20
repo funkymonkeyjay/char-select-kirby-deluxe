@@ -76,6 +76,16 @@ if charSelect then
 			end
 		end
 
+		if (incomingAction & (ACT_FLAG_CUSTOM_ACTION | ACT_FLAG_RIDING_SHELL)) == 0 and m.area.camera and gLakituState and m.playerIndex == 0 then
+			m.area.camera.mode = CAMERA_MODE_NEWCAM
+       		gLakituState.mode = CAMERA_MODE_NEWCAM
+		end
+
+		if incomingAction == ACT_RIDING_SHELL_GROUND or incomingAction == ACT_RIDING_SHELL_FALL or incomingAction == ACT_RIDING_SHELL_JUMP then
+			m.forwardVel = 0
+			return ACT_KIRBY_AIRRIDE
+		end
+
 		if m.action == ACT_KIRBY_SWIM then m.forwardVel = math.clamp(m.forwardVel, -16, 16) end
 
 		if incomingAction == ACT_GROUND_POUND_LAND and currChar == dededeCharID and (m.flags & MARIO_METAL_CAP) ~= 0 and idx == 0 then

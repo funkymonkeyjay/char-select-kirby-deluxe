@@ -385,12 +385,14 @@ local function bhv_dedede_hammer_init(o)
     o.oBuoyancy = 0
     o.oVelY = 0
     
+    local sizeMult = o.oDededeHitEnemy == 2 and 2 or 1
+
     local hitbox = get_temp_object_hitbox()
-    hitbox.hurtboxRadius = 100
-    hitbox.hurtboxHeight = 150
+    hitbox.hurtboxRadius = 100 / sizeMult
+    hitbox.hurtboxHeight = 150 / sizeMult
     hitbox.downOffset = 0
-    hitbox.radius = 100
-    hitbox.height = 150
+    hitbox.radius = 100 / sizeMult
+    hitbox.height = 150 / sizeMult
     hitbox.damageOrCoinValue = 1
     obj_set_hitbox(o, hitbox)
     
@@ -400,15 +402,16 @@ end
 local function bhv_dedede_hammer_loop(o)
     local m = get_mario_state_from_object(o.parentObj)
     if not m then return end
-    if (o.oDededeHitEnemy and o.oDededeHitEnemy == 1) or (o.oEnemyLakituBlinkTimer and o.oEnemyLakituBlinkTimer == 2) then
+    if (o.oDededeHitEnemy and (o.oDededeHitEnemy == 1 or o.oDededeHitEnemy == 2)) or (o.oEnemyLakituBlinkTimer and o.oEnemyLakituBlinkTimer == 2) then
         local frame = m.marioObj.header.gfx.animInfo.animFrame
-        if m.action ~= ACT_DEDEDE_HAMMER_SPIN and (m.action ~= ACT_DEDEDE_HAMMER_AIR or o.oTimer > 5) and m.action ~= ACT_GROUND_POUND and (m.action ~= ACT_GROUND_POUND_LAND or frame >= 3) then
+        if m.action ~= ACT_DEDEDE_HAMMER_SPIN and (m.action ~= ACT_DEDEDE_HAMMER_AIR or o.oTimer > 5) and m.action ~= ACT_GROUND_POUND and (m.action ~= ACT_GROUND_POUND_LAND or frame >= 3) and m.action ~= ACT_KIRBY_AIRRIDE_SPIN then
             obj_mark_for_deletion(o)
             return
         end
-        o.oPosX = m.pos.x + sins(m.marioObj.header.gfx.angle.y) * 200
+        
+        o.oPosX = m.pos.x + sins(m.marioObj.header.gfx.angle.y) * (o.oDededeHitEnemy == 2 and 100 or 200)
         o.oPosY = m.pos.y
-        o.oPosZ = m.pos.z + coss(m.marioObj.header.gfx.angle.y) * 200
+        o.oPosZ = m.pos.z + coss(m.marioObj.header.gfx.angle.y) * (o.oDededeHitEnemy == 2 and 100 or 200)
     else
         if o.oTimer > 5 then
             obj_mark_for_deletion(o)

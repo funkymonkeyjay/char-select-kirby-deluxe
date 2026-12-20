@@ -280,7 +280,7 @@ local ACCEPTABLE_DIST = 700
 local EAT_DIST = 215
 local PLAYER_INHALE_MULT = 0.75
 
-local prevStickInput = false -- I worry that this might not work exactly in actual multiplayer, should I put this in a gPlayerSyncTable entry?
+local sPrevStickInput = false -- I worry that this might not work exactly in actual multiplayer, should I put this in a gPlayerSyncTable entry?
 function act_being_inhaled(m)
 	local BUTTON_PRESS_LIMIT = 8
 	local BUTTON_PRESS_TIME = 30
@@ -361,13 +361,13 @@ function act_being_inhaled(m)
 		m.actionTimer = math.max(m.actionTimer - 1, 0)
 		if m.actionTimer <= 0 then m.actionArg = 0 end
 
-		local stickFlippedCond = prevStickInput ~= (m.input & INPUT_ZERO_MOVEMENT)
+		local stickFlippedCond = sPrevStickInput ~= (m.input & INPUT_ZERO_MOVEMENT)
 		local buttonPressCond = (m.input & (INPUT_A_PRESSED | INPUT_B_PRESSED | INPUT_Z_PRESSED)) ~= 0 or stickFlippedCond or gPlayerSyncTable[mOther.playerIndex].kirbyMouthCounter_JJJ == 0
 		if buttonPressCond then
 			if m.actionTimer <= 0 then play_character_sound(m, CHAR_SOUND_UH); m.actionTimer = BUTTON_PRESS_TIME end
 			m.actionArg = m.actionArg + 1
 		end
-		prevStickInput = m.input & INPUT_ZERO_MOVEMENT
+		sPrevStickInput = m.input & INPUT_ZERO_MOVEMENT
 	end
 	obj_update_gfx_pos_and_angle(o)
 	m.pos.x, m.pos.y, m.pos.z = o.oPosX, o.oPosY, o.oPosZ

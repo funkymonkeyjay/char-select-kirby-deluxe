@@ -454,7 +454,7 @@ _G.kirbyDeluxe.add_anim_to_mouth = function (index, func_or_index) kirbyAnims.mo
 hook_event(HOOK_ON_SCREEN_TRANSITION, function (type)
 	local currChar = charSelect.character_get_current_number()
 	if not (currChar == kirbyCharID or currChar == dededeCharID) then return end
-	if type == WARP_TRANSITION_FADE_INTO_CIRCLE then
+	if type == WARP_TRANSITION_FADE_INTO_CIRCLE and (gMarioStates[0].action & ACT_FLAG_AIR) == 0 then
 		play_kirby_sound(KIRBY_SOUND_DOOR, gGlobalSoundSource, 2)
 	end
 end)
