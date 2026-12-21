@@ -361,6 +361,7 @@ if charSelect then
 			ACT_FLAG_WATER_OR_TEXT, 
 			ACT_FLAG_BUTT_OR_STOMACH_SLIDE, 
 			ACT_FLAG_HANGING, 
+			ACT_FLAG_RIDING_SHELL, 
 		}
 		for i = 1, #prohibitedFlags do
 			if allowedFlags then

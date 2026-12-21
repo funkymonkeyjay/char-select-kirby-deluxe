@@ -1,0 +1,15 @@
+extern const GeoLayout air_ride_star_geo[];
+extern u8 air_ride_star_star_surface_rgba16_ci8[];
+extern u8 air_ride_star_star_surface_rgba16_pal_rgba16[];
+extern u8 air_ride_star_AirRideWarpStarBoosters_ci4[];
+extern u8 air_ride_star_AirRideWarpStarBoosters_pal_rgba16[];
+extern Vtx air_ride_star_Air_Ride_Machine_DL_mesh_layer_1_vtx_0[25];
+extern Gfx air_ride_star_Air_Ride_Machine_DL_mesh_layer_1_tri_0[];
+extern Vtx air_ride_star_Air_Ride_Machine_DL_mesh_layer_5_vtx_0[16];
+extern Gfx air_ride_star_Air_Ride_Machine_DL_mesh_layer_5_tri_0[];
+extern Gfx mat_air_ride_star_Star[];
+extern Gfx mat_revert_air_ride_star_Star[];
+extern Gfx mat_air_ride_star_Air_Ride_Boosters[];
+extern Gfx mat_revert_air_ride_star_Air_Ride_Boosters[];
+extern Gfx air_ride_star_Air_Ride_Machine_DL_mesh_layer_1[];
+extern Gfx air_ride_star_Air_Ride_Machine_DL_mesh_layer_5[];
