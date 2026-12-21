@@ -35,7 +35,8 @@ id_bhvKirbyDropStar_JJJ = hook_behavior(nil, OBJ_LIST_LEVEL, false, bhv_kirby_dr
 local function is_local_or_kirby(o)
     local m = nearest_mario_state_to_object(o)
     local currChar = charSelect.character_get_current_number(m.playerIndex)
-    return m.playerIndex == 0 and (currChar == kirbyCharID or currChar == dededeCharID) and not (is_moveset_off() or o.oHealth <= 0)
+    return m.playerIndex == 0 and (currChar == kirbyCharID or currChar == dededeCharID) and not (is_moveset_off() or charSelect.is_menu_open())
+    -- "charSelect.is_menu_open()" added to prevent Bowser from getting "hit" whenever you change into Kirby/Dedede from another character.
 end
 
 _G.kirbyDeluxe.spawn_drop_star = function (o, x, y, z, amount, radius, yaw)
@@ -109,7 +110,7 @@ _G.kirbyDeluxe.init_boss_subhealth_system = function (o, health, starSpawnTimer)
 end
 
 _G.kirbyDeluxe.update_boss_subhealth_system = function (o, radius, fullInvicFrames, fullHealth, hurtFunction, allowHurtFunction, playDefeatSound)
-    if not is_local_or_kirby(o) then return end
+    if not is_local_or_kirby(o) or o.oHealth <= 0 then return end
 
     if o.oKirbyInvicFrames > 0 then
         if o.oKirbyInvicFrames % 2 == 0 then
@@ -361,19 +362,20 @@ end, function (o)
         kirbyDeluxe.spawn_drop_star_timer(o, 15, o.oPosX, o.oPosY, o.oPosZ)
     end
 
-    if o.unused1 == 1 then -- Prevents Bowser from flying off stage and possibly rendering him a "zombie".
+    if o.oKirbyInvicFrames == -1992 then -- Prevents Bowser from flying off stage and possibly rendering him a "zombie".
         local hitMineCond = o.oAction == BOWSER_ACT_HIT_MINE or o.oAction == BOWSER_ACT_DEAD
-        if hitMineCond and o.unused1 == 1 then
+        if hitMineCond then
             o.oForwardVel = 0
             if o.oSubAction < 3 then
                 o.oMoveAngleYaw = o.oFaceAngleYaw
             end
         else
-            o.unused1 = 0
+            o.oKirbyInvicFrames = 0
         end
     end
 
     kirbyDeluxe.update_boss_subhealth_system(o, BOWSER_RADIUS, BOWSER_INVINC_FRAMES, BOWSER_FULL_HEALTH, function (o)
+        o.oKirbyInvicFrames = -1992
         if o.oHealth > 1 then create_sound_spawner(SOUND_ACTION_FLYING_FAST) end
         o.oHealth = o.oHealth - 1
         if o.oHealth <= 0 then
@@ -381,9 +383,7 @@ end, function (o)
         else
             o.oAction = BOWSER_ACT_HIT_MINE
         end
-        o.oSubAction = 2
         o.oForwardVel = 0
-        o.unused1 = 1
         o.oFaceAngleYaw = o.oMoveAngleYaw
         if is_nearest_mario_state_to_object(gMarioStates[0], o) then
             network_send_object(o, true)
@@ -396,7 +396,7 @@ hook_event(HOOK_ON_OBJECT_UNLOAD, function (o)
     if obj_has_behavior_id(o, id_bhvFlameBowser) == 0 and obj_has_behavior_id(o, id_bhvFlameLargeBurningOut) == 0 then return end
     local nearestBowser = obj_get_nearest_object_with_behavior_id(o, id_bhvBowser)
     if nearestBowser.oBehParams2ndByte == 2 and nearestBowser.oHealth == 1 then return end
-    if random_float() < 0.175 then
+    if random_float() < 0.075 then
         kirbyDeluxe.spawn_drop_star(o, o.oPosX, o.oPosY, o.oPosZ)
     end
 end)

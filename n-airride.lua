@@ -43,7 +43,7 @@ end
 
 local function tilt_body_airride(m)
     local e = gStateExtras[m.playerIndex]
-    --tilt_body_ground_shell(m, 0)
+    --if m.intendedMag > 0 and m.controller.stickY > -16 then
     if m.intendedMag > 0 then
         m.faceAngle.y = approach_s16_symmetric(m.faceAngle.y, m.intendedYaw, 0x300)
         local dirAngle = (m.controller.stickX / 64) * 0x875
@@ -105,8 +105,34 @@ function act_kirby_airride(m)
 
     if (m.input & INPUT_Z_PRESSED) ~= 0 then
         mario_stop_riding_object(m)
-        set_mario_action(m, ACT_IDLE, 0)
+        gPlayerSyncTable[m.playerIndex].kirbyDodgeStick = true
+        play_kirby_sound(KIRBY_SOUND_REMOVE, m.pos, 0.75)
+        m.particleFlags = m.particleFlags | PARTICLE_SPARKLES
+        for i = 1, 10 do
+            spawn_non_sync_object(id_bhvBreakBoxTriangle, E_MODEL_SPARKLES, m.pos.x, m.pos.y, m.pos.z, function (o) 
+                o.oAnimState = 3
+                o.oPosY = o.oPosY + 50
+                o.oMoveAngleYaw = random_u16()
+                o.oFaceAngleYaw = o.oMoveAngleYaw
+                o.oFaceAnglePitch = random_u16()
+                o.oVelY = random_f32_around_zero(20)
+                o.oAngleVelPitch = 0x80 * (random_float() + 50)
+                o.oForwardVel = 10
+                obj_scale(o, 0.75)
+            end)
+        end
+        return set_mario_action(m, ACT_CROUCH_SLIDE, 0)
     end
+
+    --[[
+    if (m.input & INPUT_A_DOWN) ~= 0 and m.controller.stickY < 0 and math.abs(m.controller.stickX) < 15 and m.actionState == 0 then
+        mario_stop_riding_object(m)
+        m.forwardVel = -20
+        m.vel.y = 40
+        play_character_sound(m, CHAR_SOUND_YAH_WAH_HOO)
+        return set_mario_action(m, ACT_FREEFALL, 0)
+    end
+    ]]
 
     set_mario_animation(m, m.actionState == 0 and CHAR_ANIM_KIRBY_AIRRIDE_IDLE or CHAR_ANIM_KIRBY_AIRRIDE_CHARGE)
     update_airride_speed(m)
@@ -148,8 +174,7 @@ function act_kirby_airride(m)
         m.actionState = 1
     elseif m.actionState == 1 then
         if m.actionTimer >= 9 then
-            play_sound(SOUND_GENERAL_STAR_APPEARS, m.marioObj.header.gfx.cameraToObject)
-            -- SOUND_GENERAL_STAR_APPEARS
+            play_sound(SOUND_GENERAL_CASTLE_TRAP_OPEN, m.marioObj.header.gfx.cameraToObject)
             m.particleFlags = m.particleFlags | PARTICLE_VERTICAL_STAR
             m.forwardVel = 96
         end
@@ -310,9 +335,25 @@ id_bhvKoopaShell = hook_behavior(id_bhvKoopaShell, OBJ_LIST_LEVEL, false, nil, f
         if (currChar == kirbyCharID or currChar == dededeCharID) and not is_moveset_off() then
             if obj_get_model_id_extended(o) ~= E_MODEL_AIR_RIDE then
                 spawn_non_sync_object(id_bhvMistCircParticleSpawner, E_MODEL_NONE, m.pos.x, m.pos.y, m.pos.z, nil)
-                play_sound(SOUND_GENERAL_PAINTING_EJECT, m.marioObj.header.gfx.cameraToObject)
+
+                play_kirby_sound(KIRBY_SOUND_COPY, m.pos, 1)
+                m.particleFlags = m.particleFlags | PARTICLE_SPARKLES
+                for i = 1, 10 do
+                    spawn_non_sync_object(id_bhvBreakBoxTriangle, E_MODEL_SPARKLES, m.pos.x, m.pos.y, m.pos.z, function (o) 
+                        o.oAnimState = 3
+                        o.oPosY = o.oPosY + 50
+                        o.oMoveAngleYaw = random_u16()
+                        o.oFaceAngleYaw = o.oMoveAngleYaw
+                        o.oFaceAnglePitch = random_u16()
+                        o.oVelY = random_f32_around_zero(20)
+                        o.oAngleVelPitch = 0x80 * (random_float() + 50)
+                        o.oForwardVel = 10
+                        obj_scale(o, 0.75)
+                    end)
+                end
+
                 obj_set_model_extended(o, E_MODEL_AIR_RIDE)
-                play_character_sound(m, CHAR_SOUND_HERE_WE_GO)
+                --play_character_sound(m, CHAR_SOUND_HERE_WE_GO)
             end
             if m.action == ACT_KIRBY_AIRRIDE_AIR then
                 obj_copy_angle(o, m.marioObj)

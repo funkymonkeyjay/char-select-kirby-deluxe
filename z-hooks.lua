@@ -111,7 +111,7 @@ if charSelect then
 		end
 
 		if incomingAction == ACT_START_CROUCHING or incomingAction == ACT_CROUCH_SLIDE then
-			play_kirby_sound(KIRBY_SOUND_LAND, m.pos, 0.125)
+			play_kirby_sound(KIRBY_SOUND_LAND, m.pos, 0.375)
 		end
 
 		-- gCurrLevelNum == LEVEL_BOWSER_1 || gCurrLevelNum == LEVEL_BOWSER_2
