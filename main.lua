@@ -385,25 +385,38 @@ charSelect.character_add_texture_replacement(dededeCharID, "texture_transition_m
 
 -- CONFIG
 gGlobalSyncTable.kirbyUnusualObjects = false
+gGlobalSyncTable.kirbyCanAirRide = true
 
 OPTION_UNUSUAL_OBJS = charSelect.add_option("Inhale Unusuals", nil, nil, nil, {"Allows Kirby/Dedede", "To Inhale Unusual Objects", "(Host Only)"}, false)
+OPTION_AIR_RIDE =     charSelect.add_option("Allow Air Ride", nil, nil, nil, {"Allows Air Ride Mechanic", "on Koopa Shells for Kirby/Dedede", "(Host Only)"}, false)
 charSelect.get_option(OPTION_UNUSUAL_OBJS).lock = function () if not network_is_server() then return "Host Only" end end
+charSelect.get_option(OPTION_AIR_RIDE).lock =     function () if not network_is_server() then return "Host Only" end end
 
 if network_is_server() then -- Loads a host's config.
 	-- Loading config.
-	local configName = "kirbyDeluxeUnusualCond_JJJ"
-	if mod_storage_exists(configName) then gGlobalSyncTable.kirbyUnusualObjects = mod_storage_load_bool(configName) end
-	mod_storage_save_bool(configName, gGlobalSyncTable.kirbyUnusualObjects)
+	local configNameUnusual = "kirbyDeluxeUnusualCond_JJJ"
+	if mod_storage_exists(configNameUnusual) then gGlobalSyncTable.kirbyUnusualObjects = mod_storage_load_bool(configNameUnusual) end
+	mod_storage_save_bool(configNameUnusual, gGlobalSyncTable.kirbyUnusualObjects)
+
+	local configNameAirRide = "kirbyDeluxeAirRide_JJJ"
+	if mod_storage_exists(configNameAirRide) then gGlobalSyncTable.kirbyCanAirRide = mod_storage_load_bool(configNameAirRide) end
+	mod_storage_save_bool(configNameAirRide, gGlobalSyncTable.kirbyCanAirRide)
 
 	-- Setting config on start.
 	charSelect.set_options_status(OPTION_UNUSUAL_OBJS, gGlobalSyncTable.kirbyUnusualObjects and 1 or 0)
+	charSelect.set_options_status(OPTION_AIR_RIDE,     gGlobalSyncTable.kirbyCanAirRide     and 1 or 0)
 
 	-- Updating config.
-	local prevCond = gGlobalSyncTable.kirbyUnusualObjects
+	local prevCondUnusual = gGlobalSyncTable.kirbyUnusualObjects
+	local prevCondAirRide = gGlobalSyncTable.kirbyCanAirRide
     hook_event(HOOK_UPDATE, function()
 		gGlobalSyncTable.kirbyUnusualObjects = charSelect.get_options_status(OPTION_UNUSUAL_OBJS) ~= 0
-		if gGlobalSyncTable.kirbyUnusualObjects ~= prevCond then mod_storage_save_bool(configName, gGlobalSyncTable.kirbyUnusualObjects) end
-		prevCond = gGlobalSyncTable.kirbyUnusualObjects
+		if gGlobalSyncTable.kirbyUnusualObjects ~= prevCondUnusual then mod_storage_save_bool(configNameUnusual, gGlobalSyncTable.kirbyUnusualObjects) end
+		prevCondUnusual = gGlobalSyncTable.kirbyUnusualObjects
+
+		gGlobalSyncTable.kirbyCanAirRide = charSelect.get_options_status(OPTION_AIR_RIDE) ~= 0
+		if gGlobalSyncTable.kirbyCanAirRide ~= prevCondAirRide then mod_storage_save_bool(configNameAirRide, gGlobalSyncTable.kirbyCanAirRide) end
+		prevCondAirRide = gGlobalSyncTable.kirbyCanAirRide
 	end)
 end
 

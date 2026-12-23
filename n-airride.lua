@@ -332,7 +332,7 @@ id_bhvKoopaShell = hook_behavior(id_bhvKoopaShell, OBJ_LIST_LEVEL, false, nil, f
         local m = gMarioStates[o.heldByPlayerIndex]
         if not m then return end
         local currChar = charSelect.character_get_current_number(m.playerIndex)
-        if (currChar == kirbyCharID or currChar == dededeCharID) and not is_moveset_off() then
+        if (currChar == kirbyCharID or currChar == dededeCharID) and gGlobalSyncTable.kirbyCanAirRide and not is_moveset_off() then
             if obj_get_model_id_extended(o) ~= E_MODEL_AIR_RIDE then
                 spawn_non_sync_object(id_bhvMistCircParticleSpawner, E_MODEL_NONE, m.pos.x, m.pos.y, m.pos.z, nil)
 

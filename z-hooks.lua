@@ -76,14 +76,21 @@ if charSelect then
 			end
 		end
 
-		if (incomingAction & (ACT_FLAG_CUSTOM_ACTION | ACT_FLAG_RIDING_SHELL)) == 0 and m.area.camera and gLakituState and m.playerIndex == 0 then
+		if (incomingAction & ACT_FLAG_RIDING_SHELL) == 0
+		and ((m.area.camera and gLakituState) and (m.area.camera.mode == CAMERA_MODE_BEHIND_MARIO or gLakituState.mode == CAMERA_MODE_BEHIND_MARIO))
+		and m.playerIndex == 0 then
 			m.area.camera.mode = CAMERA_MODE_NEWCAM
        		gLakituState.mode = CAMERA_MODE_NEWCAM
 		end
 
-		if incomingAction == ACT_RIDING_SHELL_GROUND or incomingAction == ACT_RIDING_SHELL_FALL or incomingAction == ACT_RIDING_SHELL_JUMP then
-			m.forwardVel = 0
-			return ACT_KIRBY_AIRRIDE
+
+		if gGlobalSyncTable.kirbyCanAirRide then
+			if (incomingAction == ACT_RIDING_SHELL_GROUND or incomingAction == ACT_RIDING_SHELL_FALL or incomingAction == ACT_RIDING_SHELL_JUMP) then
+				m.forwardVel = 0
+				return ACT_KIRBY_AIRRIDE
+			end
+		elseif incomingAction == ACT_CROUCH_SLIDE and m.action == ACT_RIDING_SHELL_GROUND then
+			gPlayerSyncTable[m.playerIndex].kirbyDodgeStick = true
 		end
 
 		if m.action == ACT_KIRBY_SWIM then m.forwardVel = math.clamp(m.forwardVel, -16, 16) end
@@ -421,6 +428,7 @@ if charSelect then
 
 	local hasBowserSwingSound = false
 	local prevPowerup = 0
+	local sParticleTimer = 4
 	local function kirbyPostUpdate(m)
 		local idx = m.playerIndex
 		local currChar = charSelect.character_get_current_number(idx)
@@ -600,6 +608,21 @@ if charSelect then
 					hasBowserSwingSound = false
 				end
 			end
+		end
+
+		if currChar == dededeCharID and (m.flags & MARIO_METAL_CAP) ~= 0 then
+			sParticleTimer = sParticleTimer + 1
+			if sParticleTimer >= 4 then
+				local randAngle = random_u16()
+				local randPos = {}
+				for i = 1, 3 do
+					randPos[i] = i == 2 and ((random_float() * 200) + 25) or ((random_float() * 25) + 100)
+				end
+				spawn_sync_object(id_bhvDededeSpark_JJJ, E_MODEL_DEDEDE_SPARK, m.pos.x + sins(randAngle) * randPos[1], m.pos.y + randPos[2], m.pos.z + coss(randAngle) * randPos[3], nil)
+				sParticleTimer = 0
+			end
+		else
+			sParticleTimer = 4
 		end
 	end
 

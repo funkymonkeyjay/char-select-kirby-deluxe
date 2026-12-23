@@ -7,6 +7,7 @@ define_custom_obj_fields({oHasKirbySucked = 'u32', oKirbySuckPlayer = 'u32', oDe
 E_MODEL_KIRBY_STAR = smlua_model_util_get_id("kirby_star_geo")
 E_MODEL_KIRBY_AIR = smlua_model_util_get_id("kirby_air_geo")
 E_MODEL_KIRBY_VORTEX = smlua_model_util_get_id("vortex_geo")
+E_MODEL_DEDEDE_SPARK = smlua_model_util_get_id("dedede_spark_geo")
 smlua_anim_util_register_animation('ANIM_KIRBY_STAR_LOOP',0,0,0,1,40,{ 
 	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,65535,65535,65535,
 	65535,65535,65535,65535,65535,65535,0,0,65535,65535,65535,65535,65535,65535,65535,65535,0,0,
@@ -634,3 +635,8 @@ local function bhv_dedede_bouncing_fireball_flame_loop(o)
 end
 
 id_bhvDededeBouncingFireball_JJJ = hook_behavior(nil, OBJ_LIST_GENACTOR, false, bhv_dedede_bouncing_fireball_flame_init, bhv_dedede_bouncing_fireball_flame_loop, "bhvDededeBouncingFireball_JJJ")
+
+-- MASKED DEDEDE SPARK
+local function bhv_dedede_spark_init(o) o.oFlags = OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE; obj_set_billboard(o); obj_scale(o, 1.5) end
+local function bhv_dedede_spark_update(o) o.oTimer = o.oTimer + 2; if o.oTimer > 10 then obj_mark_for_deletion(o) end end
+id_bhvDededeSpark_JJJ = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, false, bhv_dedede_spark_init, bhv_dedede_spark_update, "bhvDededeSpark_JJJ")

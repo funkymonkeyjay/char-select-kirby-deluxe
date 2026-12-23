@@ -2,6 +2,12 @@
 
 if incompatibilityCond then return 0 end
 
+function dededeSpark_JJJ(node, matStackIndex)
+	local switchCase = cast_graph_node(node)
+	local o = geo_get_current_object()
+	switchCase.selectedCase = math.round(o.oTimer / 4)
+end
+
 function dededeCap_JJJ(node, matStackIndex)
 	local switchCase = cast_graph_node(node)
 	local o = geo_get_current_object()
