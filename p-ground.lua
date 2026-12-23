@@ -205,6 +205,15 @@ local allowedBehaviors = {
 	{id = id_bhvKirbyDropStar_JJJ,    canRotate = false, canEat = true,                                                   allowSuckFunc = true,                                                                            deleteOnDetect = false}, 
 	{id = id_bhvButterfly,            canRotate = false, canEat = true,                                                   allowSuckFunc = true,                                                                            deleteOnDetect = false, isNPC = true, ability = KIRBY_COPY_GHOST}, 
 	{id = id_bhvTripletButterfly,     canRotate = false, canEat = true,                                                   allowSuckFunc = true,                                                                            deleteOnDetect = false, isNPC = true, ability = KIRBY_COPY_GHOST}, 
+	{id = id_bhvPokeyBodyPart,        canRotate = false, canEat = true, allowSuckFunc = function (o)
+		return (o.oBehParams2ndByte + 1 == o.parentObj.oPokeyNumAliveBodyParts or o.oHasKirbySucked == 1) and o.oVelY == 0
+	end, deleteOnDetect = false, 
+	onEatStart = function (o)
+		o.parentObj.oPokeyNumAliveBodyParts = o.parentObj.oPokeyNumAliveBodyParts - 1
+		if o.oBehParams2ndByte == 0 then o.oNumLootCoins = -1 end o.oAction = 103
+	end, 
+	onEatFunc = function (o) if o.oBehParams2ndByte == 0 then o.parentObj.oPokeyHeadWasKilled = 1; o.oNumLootCoins = -1 end end, 
+	onLetGoFunc = function (o) o.oAction = 100 end}, 
 }
 
 _G.kirbyDeluxe.hook_inhale_behavior = function (id, canRotate, canEat, allowSuckFunc, deleteOnDetect, onEatFunc, onEatStart, timer, isNPC, ability) -- Allows the modder to hook a custom behavior for Kirby to inhale.
