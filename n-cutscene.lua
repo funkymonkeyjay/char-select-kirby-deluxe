@@ -10,6 +10,7 @@ function act_kirby_powerup(m)
 	
 
 	if m.actionTimer == 0 then
+		queue_rumble_data_mario(m, 4, 20)
 		play_character_sound(m, CHAR_SOUND_PUNCH_WAH)
 
 		m.flags = m.flags & ~MARIO_CAP_IN_HAND
@@ -40,6 +41,7 @@ function act_kirby_powerup(m)
 		if charSelect.character_get_current_number(m.playerIndex) == dededeCharID and (m.flags & MARIO_METAL_CAP) ~= 0 then
 			play_character_sound(m, CHAR_SOUND_SO_LONGA_BOWSER)
 		end
+		queue_rumble_data_mario(m, 10, 60)
 		play_kirby_sound(KIRBY_SOUND_COPY, m.pos, 1)
 		m.particleFlags = m.particleFlags | PARTICLE_SPARKLES
 		for i = 1, 10 do
@@ -211,18 +213,18 @@ local function lerpAngle(a, b, t)
     return radians_to_sm64((aConvert + delta * t) % (2 * math.pi))
 end
 
+local jumboStarKeyframesVars = {
+	{ x = 0,     y = 678,  z = -2916 },	{ x = 0,     y = 680,  z = -3500 },	{ x = 1000,  y = 700,  z = -4000 },
+	{ x = 2500,  y = 750,  z = -3500 }, { x = 3500,  y = 800,  z = -2000 }, { x = 4000,  y = 850,  z = 0     },
+	{ x = 3500,  y = 900,  z = 2000  },	{ x = 2000,  y = 950,  z = 3500  },	{ x = 0,     y = 1000, z = 4000  },
+	{ x = -2000, y = 1050, z = 3500  }, { x = -3500, y = 1100, z = 2000  }, { x = -4000, y = 1150, z = 0     },
+	{ x = -3500, y = 1200, z = -2000 }, { x = -2000, y = 1250, z = -3500 }, { x = 0,     y = 1300, z = -4000 },
+	{ x = 2000,  y = 1350, z = -3500 }, { x = 3500,  y = 1400, z = -2000 }, { x = 4000,  y = 1450, z = 0     },
+	{ x = 3500,  y = 1500, z = 2000  }, { x = 2000,  y = 1600, z = 3500  }, { x = 0,     y = 1700, z = 4000  },
+	{ x = -2000, y = 1800, z = 3500  }, { x = -3500, y = 1900, z = 2000  }, { x = -4000, y = 2000, z = 0     },
+	{ x = -3500, y = 2100, z = -2000 }, { x = -2000, y = 2200, z = -3500 }, { x = 0,     y = 2300, z = -4000 },
+}
 function act_kirby_jumbo_star(m)
-	local jumboStarKeyframesVars = {
-		{ x = 0,     y = 678,  z = -2916 },	{ x = 0,     y = 680,  z = -3500 },	{ x = 1000,  y = 700,  z = -4000 },
-		{ x = 2500,  y = 750,  z = -3500 }, { x = 3500,  y = 800,  z = -2000 }, { x = 4000,  y = 850,  z = 0     },
-		{ x = 3500,  y = 900,  z = 2000  },	{ x = 2000,  y = 950,  z = 3500  },	{ x = 0,     y = 1000, z = 4000  },
-		{ x = -2000, y = 1050, z = 3500  }, { x = -3500, y = 1100, z = 2000  }, { x = -4000, y = 1150, z = 0     },
-		{ x = -3500, y = 1200, z = -2000 }, { x = -2000, y = 1250, z = -3500 }, { x = 0,     y = 1300, z = -4000 },
-		{ x = 2000,  y = 1350, z = -3500 }, { x = 3500,  y = 1400, z = -2000 }, { x = 4000,  y = 1450, z = 0     },
-		{ x = 3500,  y = 1500, z = 2000  }, { x = 2000,  y = 1600, z = 3500  }, { x = 0,     y = 1700, z = 4000  },
-		{ x = -2000, y = 1800, z = 3500  }, { x = -3500, y = 1900, z = 2000  }, { x = -4000, y = 2000, z = 0     },
-		{ x = -3500, y = 2100, z = -2000 }, { x = -2000, y = 2200, z = -3500 }, { x = 0,     y = 2300, z = -4000 },
-	}
 	m.actionTimer = m.actionTimer + 1
 	
 	set_mario_animation(m, CHAR_ANIM_KIRBY_ENDING)
@@ -284,6 +286,7 @@ function act_kirby_jumbo_star(m)
 				play_sound_with_freq_scale(SOUND_AIR_PEACH_TWINKLE, m.marioObj.header.gfx.cameraToObject, freqScale)
 			end
 			m.particleFlags = m.particleFlags | PARTICLE_SPARKLES
+			queue_rumble_data_mario(m, 1, 1)
 		end
 		
 		local currFrame = jumboStarKeyframesVars[gPlayerSyncTable[m.playerIndex].kirbySplineFrame]
@@ -403,7 +406,7 @@ function act_kirby_death(m)
 
 	if m.actionTimer == 0 then
 		m.forwardVel = 0
-		queue_rumble_data_mario(m, 5, 80)
+		queue_rumble_data_mario(m, 10, 80)
 		play_kirby_sound(KIRBY_SOUND_HURT, m.pos, 1)
 		if m.playerIndex == 0 then
 			set_camera_shake_from_hit(SHAKE_ENV_BOWSER_JUMP)

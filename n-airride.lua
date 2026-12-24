@@ -172,6 +172,7 @@ function act_kirby_airride(m)
         m.marioObj.header.gfx.angle.y = m.twirlYaw
         m.actionTimer = m.actionTimer + 1
         m.actionState = 1
+        queue_rumble_data_mario(m, 1, 1)
     elseif m.actionState == 1 then
         if m.actionTimer >= 9 then
             play_sound(SOUND_GENERAL_CASTLE_TRAP_OPEN, m.marioObj.header.gfx.cameraToObject)
@@ -182,6 +183,7 @@ function act_kirby_airride(m)
         m.faceAngle.y = m.twirlYaw
         m.actionState = 0
         m.actionTimer = 1
+        queue_rumble_data_mario(m, 10, 35)
     else
         m.twirlYaw = m.faceAngle.y
     end
@@ -286,6 +288,8 @@ function act_kirby_airride_spin(m)
             o.oDededeHitEnemy = 2
         end)
     end
+
+    queue_rumble_data_mario(m, 1, 1)
 
     m.actionTimer = m.actionTimer + 1
     if m.actionTimer > 15 then

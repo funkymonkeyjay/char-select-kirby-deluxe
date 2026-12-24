@@ -110,6 +110,7 @@ function act_kirby_puff(m)
 			--gPlayerSyncTable[idx].kirbyPuffTimer_JJJ = gPlayerSyncTable[idx].kirbyPuffTimer_JJJ + 25
 			m.actionTimer = m.actionTimer + 50
 		--end
+		queue_rumble_data_mario(m, 5, 15)
 		gPlayerSyncTable[idx].kirbyPuffTimer_JJJ = m.actionTimer
 		set_mario_action(m, ACT_JUMP_KICK, 0)
 		m.vel.y = 24
@@ -134,6 +135,7 @@ function act_kirby_puff(m)
 	local pressedButton = (m.input & INPUT_A_PRESSED) ~= 0
 	if (m.controller.buttonDown & A_BUTTON) ~= 0 or pressedButton then
 		if is_anim_at_end(m) == 1 or pressedButton then
+			queue_rumble_data_mario(m, 1, 1)
 			play_character_sound(m, CHAR_SOUND_HOOHOO)
 			set_mario_animation(m, CHAR_ANIM_KIRBY_PUFF_RISE)
 			if not kirbyIsTired then
@@ -245,12 +247,10 @@ function act_kirby_swim(m)
 
 	if (m.controller.buttonPressed & B_BUTTON) ~= 0 and (m.intendedMag == 0 or m.forwardVel < 100) and not isOnSurface then
 		play_sound(SOUND_ACTION_SWIM_FAST, m.marioObj.header.gfx.cameraToObject)
-		m.marioObj.header.gfx.animInfo.animID = 0
+		set_character_animation(m, 0)
 		set_character_animation(m, CHAR_ANIM_KIRBY_IN_WATER_FLUTTER)
 		m.marioObj.header.gfx.animInfo.animFrame = 0
-		--if m.forwardVel == 0 then
-			-- spawn bubble
-		--end
+		queue_rumble_data_mario(m, 5, 10)
 		m.forwardVel = m.intendedMag == 0 and 160 or 100
 	end
 	m.forwardVel = approach_f32_symmetric(m.forwardVel, 0, 3)

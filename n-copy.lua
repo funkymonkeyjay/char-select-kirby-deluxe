@@ -88,6 +88,7 @@ function act_kirby_ghost_dash(m)
             m.forwardVel = 128
         end
     else
+        queue_rumble_data_mario(m, 1, 1)
         m.forwardVel = math.lerp(m.forwardVel, 0, 0.05)
         if m.forwardVel <= 50 then
             set_mario_animation(m, CHAR_ANIM_SWIM_PART2)

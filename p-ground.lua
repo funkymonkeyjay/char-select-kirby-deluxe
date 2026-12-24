@@ -14,15 +14,12 @@ function act_kirby_hello(m)
 		end
 		set_mario_animation(m, CHAR_ANIM_KIRBY_HELLO)
         mario_set_forward_vel(m, 0.0)
-		--gPlayerSyncTable[m.playerIndex].kirbyCopyAbility_JJJ = 0
-		kirby_remove_ability(m) -- Function that removes all abilities and spawns an ability essence object
+		--kirby_remove_ability(m) -- Function that removes all abilities and spawns an ability essence object
+		m.actionTimer = 1
     elseif m.input & (INPUT_NONZERO_ANALOG | INPUT_A_PRESSED | INPUT_B_PRESSED | INPUT_Z_PRESSED) ~= 0 or is_anim_at_end(m) ~= 0 then
 		return set_mario_action(m, ACT_IDLE, 0)
     end
-
     perform_ground_step(m)
-
-	m.actionTimer = m.actionTimer + 1
 end
 
 hook_mario_action(ACT_KIRBY_HELLO, act_kirby_hello)
@@ -34,15 +31,14 @@ function act_kirby_dodge(m)
 	if (m.controller.buttonDown & B_BUTTON) ~= 0 then
 		m.faceAngle.y = m.intendedYaw
 		m.vel.y, m.forwardVel = 0, 0
-		--if m.playerIndex == 0 then spawn_non_sync_object(id_bhvKirbyInhale_JJJ, E_MODEL_KIRBY_VORTEX, m.pos.x, m.pos.y + 25, m.pos.z, function(o) o.parentObj = m.marioObj end) end
 		return set_mario_action(m, ACT_KIRBY_INHALE, 0)
 	end
 
 	if m.actionTimer == 0 then
+		queue_rumble_data_mario(m, 1, 2)
 		local toAnim
 		local stickY = coss(m.intendedYaw - m.faceAngle.y)
 		local stickX = sins(m.intendedYaw - m.faceAngle.y)
-		--djui_chat_message_create("X = " .. tostring(stickX) .. " Y = " .. tostring(stickY))
 		if stickY > 0 then
 			toAnim = CHAR_ANIM_KIRBY_DODGE_FRONT
 		else
@@ -65,13 +61,7 @@ function act_kirby_dodge(m)
 
 	m.actionTimer = m.actionTimer + 1
 	if m.actionState < 1 and m.actionTimer < 20 then
-		if m.intendedMag > 0 then
-			--gPlayerSyncTable[idx].kirbyDodgeX = m.controller.stickX
-			--gPlayerSyncTable[idx].kirbyDodgeY = m.controller.stickY
-			intendedYaw = m.intendedYaw
-		else
-			--intendedYaw = atan2s(-gPlayerSyncTable[idx].kirbyDodgeY, gPlayerSyncTable[idx].kirbyDodgeX) + m.area.camera.yaw
-		end
+		if m.intendedMag > 0 then intendedYaw = m.intendedYaw end
 
 		m.vel.x = approach_s32(m.vel.x, m.forwardVel * sins(intendedYaw), 0x10, 0x10)
 		m.vel.z = approach_s32(m.vel.z, m.forwardVel * coss(intendedYaw), 0x10, 0x10)
@@ -84,6 +74,7 @@ function act_kirby_dodge(m)
 
 	if stepCase == AIR_STEP_LANDED then
 		play_mario_landing_sound(m, SOUND_ACTION_TERRAIN_LANDING)
+		queue_rumble_data_mario(m, 3, 5)
 		if m.actionState < 1 then
 			m.vel.y = 16
 			m.actionState = 1
@@ -358,7 +349,8 @@ function act_being_inhaled(m)
 		o.oPosZ = approach_f32(o.oPosZ, o.oPosZ - (coss(angle) * ENEMY_SPEED), SUCK_SPEED, SUCK_SPEED)
 		if distToKirby < EAT_DIST then
 			m.marioObj.header.gfx.node.flags = m.marioObj.header.gfx.node.flags & ~GRAPH_RENDER_ACTIVE
-			
+			queue_rumble_data_mario(m, 3, 80)
+
 			mOther.vel.y, mOther.forwardVel = 7, 0
 			play_kirby_sound(KIRBY_SOUND_OBJECT, mOther.pos, 1)
 			
@@ -486,6 +478,7 @@ hook_event(HOOK_MARIO_UPDATE, function (m)
 									end
 								end
 
+								queue_rumble_data_mario(m, 3, 80)
 								o.activeFlags = ACTIVE_FLAG_DEACTIVATED
 								o.oInteractStatus = 0
 								
@@ -536,20 +529,19 @@ hook_event(HOOK_MARIO_UPDATE, function (m)
 	end
 end)
 
+local SUCK_TIMER = 75
 function act_kirby_inhale(m)
-	local SUCK_TIMER = 75
-	
-	local idx = m.playerIndex
-	
 	local startPos = {x = 0, y = 0, z = 0}
-	local startYaw = m.faceAngle.y
 	
 	mario_drop_held_object(m)
 	
 	if m.actionTimer == 0 and m.playerIndex == 0 then
 		local currChar = charSelect.character_get_current_number(m.playerIndex)
 		play_kirby_sound(currChar == dededeCharID and DEDEDE_SOUND_INHALE or KIRBY_SOUND_INHALE, m.pos, 1)
+		--queue_rumble_data_mario(m, SUCK_TIMER, 30) -- a0 -> time, b0 -> pulse?
 	end
+
+	queue_rumble_data_mario(m, 1, 1)
 	
 	m.actionTimer = m.actionTimer + 1
 	local kirbyIsTired = m.actionTimer > SUCK_TIMER
@@ -589,7 +581,7 @@ function act_kirby_inhale(m)
 	end
 
 	update_air_with_turn(m)
-	local stepCase = perform_air_step(m, 0)
+	perform_air_step(m, 0)
 	
 	return 0
 end

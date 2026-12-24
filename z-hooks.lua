@@ -280,6 +280,7 @@ if charSelect then
 				end
 				gPlayerSyncTable[idx].kirbyMouthCounter_JJJ = 0
 				gPlayerSyncTable[idx].kirbyToAbility = 0
+				queue_rumble_data_mario(m, 5, 15)
 				if incomingAction ~= ACT_WATER_PUNCH then
 					m.vel.y = 24
 					return ACT_JUMP_KICK

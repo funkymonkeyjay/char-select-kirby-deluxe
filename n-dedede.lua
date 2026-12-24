@@ -37,7 +37,7 @@ function act_dedede_jump(m)
     end
 
     if m.actionState == 1 and stepCase == AIR_STEP_LANDED then
-        queue_rumble_data_mario(m, 5, 80)
+        queue_rumble_data_mario(m, 5, (m.flags & MARIO_METAL_CAP) ~= 0 and 160 or 80)
         if should_get_stuck_in_ground(m) ~= 0 then
             play_character_sound(m, CHAR_SOUND_OOOF2)
             set_mario_particle_flags(m, PARTICLE_MIST_CIRCLE, 0)
@@ -100,6 +100,7 @@ function act_dedede_full_aim(m)
 	end
 
     if (m.input & INPUT_B_PRESSED) ~= 0 then
+        queue_rumble_data_mario(m, 5, 15)
         set_mario_action(m, ACT_JUMP_KICK, 0)
     end
 
@@ -117,9 +118,7 @@ function act_dedede_full_aim(m)
 
     m.faceAngle.y = approach_s16_symmetric(m.faceAngle.y, m.intendedYaw, 750)
 
-	local stepCase = perform_air_step(m, 0)
-	
-	return 0
+	perform_air_step(m, 0)
 end
 
 hook_mario_action(ACT_DEDEDE_FULL_AIM, {every_frame = act_dedede_full_aim, gravity = function (m)
@@ -206,6 +205,7 @@ function act_dedede_hammer_spin(m)
             set_mario_particle_flags(m, PARTICLE_FIRE, 0)
         end
         set_mario_particle_flags(m, PARTICLE_DUST, 0)
+        queue_rumble_data_mario(m, 5, (m.flags & MARIO_METAL_CAP) ~= 0 and 7 or 15)
     end
 
     if (m.input & INPUT_A_PRESSED) ~= 0 then
@@ -335,6 +335,7 @@ function act_dedede_hammer_flip(m)
 
     if m.actionTimer == 0 then
         if m.actionArg >= 30 then
+            queue_rumble_data_mario(m, 10, 80)
             create_sound_spawner(SOUND_GENERAL_BREAK_BOX)
             if m.playerIndex == 0 then
                 spawn_sync_object(id_bhvVertStarParticleSpawner, E_MODEL_NONE, m.pos.x + sins(m.faceAngle.y) * 250, m.pos.y + 75, m.pos.z + coss(m.faceAngle.y) * 250, 
@@ -394,6 +395,7 @@ local function act_dedede_hammer(m, arg)
                 --maskedFireTimer = 0
             end
         end
+        queue_rumble_data_mario(m, 5, (m.flags & MARIO_METAL_CAP) ~= 0 and 160 or 80)
     elseif arg == 0 then
         if frame >= 3 and (m.controller.buttonDown & L_TRIG) == 0 then
             set_mario_action(m, ACT_DEDEDE_HAMMER_DOWN, 0)
