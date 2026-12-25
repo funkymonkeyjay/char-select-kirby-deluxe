@@ -99,6 +99,8 @@ function act_dedede_full_aim(m)
 		return set_mario_action(m, ACT_BEGIN_SLIDING, 0)
 	end
 
+    mario_drop_held_object(m)
+
     if (m.input & INPUT_B_PRESSED) ~= 0 then
         queue_rumble_data_mario(m, 5, 15)
         set_mario_action(m, ACT_JUMP_KICK, 0)

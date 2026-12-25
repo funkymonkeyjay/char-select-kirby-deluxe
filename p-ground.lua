@@ -120,7 +120,7 @@ local allowedBehaviors = {
 	{id = id_bhvSkeeter,            canRotate = true,  canEat = true,                                                     allowSuckFunc = true,                                                                            deleteOnDetect = false}, 
 	{id = id_bhvSmallBully,         canRotate = true,  canEat = true,                                                     allowSuckFunc = true,                                                                            deleteOnDetect = false, onEatFunc = function (o) 
 		if o.parentObj and o.oBullySubtype == BULLY_STYPE_MINION then o.parentObj.oBullyKBTimerAndMinionKOCounter = o.parentObj.oBullyKBTimerAndMinionKOCounter + 1 end
-	end}, 
+	end, ability = KIRBY_COPY_STEEL}, 
 	{id = id_bhvSmallChillBully,    canRotate = true,  canEat = true,                                                     allowSuckFunc = true,                                                                            deleteOnDetect = false, onEatFunc = function (o) 
 		if o.parentObj and o.oBullySubtype == BULLY_STYPE_MINION then o.parentObj.oBullyKBTimerAndMinionKOCounter = o.parentObj.oBullyKBTimerAndMinionKOCounter + 1 end
 	end},  
@@ -160,7 +160,7 @@ local allowedBehaviors = {
 	end, onLetGoFunc = function (o, m)
 		local localFloor = find_floor_height(o.oPosX, o.oPosY, o.oPosZ); o.oPosY = localFloor end
 	}, 
-	{id = id_bhvBoo,                canRotate = true,  canEat = true,                                                     allowSuckFunc = true,                                                                            deleteOnDetect = false, onEatFunc = function (o) o.oBooDeathStatus = 1 end},  
+	{id = id_bhvBoo,                canRotate = true,  canEat = true,                                                     allowSuckFunc = true,                                                                            deleteOnDetect = false, onEatFunc = function (o) o.oBooDeathStatus = 1 end, ability = KIRBY_COPY_GHOST},  
 	{id = id_bhvGhostHuntBoo,       canRotate = true,  canEat = true,                                                     allowSuckFunc = true,                                                                            deleteOnDetect = false, onEatFunc = function (o)
 		o.oBooDeathStatus = 1
 		if o.oBooParentBigBoo then
@@ -173,11 +173,11 @@ local allowedBehaviors = {
 		end
 	end, onEatStart = function (o)
 		create_sound_spawner(SOUND_OBJ_DYING_ENEMY1)
-	end},  
+	end, ability = KIRBY_COPY_GHOST},  
 	{id = id_bhvMerryGoRoundBoo,    canRotate = true,  canEat = true,                                                     allowSuckFunc = true,                                                                            deleteOnDetect = false, onEatFunc = function (o)
 		o.oBooDeathStatus = 1
 		if o.oBooParentBigBoo then o.oBooParentBigBoo.oBigBooNumMinionBoosKilled = o.oBooParentBigBoo.oBigBooNumMinionBoosKilled + 1 end
-	end}, 
+	end, ability = KIRBY_COPY_GHOST}, 
 	{id = id_bhvCoinInsideBoo,      canRotate = false,  canEat = false,                                                   allowSuckFunc = function (o) return o.oAction > 0 end,                                           deleteOnDetect = false, isNPC = true}, 
 	{id = id_bhvHauntedChair,       canRotate = true,   canEat = true,                                                    allowSuckFunc = function (o) return o.oAction > 0 and o.oHauntedChairUnkF4 == 0 end,             deleteOnDetect = false}, 
 	{id = id_bhvFlyingBookend,      canRotate = true,   canEat = true,                                                    allowSuckFunc = function (o) return o.oAction > 0 end,                                           deleteOnDetect = false}, 
@@ -205,6 +205,8 @@ local allowedBehaviors = {
 	end, 
 	onEatFunc = function (o) if o.oBehParams2ndByte == 0 then o.parentObj.oPokeyHeadWasKilled = 1; o.oNumLootCoins = -1 end end, 
 	onLetGoFunc = function (o) o.oAction = 100 end}, 
+	{id = id_bhvHomingAmp,           canRotate = true,  canEat = true,                                                     allowSuckFunc = true,                                                                            deleteOnDetect = false}, 
+	{id = id_bhvCirclingAmp,         canRotate = true,  canEat = true,                                                     allowSuckFunc = true,                                                                            deleteOnDetect = false}, 
 }
 
 _G.kirbyDeluxe.hook_inhale_behavior = function (id, canRotate, canEat, allowSuckFunc, deleteOnDetect, onEatFunc, onEatStart, timer, isNPC, ability) -- Allows the modder to hook a custom behavior for Kirby to inhale.
@@ -277,6 +279,7 @@ local SUCK_SPEED = 0x800
 local TURN_ANGLE_SPEED = 10
 local PLAYER_LAUNCH_RADIUS = 100
 local ACCEPTABLE_DIST = 700
+local ACCEPTABLE_VERT_DIST = 150
 local EAT_DIST = 215
 local PLAYER_INHALE_MULT = 0.75
 
@@ -331,7 +334,8 @@ function act_being_inhaled(m)
 	local angle = mario_obj_angle_to_object(mOther, m.marioObj)
 	local angleDiff = (sm64_to_degrees(mOther.faceAngle.y) - sm64_to_degrees(angle) + 180 + 360) % 360 - 180
 	
-	local distToKirby = calc_abs_dist({x = m.pos.x, y = m.pos.y, z = m.pos.z}, {x = mOther.pos.x, y = mOther.pos.y, z = mOther.pos.z})
+	--local distToKirby = calc_abs_dist({x = m.pos.x, y = m.pos.y, z = m.pos.z}, {x = mOther.pos.x, y = mOther.pos.y, z = mOther.pos.z})
+	local distToKirby = dist_between_objects(m.marioObj, mOther.marioObj)
 	
 	set_mario_animation(m, CHAR_ANIM_BACKWARD_AIR_KB)
 	if (m.marioObj.header.gfx.node.flags & GRAPH_RENDER_ACTIVE) ~= 0 then
@@ -390,8 +394,9 @@ hook_event(HOOK_MARIO_UPDATE, function (m)
 				if is_player_active(mOther) ~= 0 then
 					local angle = mario_obj_angle_to_object(mOther, m.marioObj)
 					local angleDiff = (sm64_to_degrees(mOther.faceAngle.y) - sm64_to_degrees(angle) + 180 + 360) % 360 - 180
-					local distToKirby = calc_abs_dist({x = m.pos.x, y = m.pos.y, z = m.pos.z}, {x = mOther.pos.x, y = mOther.pos.y, z = mOther.pos.z})
-					local distCheck = distToKirby < ACCEPTABLE_DIST * PLAYER_INHALE_MULT and (angleDiff <= PLAYER_ANGLE_LIMIT and angleDiff >= -PLAYER_ANGLE_LIMIT) and mOther.action == ACT_KIRBY_INHALE
+					--local distToKirby = calc_abs_dist({x = m.pos.x, y = m.pos.y, z = m.pos.z}, {x = mOther.pos.x, y = mOther.pos.y, z = mOther.pos.z})
+					local distToKirby = dist_between_objects(m.marioObj, mOther.marioObj)
+					local distCheck = distToKirby < ACCEPTABLE_DIST * PLAYER_INHALE_MULT and math.abs(mOther.pos.y - m.pos.y) < ACCEPTABLE_VERT_DIST * PLAYER_INHALE_MULT and (angleDiff <= PLAYER_ANGLE_LIMIT and angleDiff >= -PLAYER_ANGLE_LIMIT) and mOther.action == ACT_KIRBY_INHALE
 					
 					if distCheck and ((m.action & ACT_FLAG_INVULNERABLE) == 0 and (m.action & ACT_FLAG_INTANGIBLE) == 0) then
 						m.marioObj.oKirbySuckPlayer = network_global_index_from_local(mOther.playerIndex)
@@ -427,9 +432,10 @@ hook_event(HOOK_MARIO_UPDATE, function (m)
 		while o do
 			local angle = mario_obj_angle_to_object(m, o)
 			local angleDiff = (sm64_to_degrees(m.faceAngle.y) - sm64_to_degrees(angle) + 180 + 360) % 360 - 180
-			local distToKirby = calc_abs_dist({x = o.oPosX, y = o.oPosY, z = o.oPosZ}, {x = m.pos.x, y = m.pos.y, z = m.pos.z})
-			local distCheck = distToKirby < ACCEPTABLE_DIST and (angleDiff <= PLAYER_ANGLE_LIMIT and angleDiff >= -PLAYER_ANGLE_LIMIT) and isInhaling
-			
+			--local distToKirby = calc_abs_dist({x = o.oPosX, y = o.oPosY, z = o.oPosZ}, {x = m.pos.x, y = m.pos.y, z = m.pos.z})
+			local distToKirby = dist_between_objects(o, m.marioObj)
+			local distCheck = distToKirby < ACCEPTABLE_DIST and math.abs(m.pos.y - o.oPosY) < ACCEPTABLE_VERT_DIST and (angleDiff <= PLAYER_ANGLE_LIMIT and angleDiff >= -PLAYER_ANGLE_LIMIT) and isInhaling
+
 			if (o.oKirbySuckPlayer == 0 or idx + 1 == o.oKirbySuckPlayer) and run_func_or_get_var(currentBehavior.allowSuckFunc, o, m) and (not currentBehavior.isNPC or gGlobalSyncTable.kirbyUnusualObjects) then
 				if distCheck then
 					if o.oHasKirbySucked == 0 then
@@ -487,7 +493,9 @@ hook_event(HOOK_MARIO_UPDATE, function (m)
 								if gPlayerSyncTable[idx].kirbyMouthCounter_JJJ >= 0 then
 									if currentBehavior.ability and currChar == kirbyCharID then
 										-- "math.random" added to replicate the "Mix" roulette, too lazy to implement the actual roulette itself.
-										gPlayerSyncTable[idx].kirbyToAbility = gPlayerSyncTable[idx].kirbyToAbility ~= 0 and math.random(1, #kirbyAbilityHooks) or (currentBehavior.ability ~= -1 and currentBehavior.ability or o.oBehParams)
+										gPlayerSyncTable[idx].kirbyToAbility = 
+											(gPlayerSyncTable[idx].kirbyToAbility ~= 0 and gPlayerSyncTable[idx].kirbyToAbility ~= currentBehavior.ability) and math.random(1, #kirbyAbilityHooks)
+											or (currentBehavior.ability ~= -1 and currentBehavior.ability or o.oBehParams)
 									end
 									gPlayerSyncTable[idx].kirbyMouthCounter_JJJ = gPlayerSyncTable[idx].kirbyMouthCounter_JJJ + 1 + (math.floor(o.oKirbySuckTimer / 15))
 								end

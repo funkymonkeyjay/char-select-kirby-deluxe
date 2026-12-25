@@ -170,6 +170,7 @@ kirbyAnims = {
 		[CHAR_ANIM_KIRBY_AIRRIDE_IDLE] = MARIO_MOUTH_HAPPY, 
 		[CHAR_ANIM_KIRBY_AIRRIDE_GLIDE] = function (m, frame) return frame >= 7 and MARIO_MOUTH_OPEN or MARIO_MOUTH_HAPPY end, 
 		[CHAR_ANIM_KIRBY_AIRRIDE_CHARGE] = MARIO_MOUTH_OPEN, 
+		[CHAR_ANIM_TWIRL] = function (m, frame) return m.action == ACT_TORNADO_TWIRLING and MARIO_MOUTH_OPEN or MARIO_MOUTH_NORMAL end, 
 	}, 
 	eyes = {
 		[CHAR_ANIM_FINAL_BOWSER_RAISE_HAND_SPIN] = function (m, frame) if frame > 62 and frame < 99 then return MARIO_EYES_CLOSED_INTENSE end return MARIO_EYES_BLINK end, 
@@ -263,7 +264,7 @@ kirbyAnims = {
 		end, 
 		[CHAR_ANIM_KIRBY_AIRRIDE_SPIN] = MARIO_EYES_ANGRY, 
 		[CHAR_ANIM_KIRBY_AIRRIDE_CHARGE] = MARIO_EYES_ANGRY, 
-		[CHAR_ANIM_TWIRL] = MARIO_EYES_CLOSED_INTENSE, 
+		[CHAR_ANIM_TWIRL] = function (m, frame) return m.action == ACT_TORNADO_TWIRLING and MARIO_EYES_SHOCKED or MARIO_EYES_CLOSED_INTENSE end, 
 	}, 
 	anims = {
 		[CHAR_ANIM_SINGLE_JUMP] = function (m, frame) return determineFatAnim(m, "JUMP") end, 
@@ -331,7 +332,7 @@ kirbyAnims = {
    		[CHAR_ANIM_BACKWARDS_WATER_KB] = function (m, frame) return not is_moveset_off() and "KIRBY_WATER_BACKWARD_KB" or nil end, 
 		[CHAR_ANIM_CREDITS_LOOK_UP] = "KIRBY_ENDING_CAP_HOLD",
 		[CHAR_ANIM_CREDITS_TAKE_OFF_CAP] = function (m, frame)
-			if frame == 15 then set_mario_particle_flags(m, PARTICLE_SPARKLES, 0) end
+			if frame == 15 then spawn_non_sync_object(id_bhvSparkle, E_MODEL_SPARKLES, m.pos.x - 50, m.pos.y + 60, m.pos.z - 25, nil) end
 			return "KIRBY_ENDING_CAP_OFF"
 		end,
 		[CHAR_ANIM_CREDITS_PEACE_SIGN] = "KIRBY_ENDING_PEACE",
@@ -485,7 +486,7 @@ dededeAnims = {
 		[CHAR_ANIM_START_SLEEP_YAWN] = MARIO_MOUTH_SMILE, 
 		[CHAR_ANIM_GROUND_BONK] = MARIO_MOUTH_FROWN, 
 		[CHAR_ANIM_SLIDE_KICK] = MARIO_MOUTH_HAPPY, 
-		[CHAR_ANIM_TWIRL] = MARIO_MOUTH_OPEN, 
+		[CHAR_ANIM_TWIRL] = function (m, frame) return m.action == ACT_TORNADO_TWIRLING and MARIO_MOUTH_OPEN or MARIO_MOUTH_FROWN end, 
 		[CHAR_ANIM_CRAWLING] = MARIO_MOUTH_HAPPY, 
 		[CHAR_ANIM_SUMMON_STAR] = MARIO_MOUTH_SMILE, 
 		[CHAR_ANIM_DROWNING_PART1] = MARIO_MOUTH_FROWN, 
@@ -669,7 +670,7 @@ dededeAnims = {
 		[CHAR_ANIM_IDLE_HEAVY_OBJ] = MARIO_EYES_HALF_CLOSED, 
 		[CHAR_ANIM_GROUND_BONK] = MARIO_EYES_SHOCKED, 
 		[CHAR_ANIM_SLIDE_KICK] = MARIO_EYES_ANGRY, 
-		[CHAR_ANIM_TWIRL] = MARIO_EYES_SHOCKED, 
+		[CHAR_ANIM_TWIRL] = function (m, frame) return m.action == ACT_TORNADO_TWIRLING and MARIO_EYES_SHOCKED or MARIO_EYES_CLOSED_INTENSE end, 
 		[CHAR_ANIM_DROWNING_PART1] = MARIO_EYES_SHOCKED, 
 		[CHAR_ANIM_HEAVY_THROW] = MARIO_EYES_ANGRY, 
 		[CHAR_ANIM_WALK_WITH_HEAVY_OBJ] = MARIO_EYES_CLOSED_INTENSE, 
